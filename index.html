@@ -435,16 +435,21 @@ h1{
 .xp-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--quiet);}
 .xp-foot b{color:var(--text);font-weight:800;}
 
-/* ── XP 랭킹 pill (개인 상세 히어로) ── */
+/* ── XP 랭킹 pill + 펼쳐지는 전체 순위표 (개인 상세 히어로) ── */
 .hero-rank{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;}
 .rank-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:4px 12px 5px 10px;border-radius:999px;
+  position:relative;display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px 5px 11px;border-radius:999px;
   background:var(--fill);color:var(--text);
   font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;
+  transition:transform .12s ease-out;
 }
+.rank-pill::before{content:"";position:absolute;inset:-9px -3px;}
+.rank-pill:active{transform:scale(.97);}
 .rank-pill .rk-trophy{font-size:15px;line-height:1;}
 .rank-pill b{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:17px;line-height:1;}
+.rank-pill .rk-chev{font-size:11px;line-height:1;margin-left:1px;opacity:.78;transition:transform .18s ease-out;}
+.rank-pill[aria-expanded="true"] .rk-chev{transform:rotate(180deg);}
 .rank-pill[data-rank="1"]{background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);color:#3B2700;box-shadow:0 2px 0 #C98A12;}
 .rank-pill[data-rank="2"]{background:linear-gradient(180deg,#E8F1FF 0%,#BED5F8 100%);color:#153461;box-shadow:0 2px 0 #8FADD8;}
 .rank-pill[data-rank="3"]{background:linear-gradient(180deg,#FFE0C2 0%,#F5BE8A 100%);color:#4A2A08;box-shadow:0 2px 0 #CE8B4A;}
@@ -456,6 +461,40 @@ h1{
 .rank-pill[data-rank="1"] .rank-tie{background:rgb(59 39 0 / .14);}
 .rank-diff{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.3;}
 .rank-diff b{color:var(--text);font-weight:800;}
+.rank-list{
+  flex:1 0 100%;min-width:0;margin-top:3px;padding:6px 6px 7px;
+  background:var(--fill);border-radius:14px;
+  animation:rankIn .2s ease-out;
+}
+@keyframes rankIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:none;}}
+.rl-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 4px 5px;font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.3;}
+.rl-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;
+  min-width:0;padding:6px 4px;border-radius:10px;
+}
+.rl-row + .rl-row{margin-top:2px;}
+.rl-row.is-me{background:rgb(30 86 200 / .09);}
+.rl-rank{
+  display:inline-flex;align-items:baseline;justify-content:center;gap:1px;min-width:56px;
+  padding:2px 6px 3px;border-radius:999px;background:var(--card);color:var(--text);
+  font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:12.5px;line-height:1.2;white-space:nowrap;
+}
+.rl-rank small{font-family:Pretendard, system-ui, sans-serif;font-size:10px;font-weight:800;margin-left:2px;opacity:.75;}
+.rl-rank.r1{background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);color:#3B2700;box-shadow:0 1px 0 #C98A12;}
+.rl-rank.r2{background:linear-gradient(180deg,#E8F1FF 0%,#BED5F8 100%);color:#153461;box-shadow:0 1px 0 #8FADD8;}
+.rl-rank.r3{background:linear-gradient(180deg,#FFE0C2 0%,#F5BE8A 100%);color:#4A2A08;box-shadow:0 1px 0 #CE8B4A;}
+@media (prefers-color-scheme: dark){
+  .rl-row.is-me{background:rgb(91 155 255 / .16);}
+  .rl-rank.r2{background:linear-gradient(180deg,#3D5B8C 0%,#2C4775 100%);color:#EAF2FF;box-shadow:0 1px 0 #1B2F51;}
+  .rl-rank.r3{background:linear-gradient(180deg,#8C5B34 0%,#6E4526 100%);color:#FFF1E2;box-shadow:0 1px 0 #4A2D16;}
+}
+.rl-who{display:flex;align-items:center;gap:3px;min-width:0;}
+.rl-emoji{font-size:15px;line-height:1;flex:none;}
+.rl-name{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.rl-me{flex:none;padding:1px 4px 2px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:10px;font-weight:800;line-height:1.2;white-space:nowrap;}
+.rl-lv{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:12.5px;line-height:1.2;color:var(--quiet);white-space:nowrap;}
+.rl-xp{min-width:42px;text-align:right;font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-size:10.5px;color:var(--quiet);line-height:1.2;white-space:nowrap;letter-spacing:-.02em;}
+.rl-xp b{font-size:13.5px;font-weight:800;color:var(--text);}
 
 .evo-next{
   display:flex;align-items:center;gap:10px;min-width:0;
@@ -926,7 +965,7 @@ h1{
 
     dad: {
       key: 'dad',
-      name: '아버님',
+      name: '허성',
       emoji: '👨🏻',
       info: '성인 왕초보',
       scheduleText: '매일 11:30',
@@ -2107,6 +2146,28 @@ h1{
     };
   }
 
+  /* 펼쳐지는 전체 참여자 XP 순위표 — buildRanking() 결과 순서 그대로, 읽기 전용 */
+  function rankListHtml(currentKey){
+    const ranking = buildRanking();
+    const h = [];
+    h.push('<div class="rank-list" id="rankList" role="list" aria-label="전체 참여자 XP 순위표" hidden>');
+    h.push('<div class="rl-title" aria-hidden="true"><span>전체 XP 순위</span><span>' + ranking.sorted.length + '명</span></div>');
+    ranking.sorted.forEach(function(r){
+      const st = r.stats;
+      const l = st.learner;
+      const rankCls = r.rank === 1 ? 'r1' : (r.rank === 2 ? 'r2' : (r.rank === 3 ? 'r3' : 'rn'));
+      const isMe = r.key === currentKey;
+      h.push('<div class="rl-row' + (isMe ? ' is-me' : '') + '" role="listitem"' + (isMe ? ' aria-current="true"' : '') + ' data-rank-key="' + esc(r.key) + '">');
+      h.push('<span class="rl-rank ' + rankCls + '">' + (r.rank === 1 ? '👑 ' : '') + r.rank + '위' + (r.tied ? ' <small>공동</small>' : '') + '</span>');
+      h.push('<span class="rl-who"><span class="rl-emoji" aria-hidden="true">' + learnerEmoji(l) + '</span><span class="rl-name">' + esc(l.name) + '</span>' + (isMe ? '<span class="rl-me">나</span>' : '') + '</span>');
+      h.push('<span class="rl-lv">Lv.' + st.lv + '</span>');
+      h.push('<span class="rl-xp"><b>' + st.totalXp + '</b> XP</span>');
+      h.push('</div>');
+    });
+    h.push('</div>');
+    return h.join('');
+  }
+
   /* ─────────────────────────────────────────────
      4-c. 상단 드롭다운 + 전체 플레이어 페이지
      ───────────────────────────────────────────── */
@@ -2258,9 +2319,13 @@ h1{
         sub = rk.aheadRank + '위와 <b>' + rk.diff + ' XP</b> 차';
         ariaExtra = ', ' + rk.aheadRank + '위와 ' + rk.diff + ' XP 차';
       }
-      h.push('<div class="hero-rank" aria-label="XP 순위: ' + (rk.tied ? '공동 ' : '') + rk.rank + '위' + ariaExtra + '">');
-      h.push('<span class="rank-pill" data-rank="' + rankColor + '"><span class="rk-trophy" aria-hidden="true">🏆</span><span>현재 <b>' + rk.rank + '위</b></span>' + (rk.tied ? '<span class="rank-tie">공동</span>' : '') + '</span>');
+      const rankLabel = 'XP 순위: ' + (rk.tied ? '공동 ' : '') + rk.rank + '위' + ariaExtra;
+      h.push('<div class="hero-rank" aria-label="' + esc(rankLabel) + '">');
+      h.push('<button type="button" class="rank-pill" data-rank="' + rankColor + '" id="rankToggle" aria-expanded="false" aria-controls="rankList" aria-label="' + esc(rankLabel) + ' — 전체 XP 순위표">');
+      h.push('<span class="rk-trophy" aria-hidden="true">🏆</span><span>현재 <b>' + rk.rank + '위</b></span>' + (rk.tied ? '<span class="rank-tie">공동</span>' : '') + '<span class="rk-chev" aria-hidden="true">▾</span>');
+      h.push('</button>');
       if (sub) h.push('<span class="rank-diff">' + sub + '</span>');
+      h.push(rankListHtml(learner.key));
       h.push('</div>');
     }
 
@@ -2337,6 +2402,21 @@ h1{
     gradeOpen = !gradeOpen;
     uiSet(GRADE_OPEN_KEY, gradeOpen ? '1' : '0');
     applyGradeOpen();
+  }
+
+  /* XP 랭킹 순위표는 기본 접힘 — 랭킹 pill 을 누를 때만 펼쳐진다 (이 기기에서만 기억) */
+  const RANK_OPEN_KEY = 'phoneEnglish.ui.rankOpen';
+  let rankOpen = uiGet(RANK_OPEN_KEY, '0') === '1';
+  function applyRankOpen(){
+    const btn = $('rankToggle');
+    const body = $('rankList');
+    if (btn) btn.setAttribute('aria-expanded', rankOpen ? 'true' : 'false');
+    if (body) body.hidden = !rankOpen;
+  }
+  function toggleRank(){
+    rankOpen = !rankOpen;
+    uiSet(RANK_OPEN_KEY, rankOpen ? '1' : '0');
+    applyRankOpen();
   }
 
   /* ─────────────────────────────────────────────
@@ -2887,6 +2967,11 @@ h1{
       toggleGrade();
       return;
     }
+    const rankBtn = t.closest('#rankToggle');
+    if (rankBtn){
+      toggleRank();
+      return;
+    }
     const toggleBtn = t.closest('[data-toggle]');
     if (toggleBtn){
       handleToggle(toggleBtn.getAttribute('data-toggle'));
@@ -2974,6 +3059,7 @@ h1{
     $('learnerInfo').textContent = learner.info;
 
     renderHero(learner, sessions);
+    applyRankOpen();
     renderGrade(learner, sessions);
     applyGradeOpen();
     renderNext(learner, sessions);
