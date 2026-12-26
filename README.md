@@ -7,7 +7,7 @@
 
 - 메인: https://callenglish.github.io/Call-english/
 - 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `dad`, `uibin`, `iseo`, `junho`)
-- 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨겨집니다.
+- 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨어집니다. (개인 화면의 XP 랭킹 pill `🏆 현재 N위 · N위와 N XP 차`과 베스트 한 마디 말풍선은 그대로 보입니다.)
 
 ## 배포 구조
 
@@ -57,7 +57,9 @@
 
 - `extraSessions`의 키는 `seohyeon`, `dad`, `uibin`, `iseo`, `junho` 중 하나이며 값은 회차 객체의 배열입니다.
 - 회차 필드는 미니앱의 `extra_session_<학습자>_<id>` 값과 같은 형식입니다
-  (`date`, `time`, `durationSec`, `status`(`done`/`missed`), `stage`, `stageStep`, `learned`, `spoken`, `spokenNote`, `feedback`, `nextGoal`, `summary`, `shareText`, `reviewKo`, `grade`, `gradeNote`).
+  (`date`, `time`, `durationSec`, `status`(`done`/`missed`), `stage`, `stageStep`, `learned`, `spoken`, `spokenNote`, `feedback`, `nextGoal`, `summary`, `shareText`, `reviewKo`, `grade`, `gradeNote`, `bestQuote`).
+- `bestQuote`(선택)는 히어로 카드 말풍선의 '베스트 한 마디'로 표시됩니다. 없으면 그 회차 `spoken`에서 가장 긴 영어 문장을 보여 줍니다.
+- 실력 등급은 19단계(`F-` ~ `A+` · `S`)이며, 누적 XP 랭킹은 전체 플레이어 화면과 개인 화면 랭킹 pill에 자동 계산됩니다.
 - 내장 회차와 같은 날·같은 시각(`date` + `time`)인 항목, 같은 `id`의 항목은 중복으로 보지 않고 건너뜁니다.
 - 전화번호·성명 같은 민감 정보는 넣지 않습니다.
 

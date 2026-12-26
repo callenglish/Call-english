@@ -91,16 +91,25 @@
   }
 }
 
-/* 등급 색 (실력 등급 메달·단계표·회차 칩 공용) */
+/* 등급 색 (실력 등급 메달·단계표·회차 칩 공용) — 19단계 F- ~ A+ · S */
+[data-tier="F-"]{--g1:#C9D1DD;--g2:#66758C;}
 [data-tier="F"]{--g1:#CDD5E0;--g2:#7F8DA3;}
-[data-tier="F+"]{--g1:#B6C3EE;--g2:#5A72C7;}
+[data-tier="F+"]{--g1:#BCC8EE;--g2:#5568B5;}
+[data-tier="E-"]{--g1:#9EDBC9;--g2:#227D6E;}
 [data-tier="E"]{--g1:#8EDCD0;--g2:#1F8A7D;}
 [data-tier="E+"]{--g1:#96E9AC;--g2:#1D8A49;}
+[data-tier="D-"]{--g1:#A8D2F8;--g2:#2368AD;}
 [data-tier="D"]{--g1:#9BC9FF;--g2:#2060C4;}
-[data-tier="D+"]{--g1:#B8BCFF;--g2:#4749C6;}
+[data-tier="D+"]{--g1:#B4BDFF;--g2:#3F42C4;}
+[data-tier="C-"]{--g1:#CBB7FF;--g2:#6338B3;}
 [data-tier="C"]{--g1:#D3B5FF;--g2:#7437C8;}
+[data-tier="C+"]{--g1:#E2A6F7;--g2:#8A2DAD;}
+[data-tier="B-"]{--g1:#F8B5D9;--g2:#B2338A;}
 [data-tier="B"]{--g1:#F7AEDF;--g2:#B02C87;}
-[data-tier="A"]{--g1:#FFD08C;--g2:#D66A0D;}
+[data-tier="B+"]{--g1:#FF9CC2;--g2:#C42E6C;}
+[data-tier="A-"]{--g1:#FFD08C;--g2:#CF6A0D;}
+[data-tier="A"]{--g1:#FFC57A;--g2:#C25A00;}
+[data-tier="A+"]{--g1:#FFAE4F;--g2:#A24300;}
 [data-tier="S"]{--g1:#FFEB8A;--g2:#BC8A00;}
 
 *{box-sizing:border-box;}
@@ -234,6 +243,11 @@ h1{
 .back-btn:active{transform:scale(.97);}
 .back-btn .ar{font-size:16px;line-height:1;color:var(--key);}
 .all-title{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-.01em;}
+.all-sub{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:3px 10px 4px;border-radius:999px;background:var(--card);box-shadow:var(--shadow-sm);
+  font-size:12px;font-weight:800;color:var(--quiet);white-space:nowrap;
+}
 .all-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .sum-card{
   display:flex;flex-direction:column;gap:2px;min-width:0;
@@ -273,6 +287,24 @@ h1{
   font-family:Jua, Pretendard, sans-serif;font-size:21px;line-height:1;letter-spacing:-.02em;
   box-shadow:0 2px 0 var(--g2);
 }
+.pcard-rankrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.pcard-rank{
+  display:inline-flex;align-items:baseline;gap:2px;flex:none;
+  padding:3px 10px 4px;border-radius:999px;
+  background:var(--fill);color:var(--text);
+  font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:14.5px;line-height:1.2;
+  white-space:nowrap;box-shadow:0 2px 0 rgb(20 50 100 / .08);
+}
+.pcard-rank small{font-family:Pretendard, system-ui, sans-serif;font-size:10.5px;font-weight:800;opacity:.72;margin-left:2px;}
+.pcard-rank.r1{background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);color:#3B2700;box-shadow:0 2px 0 #C98A12;}
+.pcard-rank.r2{background:linear-gradient(180deg,#E8F1FF 0%,#BED5F8 100%);color:#153461;box-shadow:0 2px 0 #8FADD8;}
+.pcard-rank.r3{background:linear-gradient(180deg,#FFE0C2 0%,#F5BE8A 100%);color:#4A2A08;box-shadow:0 2px 0 #CE8B4A;}
+@media (prefers-color-scheme: dark){
+  .pcard-rank.r2{background:linear-gradient(180deg,#3D5B8C 0%,#2C4775 100%);color:#EAF2FF;box-shadow:0 2px 0 #1B2F51;}
+  .pcard-rank.r3{background:linear-gradient(180deg,#8C5B34 0%,#6E4526 100%);color:#FFF1E2;box-shadow:0 2px 0 #4A2D16;}
+}
+.pcard-xptot{font-size:12px;font-weight:700;color:var(--quiet);white-space:nowrap;}
+.pcard-xptot b{font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.02em;}
 .pcard-xp{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .pcard-lvrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .pcard-lv{font-family:Jua, Pretendard, sans-serif;font-size:16px;line-height:1.2;color:var(--text);}
@@ -340,13 +372,40 @@ h1{
   background:var(--sky-pill);border-radius:999px;padding:1px 9px;line-height:1.55;white-space:nowrap;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;
 }
+/* 캐릭터 + 베스트 한 마디 말풍선 */
+.hero-stage{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  gap:6px;min-width:0;margin-top:2px;
+}
 .hero-char{
-  position:relative;z-index:1;
-  width:148px;height:148px;margin:-6px auto -10px;
+  position:relative;flex:none;
+  width:134px;height:134px;margin:-4px 0 -8px;
   animation:bob 3.4s ease-in-out infinite;
 }
 .hero-char svg{display:block;width:100%;height:100%;}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.speech{
+  position:relative;flex:1 1 0;min-width:0;max-width:250px;
+  background:#FFFFFF;color:#12223D;
+  border-radius:16px 16px 16px 5px;
+  padding:8px 11px 9px;margin-bottom:22px;
+  box-shadow:0 3px 0 rgb(20 50 100 / .10), 0 8px 16px rgb(20 50 100 / .10);
+  animation:speechIn .32s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes speechIn{from{opacity:0;transform:translateY(4px) scale(.96);}to{opacity:1;transform:none;}}
+.speech::before{
+  content:"";position:absolute;left:-8px;top:15px;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:9px solid #FFFFFF;
+}
+.speech-k{display:block;font-size:10.5px;font-weight:800;color:#5A7090;line-height:1.3;margin-bottom:2px;letter-spacing:-.01em;}
+.speech-q{font-size:13.5px;font-weight:800;line-height:1.38;letter-spacing:-.01em;overflow-wrap:anywhere;}
+.speech.is-empty{background:rgb(255 255 255 / .86);box-shadow:0 3px 0 rgb(20 50 100 / .08);}
+.speech.is-empty::before{border-right-color:rgb(255 255 255 / .86);}
+.speech.is-empty .speech-q{font-weight:700;color:#3E5473;}
+@media (max-width:359px){
+  .hero-char{width:112px;height:112px;}
+  .speech-q{font-size:12.5px;}
+}
 
 .hero-panel{
   position:relative;background:var(--card);
@@ -375,6 +434,28 @@ h1{
 @keyframes xpGrow{from{width:0;}to{width:var(--w,0%);}}
 .xp-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--quiet);}
 .xp-foot b{color:var(--text);font-weight:800;}
+
+/* ── XP 랭킹 pill (개인 상세 히어로) ── */
+.hero-rank{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;}
+.rank-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 12px 5px 10px;border-radius:999px;
+  background:var(--fill);color:var(--text);
+  font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;
+}
+.rank-pill .rk-trophy{font-size:15px;line-height:1;}
+.rank-pill b{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:17px;line-height:1;}
+.rank-pill[data-rank="1"]{background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);color:#3B2700;box-shadow:0 2px 0 #C98A12;}
+.rank-pill[data-rank="2"]{background:linear-gradient(180deg,#E8F1FF 0%,#BED5F8 100%);color:#153461;box-shadow:0 2px 0 #8FADD8;}
+.rank-pill[data-rank="3"]{background:linear-gradient(180deg,#FFE0C2 0%,#F5BE8A 100%);color:#4A2A08;box-shadow:0 2px 0 #CE8B4A;}
+@media (prefers-color-scheme: dark){
+  .rank-pill[data-rank="2"]{background:linear-gradient(180deg,#3D5B8C 0%,#2C4775 100%);color:#EAF2FF;box-shadow:0 2px 0 #1B2F51;}
+  .rank-pill[data-rank="3"]{background:linear-gradient(180deg,#8C5B34 0%,#6E4526 100%);color:#FFF1E2;box-shadow:0 2px 0 #4A2D16;}
+}
+.rank-tie{font-size:10.5px;font-weight:800;padding:1px 6px 2px;border-radius:999px;background:rgb(0 0 0 / .12);}
+.rank-pill[data-rank="1"] .rank-tie{background:rgb(59 39 0 / .14);}
+.rank-diff{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.3;}
+.rank-diff b{color:var(--text);font-weight:800;}
 
 .evo-next{
   display:flex;align-items:center;gap:10px;min-width:0;
@@ -416,17 +497,22 @@ h1{
 .grade-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
 .grade-note{font-size:14.5px;font-weight:600;line-height:1.5;color:var(--text);}
 .grade-meta{font-size:12px;color:var(--quiet);}
-.grade-ladder{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:13px;}
-.gl{
-  height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
-  font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:-.02em;
+/* 19단계 학점형 단계표: F·E·D·C·B·A 6묶음 × (-·0·+) 3칸 + S (7열, 모바일 가로 넘침 없음) */
+.grade-ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:13px;align-items:stretch;}
+.gl-grp{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.gl-head{text-align:center;font-family:Jua, Pretendard, sans-serif;font-size:12.5px;line-height:1.2;color:var(--quiet);}
+.gl-cell{
+  height:25px;border-radius:8px;display:flex;align-items:center;justify-content:center;min-width:0;
+  font-size:11px;font-weight:700;color:var(--faint);letter-spacing:-.02em;
   border:1.5px dashed var(--line);background:transparent;
 }
-.gl.done{background:var(--fill);border-color:transparent;color:var(--quiet);}
-.gl.now{
-  background:var(--g1);color:#0D1F35;border:2px solid var(--g2);border-radius:10px;
-  font-size:13px;font-weight:800;box-shadow:0 2px 0 var(--g2);
+.gl-cell.done{background:var(--fill);border-color:transparent;color:var(--quiet);}
+.gl-cell.now{
+  background:var(--g1);color:#0D1F35;border:2px solid var(--g2);border-radius:9px;
+  font-size:12px;font-weight:800;box-shadow:0 2px 0 var(--g2);
 }
+.gl-grp.s-col .gl-cell{flex:1 1 auto;height:auto;min-height:25px;font-size:12px;font-weight:800;}
+.gl-grp.s-col .gl-cell.done,.gl-grp.s-col .gl-cell.now{font-size:13px;}
 /* 실력 등급 카드는 기본 접힘 — 이 바를 누르면 펼쳐진다 */
 .grade-card{padding-top:14px;padding-bottom:14px;}
 .grade-toggle{
@@ -730,6 +816,7 @@ h1{
     <div class="all-head">
       <button class="back-btn" id="allBackBtn" type="button" aria-label="현재 학습자 상세 페이지로 돌아가기"><span class="ar" aria-hidden="true">←</span><span>돌아가기</span></button>
       <h2 class="all-title" id="allTitle">👥 전체 플레이어</h2>
+      <span class="all-sub">🏆 누적 XP 높은 순</span>
     </div>
     <div class="all-summary" id="allSummary" aria-label="전체 요약"></div>
     <div class="pcard-grid" id="playerGrid" aria-label="전체 학습자 목록"></div>
@@ -766,6 +853,7 @@ h1{
      페이지가 열릴 때 ./data.json?t=<시각>을 읽어 이 목록에 합치고 날짜순으로 정렬한다.
      failed → 내장 데이터만으로 그린다.
      optional: grade("D"), gradeNote("...") → 그 회차가 최신 등급이 된다.
+     optional: bestQuote("...") → 히어로 말풍선의 '베스트 한 마디'가 된다.
      ───────────────────────────────────────────── */
 
   const LEARNERS = {
@@ -829,6 +917,7 @@ h1{
           stageStep: 0,
           learned: ['I like ~', "It's ~"],
           spoken: ["I'm happy.", 'I like strawberry.', 'My favorite animal is tiger.', 'I like tiger.', "It's red.", "It's yellow.", 'Let me try.'],
+          bestQuote: 'My favorite animal is tiger.',
           feedback: "단어 위주에서 완전한 문장(`I like ~`, `It's ~`)으로 크게 성장. 다음(12/28 월 10:00) 목표는 최소 5~7분 이상, `I want ~`와 포켓몬·축구 주제 확장, 충분한 답변 대기(5~6초).",
           nextGoal: '최소 5~7분 이상, `I want ~`와 포켓몬·축구 주제 확장, 충분한 답변 대기(5~6초)'
         }
@@ -887,6 +976,7 @@ h1{
           learned: ['Hello.', 'How are you?', "I'm good, thank you.", 'Merry Christmas!', 'Goodbye.'],
           spoken: ['Hello.', 'How are you?', "I'm good, thank you.", 'Merry Christmas!', 'Goodbye.'],
           spokenNote: '5개 표현 모두 큰 소리로 따라 하셨어요. 마지막엔 먼저 `Merry Christmas. Goodbye.`라고 인사하셨고, `How are you today?` 질문 응답 감을 잡으셨어요.',
+          bestQuote: 'Merry Christmas. Goodbye.',
           feedback: "처음엔 질문을 그대로 따라 하시는 경향이 있었지만, 안내 후 `I'm good, thank you.`로 정확히 답하셨어요. `Not bad.`는 발음이 조금 흔들려 다음 기회에 가볍게 다시 해요.",
           nextGoal: "최소 5~10분 호흡 · `I'm happy.` / `I'm tired.` / `And you?` 되묻기 연습",
           reviewKo: '[오늘의 전화영어 복습] 헬로우(안녕하세요) / 하우 아 유?(잘 지내세요?) / 아임 굿, 땡큐(좋아요, 고마워요) / 메리 크리스마스! / 굿바이(안녕히 계세요)'
@@ -923,6 +1013,7 @@ h1{
       },
       /* 첫 회차 전(0회차)일 때 다음 수업 카드에 보여 줄 기본 목표 */
       nextGoal: '포켓몬 양자택일 질문으로 긴장 풀고 한 단어 대답하기',
+      bestQuote: '곧 첫 마디가 채워져요!',
       waitingNote: '첫 전화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       evolutions: [
         { minLv: 1, id: 'mysteryEgg', name: '신비한 알', title: '수줍은 첫걸음' },
@@ -964,6 +1055,7 @@ h1{
       },
       /* 첫 회차 전(0회차)일 때 다음 수업 카드에 보여 줄 기본 목표 */
       nextGoal: "아는 동물·색깔·날씨 단어를 `It's ~`, `I like ~` 한 문장으로 이어 말하기",
+      bestQuote: '곧 첫 마디가 채워져요!',
       waitingNote: '이서의 첫 역할놀이 통화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       evolutions: [
         { minLv: 1, id: 'tinySeed', name: '작은 씨앗', title: '호기심 통통 씨앗' },
@@ -1000,8 +1092,8 @@ h1{
       schedule: null,
       freeNote: '정기 예약 없이 원할 때 — 주 1회 실전 점검 통화를 진행해요',
       grade: {
-        grade: 'B',
-        note: 'CEFR B1(중급) 판정! 일상과 경험을 긴 문장으로 자연스럽게 이어 말해요.'
+        grade: 'B-',
+        note: 'CEFR B1 초입! 일상과 경험을 긴 문장으로 자연스럽게 이어 말해요.'
       },
       evolutions: [
         { minLv: 1, id: 'challenger', name: '도전자', title: '용기 낸 첫 도전자' },
@@ -1040,8 +1132,9 @@ h1{
           spoken: ['KTL 의료기기 시험 직무 설명', '가족·크리스마스 집콕 계획 설명', '미국(LA·라스베이거스·그랜드캐니언) 운전 경험 설명', '외국인 친구 사귀기 목표 설명'],
           feedback: '긴 문장으로 직무·가족·여행 경험을 막힘없이 연결해 말하셨어요. 매일 회화는 GPT로, 주 1회 실전 점검은 피클로 진행 중!',
           nextGoal: 'B2 승급을 위해 연결어와 과거 시제 스토리텔링 다듬기',
-          grade: 'B',
-          gradeNote: 'CEFR B1(중급) 판정! 일상과 경험을 긴 문장으로 자연스럽게 이어 말해요.'
+          grade: 'B-',
+          gradeNote: 'CEFR B1 초입! 일상과 경험을 긴 문장으로 자연스럽게 이어 말해요.',
+          bestQuote: 'I work at Korea Testing Laboratory.'
         }
       ]
     }
@@ -1542,9 +1635,15 @@ h1{
 
   /* ─────────────────────────────────────────────
      2-b. 등급 사다리 · 경험치(XP) 규칙
+     19단계 학점형 등급: F- ~ A+ · S (F·E·D·C·B·A 6묶음 × -·0·+ + S)
      XP = 완료 회차 기본 20 + 통화 10초당 1 + 발화 문장당 8 (부재중 0)
      ───────────────────────────────────────────── */
-  const GRADES = ['F', 'F+', 'E', 'E+', 'D', 'D+', 'C', 'B', 'A', 'S'];
+  const GRADES = ['F-', 'F', 'F+', 'E-', 'E', 'E+', 'D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+', 'S'];
+  const GRADE_GROUPS = [
+    ['F-', 'F', 'F+'], ['E-', 'E', 'E+'], ['D-', 'D', 'D+'],
+    ['C-', 'C', 'C+'], ['B-', 'B', 'B+'], ['A-', 'A', 'A+'],
+    ['S']
+  ];
   const XP_THRESH = [0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700];
 
   function xpForLevel(lv){
@@ -1710,7 +1809,8 @@ h1{
       shareText: obj.shareText ? String(obj.shareText) : '',
       reviewKo: obj.reviewKo ? String(obj.reviewKo) : '',
       grade: obj.grade ? String(obj.grade).trim() : '',
-      gradeNote: obj.gradeNote ? String(obj.gradeNote) : ''
+      gradeNote: obj.gradeNote ? String(obj.gradeNote) : '',
+      bestQuote: obj.bestQuote ? String(obj.bestQuote).trim() : ''
     };
   }
 
@@ -1814,7 +1914,8 @@ h1{
       shareText: s.shareText || '',
       reviewKo: s.reviewKo || '',
       grade: s.grade ? String(s.grade).trim() : '',
-      gradeNote: s.gradeNote || ''
+      gradeNote: s.gradeNote || '',
+      bestQuote: s.bestQuote ? String(s.bestQuote).trim() : ''
     };
   }
 
@@ -1940,6 +2041,73 @@ h1{
   }
 
   /* ─────────────────────────────────────────────
+     4-b. 베스트 한 마디 · XP 랭킹
+     베스트 한 마디: 최신 완료 회차의 bestQuote → 없으면 그 회차 spoken 중
+       가장 긴 영어 문장 → 완료 회차가 없으면 learner.bestQuote(첫 마디 대기 문구)
+     XP 랭킹: 모든 학습자의 누적 XP(내장 + extra_session_* / data.json) 내림차순.
+       동점은 같은 순위(공동), 정렬은 XP → 완료 회차 → 기본 순서.
+     ───────────────────────────────────────────── */
+  const NO_QUOTE_YET = '곧 첫 마디가 채워져요!';
+
+  function bestQuoteFor(learner, sessions){
+    const done = sessions.filter(function(s){ return s.status !== 'missed'; });
+    for (let i = done.length - 1; i >= 0; i--){
+      const s = done[i];
+      if (s.bestQuote) return { text: s.bestQuote, from: s };
+      if (s.spoken.length){
+        let en = '', any = '';
+        s.spoken.forEach(function(t){
+          if (t.length > any.length) any = t;
+          if (/[A-Za-z]/.test(t) && t.length > en.length) en = t;
+        });
+        const pick = en || any;
+        if (pick) return { text: pick, from: s };
+      }
+    }
+    return { text: learner.bestQuote || NO_QUOTE_YET, from: null };
+  }
+
+  function buildRanking(){
+    const rows = LEARNER_ORDER.map(function(key, idx){
+      return { key: key, idx: idx, learner: LEARNERS[key], stats: learnerStats(LEARNERS[key]), rank: 1, tied: false };
+    });
+    rows.forEach(function(r){
+      r.rank = 1 + rows.filter(function(o){ return o.stats.totalXp > r.stats.totalXp; }).length;
+      r.tied = rows.some(function(o){ return o.key !== r.key && o.stats.totalXp === r.stats.totalXp; });
+    });
+    const sorted = rows.slice().sort(function(a, b){
+      if (b.stats.totalXp !== a.stats.totalXp) return b.stats.totalXp - a.stats.totalXp;
+      if (b.stats.doneCount !== a.stats.doneCount) return b.stats.doneCount - a.stats.doneCount;
+      return a.idx - b.idx;
+    });
+    return { rows: rows, sorted: sorted };
+  }
+
+  function rankInfoFor(key){
+    const ranking = buildRanking();
+    let me = null;
+    ranking.rows.forEach(function(r){ if (r.key === key) me = r; });
+    if (!me) return null;
+    const above = ranking.rows.filter(function(o){ return o.stats.totalXp > me.stats.totalXp; });
+    const below = ranking.rows.filter(function(o){ return o.stats.totalXp < me.stats.totalXp; });
+    let diff = null, aheadRank = null, behindDiff = null, behindRank = null;
+    if (above.length){
+      const nearest = Math.min.apply(null, above.map(function(o){ return o.stats.totalXp; }));
+      diff = nearest - me.stats.totalXp;
+      aheadRank = 1 + ranking.rows.filter(function(o){ return o.stats.totalXp > nearest; }).length;
+    }
+    if (below.length){
+      const nearest = Math.max.apply(null, below.map(function(o){ return o.stats.totalXp; }));
+      behindDiff = me.stats.totalXp - nearest;
+      behindRank = 1 + ranking.rows.filter(function(o){ return o.stats.totalXp > nearest; }).length;
+    }
+    return {
+      key: key, rank: me.rank, tied: me.tied, totalXp: me.stats.totalXp,
+      diff: diff, aheadRank: aheadRank, behindDiff: behindDiff, behindRank: behindRank
+    };
+  }
+
+  /* ─────────────────────────────────────────────
      4-c. 상단 드롭다운 + 전체 플레이어 페이지
      ───────────────────────────────────────────── */
   function renderDropdown(){
@@ -1984,10 +2152,12 @@ h1{
   }
 
   function renderAllPlayers(){
-    const stats = LEARNER_ORDER.map(function(key){ return learnerStats(LEARNERS[key]); });
-    const totalLearners = stats.length;
-    const totalDone = stats.reduce(function(a, s){ return a + s.doneCount; }, 0);
-    const totalSec = stats.reduce(function(a, s){ return a + s.totalSec; }, 0);
+    /* XP 랭킹: 누적 XP 내림차순 정렬 + 순위 배지 */
+    const ranking = buildRanking();
+    const rows = ranking.sorted;
+    const totalLearners = rows.length;
+    const totalDone = rows.reduce(function(a, r){ return a + r.stats.doneCount; }, 0);
+    const totalSec = rows.reduce(function(a, r){ return a + r.stats.totalSec; }, 0);
 
     const sm = [];
     sm.push('<div class="sum-card"><span class="sum-k">총 수강생</span><span class="sum-v">' + totalLearners + '<small>명</small></span></div>');
@@ -1995,11 +2165,18 @@ h1{
     sm.push('<div class="sum-card"><span class="sum-k">누적 통화 시간</span><span class="sum-v">' + esc(fmtTotalDur(totalSec)) + '</span></div>');
     $('allSummary').innerHTML = sm.join('');
 
-    const cards = stats.map(function(st){
+    const cards = rows.map(function(r){
+      const st = r.stats;
       const l = st.learner;
       const g = esc(st.grade);
+      const rankCls = r.rank === 1 ? 'r1' : (r.rank === 2 ? 'r2' : (r.rank === 3 ? 'r3' : 'rn'));
+      const rankTxt = (r.rank === 1 ? '👑 ' : '') + r.rank + '위' + (r.tied ? '<small>공동</small>' : '');
       const c = [];
-      c.push('<button class="pcard" type="button" data-open-learner="' + esc(l.key) + '" aria-label="' + esc(l.name) + ' 상세 성장 페이지 보기 — Lv.' + st.lv + ', 실력 등급 ' + g + '">');
+      c.push('<button class="pcard" type="button" data-open-learner="' + esc(l.key) + '" data-rank="' + r.rank + '" aria-label="' + esc(l.name) + ' — 누적 XP 랭킹 ' + (r.tied ? '공동 ' : '') + r.rank + '위, 누적 ' + st.totalXp + ' XP, Lv.' + st.lv + ', 실력 등급 ' + g + '. 상세 성장 페이지 보기">');
+      c.push('<span class="pcard-rankrow">');
+      c.push('<span class="pcard-rank ' + rankCls + '">' + rankTxt + '</span>');
+      c.push('<span class="pcard-xptot">누적 <b>' + st.totalXp + '</b> XP</span>');
+      c.push('</span>');
       c.push('<span class="pcard-top">');
       c.push('<span class="pcard-char" aria-hidden="true">' + charSvg(st.evo.id, '') + '</span>');
       c.push('<span class="pcard-who">');
@@ -2048,13 +2225,44 @@ h1{
     h.push('<span class="lv-badge" aria-label="레벨 ' + lv + '"><span class="lv-k">Lv.</span><span class="lv-n">' + lv + '</span></span>');
     h.push('<span class="hero-titles"><span class="hero-title">' + esc(evo.title) + '</span><span class="hero-evo">' + esc(evo.name) + '</span></span>');
     h.push('</div>');
+    /* 캐릭터 옆 말풍선: 베스트 한 마디 (최신 완료 회차 bestQuote → spoken 최장 영어 문장 → 대기 문구) */
+    const bq = bestQuoteFor(learner, sessions);
+    const qText = bq.text.length > 110 ? bq.text.slice(0, 109).trim() + '…' : bq.text;
+    h.push('<div class="hero-stage">');
     h.push('<div class="hero-char">' + charSvg(evo.id, evo.name) + '</div>');
+    h.push('<div class="speech' + (bq.from ? '' : ' is-empty') + '" role="note" aria-label="베스트 한 마디: ' + esc(qText) + '">');
+    h.push('<span class="speech-k">베스트 한 마디' + (bq.from ? ' · ' + bq.from.no + '회차' : '') + '</span>');
+    h.push('<p class="speech-q">' + (bq.from ? '“' + esc(qText) + '”' : esc(qText)) + '</p>');
+    h.push('</div>');
+    h.push('</div>');
     h.push('</div>');
 
     h.push('<div class="hero-panel">');
     h.push('<div class="xp-head"><span class="xp-label">경험치</span><span class="xp-val"><b>' + totalXp + '</b> / ' + lvNext + ' XP</span></div>');
     h.push('<div class="xp-bar" role="progressbar" aria-valuemin="' + lvStart + '" aria-valuemax="' + lvNext + '" aria-valuenow="' + totalXp + '" aria-label="Lv.' + lv + ' 경험치 게이지"><i class="xp-fill" style="--w:' + pct + '%' + (totalXp === 0 ? ';min-width:0' : '') + '"></i></div>');
     h.push('<div class="xp-foot"><span>다음 레벨까지 <b>' + needLv + ' XP</b></span><span>' + pct + '%</span></div>');
+
+    /* XP 랭킹 pill: 현재 순위 + 바로 윗사람과의 XP 차 */
+    const rk = rankInfoFor(learner.key);
+    if (rk){
+      const rankColor = rk.rank <= 3 ? String(rk.rank) : 'n';
+      let sub = '', ariaExtra = '';
+      if (rk.rank === 1){
+        if (rk.behindDiff != null){
+          sub = '선두! ' + rk.behindRank + '위와 <b>' + rk.behindDiff + ' XP</b> 차';
+          ariaExtra = ', ' + rk.behindRank + '위와 ' + rk.behindDiff + ' XP 차';
+        } else {
+          sub = rk.tied ? '아직 모두 0 XP' : '선두!';
+        }
+      } else if (rk.diff != null){
+        sub = rk.aheadRank + '위와 <b>' + rk.diff + ' XP</b> 차';
+        ariaExtra = ', ' + rk.aheadRank + '위와 ' + rk.diff + ' XP 차';
+      }
+      h.push('<div class="hero-rank" aria-label="XP 순위: ' + (rk.tied ? '공동 ' : '') + rk.rank + '위' + ariaExtra + '">');
+      h.push('<span class="rank-pill" data-rank="' + rankColor + '"><span class="rk-trophy" aria-hidden="true">🏆</span><span>현재 <b>' + rk.rank + '위</b></span>' + (rk.tied ? '<span class="rank-tie">공동</span>' : '') + '</span>');
+      if (sub) h.push('<span class="rank-diff">' + sub + '</span>');
+      h.push('</div>');
+    }
 
     if (nextEvo){
       const needEvo = Math.max(0, xpForLevel(nextEvo.minLv) - totalXp);
@@ -2100,10 +2308,17 @@ h1{
       : (learner.waitingNote ? '피클 판정 · 첫 수업 대기 중' : '피클 판정 · 기본 등급')) + '</p>');
     h.push('</div></div>');
 
-    h.push('<ol class="grade-ladder" aria-label="실력 등급 단계 (' + esc(res.grade) + ')">');
-    GRADES.forEach(function(g, i){
-      const cls = i < gi ? 'gl done' : (i === gi ? 'gl now' : 'gl');
-      h.push('<li class="' + cls + '"' + (i === gi ? ' aria-current="true" data-tier="' + esc(g) + '"' : '') + '>' + esc(g) + '</li>');
+    h.push('<ol class="grade-ladder" aria-label="실력 등급 단계 (19단계, 현재 ' + esc(res.grade) + ')">');
+    GRADE_GROUPS.forEach(function(group){
+      const isS = group.length === 1;
+      h.push('<li class="gl-grp' + (isS ? ' s-col' : '') + '">');
+      h.push('<span class="gl-head" aria-hidden="true">' + esc(group[0].charAt(0)) + '</span>');
+      group.forEach(function(g){
+        const i = GRADES.indexOf(g);
+        const cls = i < gi ? 'gl-cell done' : (i === gi ? 'gl-cell now' : 'gl-cell');
+        h.push('<span class="' + cls + '"' + (i === gi ? ' aria-current="true" data-tier="' + esc(g) + '"' : '') + '>' + esc(g) + '</span>');
+      });
+      h.push('</li>');
     });
     h.push('</ol>');
     $('gradeBody').innerHTML = h.join('');
@@ -2717,7 +2932,7 @@ h1{
   function sigFor(learnerKey){
     const sessions = getSessions(LEARNERS[learnerKey]);
     return JSON.stringify(sessions.map(function(s){
-      return [s.id, s.date, s.time, s.durationSec, s.status, s.stage, s.stageStep, s.learned, s.spoken, s.spokenNote, s.feedback, s.nextGoal, s.summary, s.shareText, s.reviewKo, s.grade, s.gradeNote];
+      return [s.id, s.date, s.time, s.durationSec, s.status, s.stage, s.stageStep, s.learned, s.spoken, s.spokenNote, s.feedback, s.nextGoal, s.summary, s.shareText, s.reviewKo, s.grade, s.gradeNote, s.bestQuote];
     }));
   }
 
