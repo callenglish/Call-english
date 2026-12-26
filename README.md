@@ -9,6 +9,12 @@
 - 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `dad`, `uibin`, `iseo`, `junho`)
 - 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨겨집니다.
 
+## 배포 구조
+
+- GitHub Pages 소스: `gh-pages` 브랜치 `/ (root)` (GitHub Pages 자동 활성화 경로).
+- `main` 브랜치와 `gh-pages` 브랜치는 항상 같은 내용으로 함께 푸시합니다.
+  - `git push origin HEAD:refs/heads/main HEAD:refs/heads/gh-pages`
+
 ## 구성
 
 - `index.html` — 화면 (미니앱 `mini-apps/phone-english-tracker/index.html`을 웹용으로 빌드한 파일)
@@ -54,3 +60,9 @@
   (`date`, `time`, `durationSec`, `status`(`done`/`missed`), `stage`, `stageStep`, `learned`, `spoken`, `spokenNote`, `feedback`, `nextGoal`, `summary`, `shareText`, `reviewKo`, `grade`, `gradeNote`).
 - 내장 회차와 같은 날·같은 시각(`date` + `time`)인 항목, 같은 `id`의 항목은 중복으로 보지 않고 건너뜁니다.
 - 전화번호·성명 같은 민감 정보는 넣지 않습니다.
+
+## 갱신 방법
+
+- 새 회차 추가: `python3 github-pages/tools/add_session.py <learner> <YYYY-MM-DD> --json '<회차 JSON>'`
+  (data.json 갱신 → 커밋 → main·gh-pages 푸시까지 한 번에)
+- 화면(`index.html`) 변경: `python3 github-pages/tools/build_web.py` 로 미니앱 원본에서 다시 빌드 → 커밋 → 위 두 브랜치에 함께 푸시.
