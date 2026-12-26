@@ -1,10 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T22:56:05+09:00",
+  "updatedAt": "2026-12-26T23:07:23+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [],
-    "uibin": [],
+    "uibin": [
+      {
+        "time": "19:00",
+        "durationSec": 180,
+        "status": "done",
+        "stage": "1~2주 차 · 긴장 풀기",
+        "stageStep": 0,
+        "learned": [
+          "Pikachu!"
+        ],
+        "spoken": [
+          "Pikachu!",
+          "Eevee!"
+        ],
+        "feedback": "(웹 동기화 확인용 임시 데이터입니다) 양자택일 질문에 한 단어로 답했어요.",
+        "nextGoal": "(임시) 되돌릴 예정",
+        "date": "2026-12-27",
+        "id": "2026-12-27"
+      }
+    ],
     "iseo": [],
     "junho": []
   }
