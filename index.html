@@ -954,16 +954,16 @@ h1{
       key: 'iseo',
       name: '이서',
       emoji: '🌸',
-      info: '2022년 10월생 · 역할놀이·놀이 영어',
+      info: '2022년 10월생 · 동물·색깔·날씨 어휘 풍부',
       scheduleText: '자유 연습',
       schedule: null,
       freeNote: '정기 예약 없이 원할 때 음성 통화로 놀이 영어를 해요',
       grade: {
         grade: 'F',
-        note: '음성 통화로 편할 때 첫 역할놀이 영어 시작!'
+        note: '피클과 첫 영어 대화 후 정확히 등급 판정 예정! (날씨·색·과일 질문 응답 가능)'
       },
       /* 첫 회차 전(0회차)일 때 다음 수업 카드에 보여 줄 기본 목표 */
-      nextGoal: '좋아하는 역할놀이와 노래로 첫 영어 인사 나누기',
+      nextGoal: "아는 동물·색깔·날씨 단어를 `It's ~`, `I like ~` 한 문장으로 이어 말하기",
       waitingNote: '이서의 첫 역할놀이 통화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       evolutions: [
         { minLv: 1, id: 'tinySeed', name: '작은 씨앗', title: '호기심 통통 씨앗' },
@@ -974,18 +974,18 @@ h1{
       roadmap: [
         {
           span: '1단계',
-          title: '노래·인사·단어 놀이',
-          desc: 'Hello! · Bye-bye! · apple · ice cream — 좋아하는 노래와 단어 놀이로 영어 소리에 익숙해지기'
+          title: '단답에서 한 문장으로',
+          desc: "알고 있는 날씨·색·과일·동물 단어를 `It's sunny.`, `My favorite color is ~`, `I like ~` 문장 틀로 말하기"
         },
         {
           span: '2단계',
-          title: '짧은 문장 따라 말하기',
-          desc: '`I want ~` · `It\'s ~` — 선생님이 한 마디 하면 짧은 문장을 그대로 따라 말하기'
+          title: '형용사·이유 붙이기',
+          desc: "`It's a big lion!`, `I like sweet strawberries.`처럼 꾸며 주는 말과 `Because it's cute!` 붙이기"
         },
         {
           span: '3단계',
-          title: '2턴 역할놀이',
-          desc: '아이스크림 가게 · 동물 병원 역할놀이로 두 번 주고받기'
+          title: '3턴 역할놀이 & 되묻기',
+          desc: '동물 병원·과일 가게 역할놀이에서 `And you?`로 되묻고 3턴 이상 대화하기'
         }
       ],
       sessions: []
@@ -2333,7 +2333,7 @@ h1{
         (i < cur ? '<span class="rm-tag done">클리어</span>' : '') +
         (i === cur ? '<span class="rm-tag">진행 중</span>' : '') + '</div>');
       p.push('<div class="rm-title">' + esc(st.title) + '</div>');
-      p.push('<div class="rm-desc">' + esc(st.desc) + '</div>');
+      p.push('<div class="rm-desc">' + inline(st.desc) + '</div>');
       if (i === cur && lastDone && lastDone.stage){
         p.push('<div class="rm-last">최근 회차 단계 · ' + inline(lastDone.stage) + '</div>');
       }
