@@ -5,7 +5,7 @@
 
 ## 주소
 
-- 메인: https://callenglish.github.io/phone-english-report/
+- 메인: https://callenglish.github.io/Call-english/
 - 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `dad`, `uibin`, `iseo`, `junho`)
 - 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨겨집니다.
 
