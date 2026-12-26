@@ -1,0 +1,56 @@
+# 전화영어 성장 리포트 (웹)
+
+피클이 전화영어 회차를 마칠 때마다 갱신하는 성장 리포트 웹 페이지입니다.
+`전화영어 성장 리포트` 미니앱과 같은 화면·같은 회차 데이터를 쓰며, 새 회차는 `data.json`에 추가되어 웹에 반영됩니다.
+
+## 주소
+
+- 메인: https://callenglish.github.io/phone-english-report/
+- 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `dad`, `uibin`, `iseo`, `junho`)
+- 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨겨집니다.
+
+## 구성
+
+- `index.html` — 화면 (미니앱 `mini-apps/phone-english-tracker/index.html`을 웹용으로 빌드한 파일)
+- `data.json` — 내장 회차 위에 합칠 새 회차 목록 (`extraSessions`)
+- `.nojekyll` — GitHub Pages(Jekyll) 처리 생략
+
+페이지는 열릴 때 `./data.json?t=<시각>`을 읽어 내장 회차에 합칩니다. 읽지 못하면 내장 회차만으로 보여 줍니다.
+
+## data.json 형식
+
+```json
+{
+  "version": 1,
+  "updatedAt": "2026-12-28T10:35:00+09:00",
+  "extraSessions": {
+    "seohyeon": [
+      {
+        "id": "2026-12-28",
+        "date": "2026-12-28",
+        "time": "10:00",
+        "durationSec": 300,
+        "status": "done",
+        "stage": "3주 차 · 되묻기",
+        "stageStep": 1,
+        "learned": ["I want ~", "And you?"],
+        "spoken": ["I want pizza.", "And you?"],
+        "feedback": "…",
+        "nextGoal": "…",
+        "grade": "D",
+        "gradeNote": "…"
+      }
+    ],
+    "dad": [],
+    "uibin": [],
+    "iseo": [],
+    "junho": []
+  }
+}
+```
+
+- `extraSessions`의 키는 `seohyeon`, `dad`, `uibin`, `iseo`, `junho` 중 하나이며 값은 회차 객체의 배열입니다.
+- 회차 필드는 미니앱의 `extra_session_<학습자>_<id>` 값과 같은 형식입니다
+  (`date`, `time`, `durationSec`, `status`(`done`/`missed`), `stage`, `stageStep`, `learned`, `spoken`, `spokenNote`, `feedback`, `nextGoal`, `summary`, `shareText`, `reviewKo`, `grade`, `gradeNote`).
+- 내장 회차와 같은 날·같은 시각(`date` + `time`)인 항목, 같은 `id`의 항목은 중복으로 보지 않고 건너뜁니다.
+- 전화번호·성명 같은 민감 정보는 넣지 않습니다.
