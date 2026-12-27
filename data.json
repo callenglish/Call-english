@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:32:25+09:00",
+  "updatedAt": "2026-12-27T12:36:46+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [
@@ -72,6 +72,34 @@
         "gradeNote": "E- 승급! 역할놀이 문장 'Welcome to Pickle's shop.'을 또박또박 말했어요.",
         "bestQuote": "Welcome to Pickle's shop.",
         "reviewKo": "과일 가게 놀이에서 Welcome to Pickle's shop을 또렷하게 말했어요!"
+      },
+      {
+        "id": "2026-12-27-3",
+        "date": "2026-12-27",
+        "time": "12:33",
+        "durationSec": 179,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "I like it.",
+          "Do you like dogs?",
+          "See you later."
+        ],
+        "spoken": [
+          "Pickle.",
+          "I like it.",
+          "What?",
+          "No.",
+          "Bye-bye.",
+          "See you later."
+        ],
+        "feedback": "I like it.을 여러 번 따라 말하고, 질문에 No.와 What?으로 반응하며 마지막엔 See you later. 인사까지 스스로 했어요!",
+        "nextGoal": "It's ~ / I like ~에 색깔이나 이유 한 마디 붙여 보기",
+        "grade": "E",
+        "gradeNote": "E 승급! I like it., What?, See you later.까지 자연스럽게 주고받았어요.",
+        "bestQuote": "See you later.",
+        "reviewKo": "오늘은 마지막에 See you later 인사까지 먼저 해 줬어요!"
       }
     ],
     "doa": [
