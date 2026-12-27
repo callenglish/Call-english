@@ -1,8 +1,42 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T19:04:45+09:00",
+  "updatedAt": "2026-12-27T20:04:56+09:00",
   "extraSessions": {
-    "seohyeon": [],
+    "seohyeon": [
+      {
+        "id": "2026-12-27",
+        "date": "2026-12-27",
+        "time": "20:00",
+        "durationSec": 227,
+        "status": "done",
+        "stage": "1단계 문장 틀 붙이기",
+        "stageStep": 1,
+        "learned": [
+          "I want ice cream.",
+          "It's cold.",
+          "I like soccer."
+        ],
+        "spoken": [
+          "I'm good.",
+          "I like Pokémon.",
+          "Yes.",
+          "43.",
+          "I want. Ice cream too.",
+          "It's cold.",
+          "Nice.",
+          "Me too.",
+          "It's yellow.",
+          "I like soccer.",
+          "Kind of blue."
+        ],
+        "feedback": "포켓몬고 루기아도 잡았고 레벨은 43이래요! 영문 질문을 통역 없이 바로 알아듣고 I want ~, It's cold., I like soccer.에 Kind of blue., Me too. 같은 자연스러운 리액션까지 척척 해냈습니다.",
+        "nextGoal": "내일(12/28) 오전 10시 4회차: And you?로 되묻기와 짧은 이유(Because it's ~) 붙이기 연습 (최소 5분 이상 진행)",
+        "grade": "D-",
+        "gradeNote": "D- 승급! I want ~, It's ~ 문장 틀에 Me too., Kind of blue. 리액션까지 자연스럽게 주고받았어요.",
+        "bestQuote": "Kind of blue.",
+        "reviewKo": "오늘은 루기아 잡은 얘기부터 Kind of blue.까지 영어로 자연스럽게 대화했어요!"
+      }
+    ],
     "dad": [
       {
         "date": "2026-12-27",
