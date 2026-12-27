@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T20:29:29+09:00",
+  "updatedAt": "2026-12-27T20:35:05+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -214,6 +214,29 @@
         "gradeNote": "E- 승급! 먼저 영어로 질문(Do you like corn?)까지 건넸어요.",
         "bestQuote": "Do you like corn?",
         "reviewKo": "오늘은 도아가 먼저 Do you like corn? 하고 영어로 물어봤어요!"
+      },
+      {
+        "id": "2026-12-27-3",
+        "date": "2026-12-27",
+        "time": "20:32",
+        "durationSec": 169,
+        "status": "done",
+        "stage": "1단계 과일·동물 친해지기",
+        "stageStep": 1,
+        "learned": [
+          "ball"
+        ],
+        "spoken": [
+          "안녕하세요.",
+          "아빠 공.",
+          "응."
+        ],
+        "feedback": "한국어 위주로 다정하게 대화하며 '아빠 공' 이야기를 재미있게 나눴어요! 중간에 공을 영어로 ball이라고 알려 주며 자연스럽게 귀에 익혔습니다.",
+        "nextGoal": "한국어 놀이 대화 속에서 쉬운 영어 단어(ball, apple, red) 한두 개씩 귀에 익히기",
+        "grade": "E-",
+        "gradeNote": "한국어 말하기 놀이와 함께 ball 단어를 익혔어요 (등급 유지, XP 누적!).",
+        "bestQuote": "아빠 공.",
+        "reviewKo": "오늘은 한국어로 '아빠 공' 이야기를 하면서 영어로 ball을 배웠어요!"
       }
     ],
     "junho": []
