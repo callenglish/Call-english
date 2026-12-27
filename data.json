@@ -1,9 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T23:08:20+09:00",
+  "updatedAt": "2026-12-27T11:32:05+09:00",
   "extraSessions": {
     "seohyeon": [],
-    "dad": [],
+    "dad": [
+      {
+        "date": "2026-12-27",
+        "time": "11:30",
+        "durationSec": 35,
+        "status": "missed",
+        "stage": "1주차 기본 인사 · 기분",
+        "stageStep": 1,
+        "learned": [],
+        "spoken": [],
+        "feedback": "11시 30분 정각에 발신했으나 35초 부재중(SIP 480)으로 연결되지 않았습니다.",
+        "nextGoal": "내일(12/28) 11:30 2회차 재시도 예정 (How are you today? → I'm good, thank you. 복습 및 I'm happy / I'm tired / And you? 연습)",
+        "grade": "F+",
+        "gradeNote": "부재중으로 등급 변동 없음",
+        "reviewKo": "오늘은 부재중이라 내일 다시 뵐게요.",
+        "id": "2026-12-27"
+      }
+    ],
     "uibin": [],
     "iseo": [],
     "junho": []
