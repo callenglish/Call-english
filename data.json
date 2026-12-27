@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T11:32:26+09:00",
+  "updatedAt": "2026-12-27T12:17:12+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [
@@ -22,7 +22,31 @@
       }
     ],
     "uibin": [],
-    "iseo": [],
+    "iseo": [
+      {
+        "date": "2026-12-27",
+        "time": "12:14",
+        "durationSec": 155,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "I'm good.",
+          "I like cats.",
+          "Do you like lions?"
+        ],
+        "spoken": [
+          "I'm good.",
+          "I like cats."
+        ],
+        "feedback": "아빠와 스피커폰으로 한 첫 놀이 영어 통화. How are you?에 I'm good, 좋아하는 동물을 물으니 I like cats라고 스스로 말했어요. 사자도 좋아한다고 대답했어요.",
+        "nextGoal": "다음엔 좋아하는 색·날씨를 It's ~ / I like ~ 한 문장으로 말해 보기",
+        "grade": "F+",
+        "gradeNote": "첫 대화 완료! I'm good, I like cats를 스스로 말했어요. 색·날씨로 넓혀 가며 다음 판정!",
+        "reviewKo": "첫 영어 대화에서 I'm good, I like cats를 말했어요!",
+        "id": "2026-12-27"
+      }
+    ],
     "junho": []
   }
 }
