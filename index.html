@@ -785,7 +785,7 @@ h1{
       </div>
       <div class="dropdown" id="learnerDropdown">
 
-        <button class="dd-btn" id="learnerDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="learnerDropdownMenu" aria-label="학습자 선택: 서현이, Lv.2 — 눌러서 5명 목록 열기">
+        <button class="dd-btn" id="learnerDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="learnerDropdownMenu" aria-label="학습자 선택: 서현이, Lv.2 — 눌러서 6명 목록 열기">
           <span class="dd-emoji" id="ddEmoji">🐥</span>
           <span class="dd-name" id="ddName">서현이</span>
           <span class="dd-dot" aria-hidden="true">·</span>
@@ -888,7 +888,7 @@ h1{
   /* ─────────────────────────────────────────────
      1. 기본 내장 데이터
      새 회차는 같은 경로의 data.json에 담긴 extraSessions[학습자키] 배열로 추가된다.
-       { "extraSessions": { "seohyeon": [ {...} ], "dad": [...], "uibin": [...], "iseo": [...], "junho": [...] } }
+       { "extraSessions": { "seohyeon": [ {...} ], "dad": [...], "uibin": [...], "iseo": [...], "doa": [...], "junho": [...] } }
      페이지가 열릴 때 ./data.json?t=<시각>을 읽어 이 목록에 합치고 날짜순으로 정렬한다.
      failed → 내장 데이터만으로 그린다.
      optional: grade("D"), gradeNote("...") → 그 회차가 최신 등급이 된다.
@@ -1120,6 +1120,66 @@ h1{
         }
       ],
       sessions: []
+    },
+
+    doa: {
+      key: 'doa',
+      name: '도아',
+      emoji: '🌷',
+      info: '자유 연습 · 과일·동물 따라 말하기 좋아함',
+      scheduleText: '자유 연습',
+      schedule: null,
+      freeNote: '정기 예약 없이 원할 때 음성 통화로 놀이 영어를 해요',
+      grade: {
+        grade: 'F+',
+        note: '첫 놀이 영어 완료! 과일 이름과 I like ~ 문장을 또렷하게 따라 말했어요.'
+      },
+      bestQuote: 'I like strawberries.',
+      nextGoal: '좋아하는 색깔(Pink, Yellow)과 인사(Hello, Bye-bye)를 I like ~와 함께 말해 보기',
+      /* 기존 꽃 진화 일러스트(이서와 같은 SVG)를 🌷 도아에게 맞춰 이름만 새로 붙여 쓴다 */
+      evolutions: [
+        { minLv: 1, id: 'tinySeed', name: '꽃씨', title: '처음 말문 튼 꽃씨' },
+        { minLv: 2, id: 'sparkSprout', name: '꽃새싹', title: '쑥쑥 자라는 꽃새싹' },
+        { minLv: 4, id: 'flowerBud', name: '꽃봉오리', title: '한 입 열린 꽃봉오리' },
+        { minLv: 6, id: 'fullBloom', name: '활짝 핀 꽃', title: '활짝 핀 수다쟁이 꽃' }
+      ],
+      roadmap: [
+        {
+          span: '1단계',
+          title: '과일·동물 친해지기',
+          desc: '`I like apples.`, `I like cats.` 등 좋아하는 것을 짧은 문장으로 따라 말하기'
+        },
+        {
+          span: '2단계',
+          title: '색깔·기분 말하기',
+          desc: "`It's pink!`, `I'm happy.`처럼 색깔과 기분 표현하기"
+        },
+        {
+          span: '3단계',
+          title: '단답으로 주고받기',
+          desc: '`Yes.`, `No.`와 동물 소리로 2~3턴 주고받기'
+        }
+      ],
+      sessions: [
+        {
+          id: '2026-12-27',
+          source: 'builtin',
+          date: '2026-12-27',
+          time: '12:18',
+          durationSec: 270,
+          status: 'done',
+          stage: '1단계 과일·동물 친해지기',
+          stageStep: 1,
+          learned: ['I like apples.', 'I like bananas.', 'I like strawberries.', 'I like dogs.', 'I like cats.'],
+          spoken: ['I like apples.', 'I like bananas.', 'I like strawberries.'],
+          feedback: '언니와 함께한 첫 놀이 영어 통화! 처음엔 쑥스러워하다가 과일 문장을 스스로 크게 따라 말했고, "더 많이 해"라며 끝까지 신나게 참여했어요.',
+          nextGoal: '좋아하는 색깔(Pink, Yellow)과 인사(Hello, Bye-bye)를 I like ~와 함께 말해 보기',
+          grade: 'F+',
+          gradeNote: '첫 놀이 영어 완료! I like apples / bananas / strawberries를 또렷하게 따라 말했어요.',
+          bestQuote: 'I like strawberries.',
+          reviewKo: '도아 첫 영어에서 I like apples, I like bananas, I like strawberries를 크게 말했어요!'
+        }
+      ]
     },
 
     junho: {
@@ -1814,7 +1874,7 @@ h1{
   /* ─────────────────────────────────────────────
      4. 웹 동기화 — ./data.json 의 extraSessions
         { "updatedAt": "2026-12-26T23:00:00+09:00",
-          "extraSessions": { "seohyeon": [ {...} ], "dad": [...], "uibin": [...], "iseo": [...], "junho": [...] } }
+          "extraSessions": { "seohyeon": [ {...} ], "dad": [...], "uibin": [...], "iseo": [...], "doa": [...], "junho": [...] } }
         페이지가 열릴 때 ./data.json?t=<시각> 을 읽어 내장 회차 위에 합친다.
         읽지 못하면(네트워크 오류·404·형식 오류) 내장 회차만으로 안전하게 보여 준다.
      ───────────────────────────────────────────── */
@@ -1853,8 +1913,8 @@ h1{
     };
   }
 
-  const EXTRA_KEYS = ['seohyeon', 'dad', 'uibin', 'iseo', 'junho'];
-  const webExtras = { seohyeon: [], dad: [], uibin: [], iseo: [], junho: [] };
+  const EXTRA_KEYS = ['seohyeon', 'dad', 'uibin', 'iseo', 'doa', 'junho'];
+  const webExtras = { seohyeon: [], dad: [], uibin: [], iseo: [], doa: [], junho: [] };
   let webData = { updatedAt: '' };
   let webDataFailed = false;
 
@@ -1958,7 +2018,7 @@ h1{
     };
   }
 
-  /* 내장 + data.json 추가 회차를 합쳐 날짜·시간순으로 정렬하고 회차 번호를 붙인다 */
+  /* 내장 + 추가 회차를 합쳐 날짜·시간순으로 정렬하고 회차 번호를 붙인다 */
   function getSessions(learner){
     const all = [];
     const seenSlots = {};
@@ -2050,7 +2110,7 @@ h1{
   /* 상세 뷰 / 전체 플레이어 페이지 (앱 내부 뷰 전환, 이 기기에서만 기억) */
   const VIEW_KEY = 'phoneEnglish.ui.viewMode';
   let viewMode = (lockMode || (whoParam && LEARNERS[whoParam])) ? 'detail' : (uiGet(VIEW_KEY, 'detail') === 'all' ? 'all' : 'detail');
-  const LEARNER_ORDER = ['seohyeon', 'dad', 'uibin', 'iseo', 'junho'];
+  const LEARNER_ORDER = ['seohyeon', 'dad', 'uibin', 'iseo', 'doa', 'junho'];
   let dropdownOpen = false;
   function learnerEmoji(l){ return (l && l.emoji) || '🙂'; }
 
@@ -2179,7 +2239,7 @@ h1{
     $('ddLv').textContent = 'Lv.' + cs.lv;
     const btn = $('learnerDropdownBtn');
     btn.setAttribute('aria-expanded', dropdownOpen ? 'true' : 'false');
-    btn.setAttribute('aria-label', '학습자 선택: ' + cur.name + ', Lv.' + cs.lv + ' — 누르면 5명 목록 열기');
+    btn.setAttribute('aria-label', '학습자 선택: ' + cur.name + ', Lv.' + cs.lv + ' — 누르면 ' + LEARNER_ORDER.length + '명 목록 열기');
 
     const menu = $('learnerDropdownMenu');
     const h = [];

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:17:12+09:00",
+  "updatedAt": "2026-12-27T12:30:00+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [
@@ -47,6 +47,7 @@
         "id": "2026-12-27"
       }
     ],
+    "doa": [],
     "junho": []
   }
 }
