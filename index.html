@@ -888,7 +888,7 @@ h1{
   /* ─────────────────────────────────────────────
      1. 기본 내장 데이터
      새 회차는 같은 경로의 data.json에 담긴 extraSessions[학습자키] 배열로 추가된다.
-       { "extraSessions": { "seohyeon": [ {...} ], "dad": [...], "uibin": [...], "iseo": [...], "doa": [...], "junho": [...] } }
+       { "extraSessions": { "seohyeon": [ {...} ], "uibin": [...], "iseo": [...], "doa": [...], "junho": [...] } }
      페이지가 열릴 때 ./data.json?t=<시각>을 읽어 이 목록에 합치고 날짜순으로 정렬한다.
      failed → 내장 데이터만으로 그린다.
      optional: grade("D"), gradeNote("...") → 그 회차가 최신 등급이 된다.
@@ -959,82 +959,6 @@ h1{
           bestQuote: 'My favorite animal is tiger.',
           feedback: "단어 위주에서 완전한 문장(`I like ~`, `It's ~`)으로 크게 성장. 다음(12/28 월 10:00) 목표는 최소 5~7분 이상, `I want ~`와 포켓몬·축구 주제 확장, 충분한 답변 대기(5~6초).",
           nextGoal: '최소 5~7분 이상, `I want ~`와 포켓몬·축구 주제 확장, 충분한 답변 대기(5~6초)'
-        }
-      ]
-    },
-
-    dad: {
-      key: 'dad',
-      name: '허성',
-      emoji: '👨🏻',
-      info: '성인 왕초보',
-      scheduleText: '매일 11:30',
-      schedule: { weekdays: [0, 1, 2, 3, 4, 5, 6], hour: 11, minute: 30 },
-      grade: {
-        grade: 'F+',
-        note: '인사·감정 기본 5문장을 큰 소리로 또박또박 따라 하셨어요!'
-      },
-      evolutions: [
-        { minLv: 1, id: 'sprout', name: '새싹 탐험가', title: '용기 있는 첫걸음' },
-        { minLv: 2, id: 'compass', name: '나침반 여행자', title: '한 걸음 더 나아간 여행자' },
-        { minLv: 4, id: 'mic', name: '마이크 든 회화 고수', title: '입이 트인 스피커' },
-        { minLv: 6, id: 'globe', name: '세계를 누비는 회화왕', title: '지구촌 회화왕' }
-      ],
-      roadmap: [
-        {
-          span: '1주 차',
-          title: '인사 · 기분',
-          desc: 'Hello. · How are you? · I\'m good, thank you. · I\'m tired.'
-        },
-        {
-          span: '2주 차',
-          title: '날씨 · 하루 일과',
-          desc: 'It\'s cold today. · I ate lunch. · I walked today.'
-        },
-        {
-          span: '3주 차',
-          title: '취향 · 가족',
-          desc: 'I like coffee. · I watched a movie. · Have a good day.'
-        },
-        {
-          span: '4주 차',
-          title: '3~4턴 일상 대화',
-          desc: '배운 표현 2~3개를 묶어 짧은 일상 대화'
-        }
-      ],
-      sessions: [
-        {
-          id: 'b-dad-1',
-          source: 'builtin',
-          date: '2026-12-25',
-          time: '11:30',
-          durationSec: 224,
-          status: 'done',
-          stage: '1주 차 · 기본 인사 & 기분',
-          stageStep: 0,
-          learned: ['Hello.', 'How are you?', "I'm good, thank you.", 'Merry Christmas!', 'Goodbye.'],
-          spoken: ['Hello.', 'How are you?', "I'm good, thank you.", 'Merry Christmas!', 'Goodbye.'],
-          spokenNote: '5개 표현 모두 큰 소리로 따라 하셨어요. 마지막엔 먼저 `Merry Christmas. Goodbye.`라고 인사하셨고, `How are you today?` 질문 응답 감을 잡으셨어요.',
-          bestQuote: 'Merry Christmas. Goodbye.',
-          feedback: "처음엔 질문을 그대로 따라 하시는 경향이 있었지만, 안내 후 `I'm good, thank you.`로 정확히 답하셨어요. `Not bad.`는 발음이 조금 흔들려 다음 기회에 가볍게 다시 해요.",
-          nextGoal: "최소 5~10분 호흡 · `I'm happy.` / `I'm tired.` / `And you?` 되묻기 연습",
-          reviewKo: '[오늘의 전화영어 복습] 헬로우(안녕하세요) / 하우 아 유?(잘 지내세요?) / 아임 굿, 땡큐(좋아요, 고마워요) / 메리 크리스마스! / 굿바이(안녕히 계세요)'
-        },
-        {
-          id: 'b-dad-2',
-          source: 'builtin',
-          date: '2026-12-26',
-          time: '11:30',
-          durationSec: 0,
-          status: 'missed',
-          stage: '1주 차 · 기본 인사 & 기분',
-          stageStep: 0,
-          summary: '부재중 — 연결되지 않았어요',
-          learned: [],
-          spoken: [],
-          feedback: '11:30에 전화를 걸었지만 연결되지 않아 오늘 수업은 쉬어갔어요. 다음 12/27(일) 11:30에 다시 전화드릴게요.',
-          nextGoal: "최소 5~10분 호흡 · `I'm happy.` / `I'm tired.` / `And you?` 되묻기 연습",
-          reviewKo: '[아버님 전화영어] 12/26(토) 11:30 연결되지 않았어요. 다음은 12/27(일) 11:30! [내일의 한글 발음 복습] 아임 해피(나는 기뻐요) / 아임 타이어드(나는 피곤해요) / 앤드 유?(그럼 당신은요?)'
         }
       ]
     },
@@ -1341,100 +1265,6 @@ h1{
         '<path d="M134 96 L136 101 L141 103 L136 105 L134 110 L132 105 L127 103 L132 101 Z" fill="#FFF6C2"/>' +
         '<circle cx="26" cy="88" r="3" fill="#FFFFFF" opacity=".8"/>' +
         '<circle cx="140" cy="82" r="2.5" fill="#FFFFFF" opacity=".8"/>';
-    },
-    /* 아버님: 새싹 탐험가 */
-    sprout: function(){
-      return '' +
-        '<ellipse cx="80" cy="146" rx="44" ry="8" fill="#3E6B2A" opacity=".2"/>' +
-        '<ellipse cx="60" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<ellipse cx="100" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<path d="M80 70 C80 56 80 46 83 36" fill="none" stroke="#3E9B4F" stroke-width="4" stroke-linecap="round"/>' +
-        '<path d="M83 50 C71 48 60 40 58 26 C73 26 83 36 85 48 Z" fill="#6FD06A" stroke="#2F8B45" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M83 46 C93 40 106 40 114 44 C106 56 93 56 85 52 Z" fill="#58BE5C" stroke="#2F8B45" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M80 66 C113 66 128 90 128 112 C128 132 108 142 80 142 C52 142 32 132 32 112 C32 90 47 66 80 66 Z" fill="#FFE9C4" stroke="#C99A57" stroke-width="3"/>' +
-        '<ellipse cx="80" cy="122" rx="27" ry="16" fill="#FFF7E6"/>' +
-        '<circle cx="64" cy="103" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="96" cy="103" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="62.4" cy="101.2" r="2" fill="#FFFFFF"/>' +
-        '<circle cx="94.4" cy="101.2" r="2" fill="#FFFFFF"/>' +
-        '<ellipse cx="51" cy="115" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<ellipse cx="109" cy="115" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<path d="M71 115 Q80 124 89 115" fill="none" stroke="#3B2A12" stroke-width="3" stroke-linecap="round"/>';
-    },
-    /* 아버님: 나침반 여행자 */
-    compass: function(){
-      return '' +
-        '<ellipse cx="80" cy="146" rx="44" ry="8" fill="#3E6B2A" opacity=".2"/>' +
-        '<ellipse cx="60" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<ellipse cx="100" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<path d="M118 96 C132 100 136 118 130 132 C124 132 118 124 116 112 Z" fill="#B9824E" stroke="#8A5A2B" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M80 66 C113 66 128 90 128 112 C128 132 108 142 80 142 C52 142 32 132 32 112 C32 90 47 66 80 66 Z" fill="#FFE9C4" stroke="#C99A57" stroke-width="3"/>' +
-        '<ellipse cx="80" cy="122" rx="27" ry="16" fill="#FFF7E6"/>' +
-        '<circle cx="64" cy="100" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="96" cy="100" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="62.4" cy="98.2" r="2" fill="#FFFFFF"/>' +
-        '<circle cx="94.4" cy="98.2" r="2" fill="#FFFFFF"/>' +
-        '<ellipse cx="51" cy="111" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<ellipse cx="109" cy="111" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<path d="M72 108 Q80 114 88 108" fill="none" stroke="#3B2A12" stroke-width="3" stroke-linecap="round"/>' +
-        '<circle cx="80" cy="125" r="11" fill="#FFFDF5" stroke="#C98A0E" stroke-width="3"/>' +
-        '<path d="M80 117 L83.5 125 L80 125 Z" fill="#E5484D"/>' +
-        '<path d="M80 133 L76.5 125 L80 125 Z" fill="#7C8BA1"/>' +
-        '<circle cx="80" cy="125" r="1.8" fill="#3B2A12"/>' +
-        '<path d="M56 74 C56 52 68 42 80 42 C92 42 104 52 104 74 Z" fill="#DDA85E" stroke="#A87436" stroke-width="3"/>' +
-        '<path d="M58 68 C70 63 90 63 102 68 L102 74 C90 69 70 69 58 74 Z" fill="#3E9B4F"/>' +
-        '<path d="M34 74 C50 66 110 66 126 74 C128 82 118 86 110 86 C94 80 66 80 50 86 C42 86 32 82 34 74 Z" fill="#EBB96E" stroke="#A87436" stroke-width="3" stroke-linejoin="round"/>';
-    },
-    /* 아버님: 마이크 든 회화 고수 */
-    mic: function(){
-      return '' +
-        '<ellipse cx="80" cy="146" rx="44" ry="8" fill="#3E6B2A" opacity=".2"/>' +
-        '<path d="M16 84 q-8 10 0 20 M25 76 q-14 18 0 36" fill="none" stroke="#4C7BF0" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
-        '<ellipse cx="60" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<ellipse cx="100" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<path d="M80 66 C113 66 128 90 128 112 C128 132 108 142 80 142 C52 142 32 132 32 112 C32 90 47 66 80 66 Z" fill="#FFE9C4" stroke="#C99A57" stroke-width="3"/>' +
-        '<ellipse cx="80" cy="122" rx="27" ry="16" fill="#FFF7E6"/>' +
-        '<circle cx="64" cy="101" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="96" cy="101" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="62.4" cy="99.2" r="2" fill="#FFFFFF"/>' +
-        '<circle cx="94.4" cy="99.2" r="2" fill="#FFFFFF"/>' +
-        '<ellipse cx="51" cy="113" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<ellipse cx="109" cy="113" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<path d="M68 112 Q80 130 92 112 Z" fill="#7A3B1E"/>' +
-        '<path d="M75 120 Q80 126 85 120 Z" fill="#FF8A8A"/>' +
-        '<path d="M46 98 C46 40 114 40 114 98" fill="none" stroke="#3A4C6E" stroke-width="6" stroke-linecap="round"/>' +
-        '<rect x="34" y="88" width="22" height="30" rx="10" fill="#4C7BF0" stroke="#2A4FB8" stroke-width="3"/>' +
-        '<rect x="104" y="88" width="22" height="30" rx="10" fill="#4C7BF0" stroke="#2A4FB8" stroke-width="3"/>' +
-        '<path d="M112 114 C112 128 102 132 94 128" fill="none" stroke="#3A4C6E" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="90" cy="127" r="6" fill="#4C7BF0" stroke="#2A4FB8" stroke-width="2.5"/>' +
-        '<path d="M132 56 L134 62 L140 64 L134 66 L132 72 L130 66 L124 64 L130 62 Z" fill="#FFD84D"/>';
-    },
-    /* 아버님: 세계를 누비는 회화왕 */
-    globe: function(){
-      return '' +
-        '<ellipse cx="80" cy="146" rx="44" ry="8" fill="#3E6B2A" opacity=".2"/>' +
-        '<ellipse cx="60" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<ellipse cx="100" cy="140" rx="14" ry="7" fill="#C99A57"/>' +
-        '<path d="M80 66 C113 66 128 90 128 112 C128 132 108 142 80 142 C52 142 32 132 32 112 C32 90 47 66 80 66 Z" fill="#FFE9C4" stroke="#C99A57" stroke-width="3"/>' +
-        '<ellipse cx="80" cy="122" rx="27" ry="16" fill="#FFF7E6"/>' +
-        '<circle cx="62" cy="103" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="92" cy="103" r="5.5" fill="#3B2A12"/>' +
-        '<circle cx="60.4" cy="101.2" r="2" fill="#FFFFFF"/>' +
-        '<circle cx="90.4" cy="101.2" r="2" fill="#FFFFFF"/>' +
-        '<ellipse cx="50" cy="115" rx="7.5" ry="4.5" fill="#FF9C8A" opacity=".55"/>' +
-        '<path d="M66 114 Q76 124 86 114" fill="none" stroke="#3B2A12" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M62 70 L64 44 L77 56 L84 34 L91 56 L104 44 L106 70 Z" fill="#FFC93C" stroke="#B57A0C" stroke-width="3" stroke-linejoin="round"/>' +
-        '<circle cx="84" cy="54" r="4.5" fill="#FF6B8B"/>' +
-        '<circle cx="70" cy="60" r="3.4" fill="#5FC8FF"/>' +
-        '<circle cx="98" cy="60" r="3.4" fill="#5FC8FF"/>' +
-        '<circle cx="116" cy="123" r="22" fill="#6CC3FA" stroke="#2E7FD0" stroke-width="3"/>' +
-        '<path d="M102 113 C108 107 116 105 122 109 C118 115 110 117 104 119 Z" fill="#5DD07A"/>' +
-        '<path d="M116 129 C122 127 130 127 134 131 C130 137 122 137 116 135 Z" fill="#5DD07A"/>' +
-        '<ellipse cx="116" cy="123" rx="10" ry="22" fill="none" stroke="#2E7FD0" stroke-width="2" opacity=".55"/>' +
-        '<circle cx="108" cy="113" r="3" fill="#FFFFFF" opacity=".8"/>' +
-        '<path d="M126 30 L152 42 L132 44 L128 52 L124 42 Z" fill="#FFFFFF" stroke="#2E7FD0" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M120 44 C132 54 136 68 126 80" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" opacity=".9"/>' +
-        '<path d="M26 58 L28 64 L34 66 L28 68 L26 74 L24 68 L18 66 L24 64 Z" fill="#FFD84D"/>';
     },
     /* 의빈이: 신비한 알 */
     mysteryEgg: function(){
@@ -1874,7 +1704,7 @@ h1{
   /* ─────────────────────────────────────────────
      4. 웹 동기화 — ./data.json 의 extraSessions
         { "updatedAt": "2026-12-26T23:00:00+09:00",
-          "extraSessions": { "seohyeon": [ {...} ], "dad": [...], "uibin": [...], "iseo": [...], "doa": [...], "junho": [...] } }
+          "extraSessions": { "seohyeon": [ {...} ], "uibin": [...], "iseo": [...], "doa": [...], "junho": [...] } }
         페이지가 열릴 때 ./data.json?t=<시각> 을 읽어 내장 회차 위에 합친다.
         읽지 못하면(네트워크 오류·404·형식 오류) 내장 회차만으로 안전하게 보여 준다.
      ───────────────────────────────────────────── */
@@ -1913,8 +1743,8 @@ h1{
     };
   }
 
-  const EXTRA_KEYS = ['seohyeon', 'dad', 'uibin', 'iseo', 'doa', 'junho'];
-  const webExtras = { seohyeon: [], dad: [], uibin: [], iseo: [], doa: [], junho: [] };
+  const EXTRA_KEYS = ['seohyeon', 'uibin', 'iseo', 'doa', 'junho'];
+  const webExtras = { seohyeon: [], uibin: [], iseo: [], doa: [], junho: [] };
   let webData = { updatedAt: '' };
   let webDataFailed = false;
 
@@ -2110,7 +1940,7 @@ h1{
   /* 상세 뷰 / 전체 플레이어 페이지 (앱 내부 뷰 전환, 이 기기에서만 기억) */
   const VIEW_KEY = 'phoneEnglish.ui.viewMode';
   let viewMode = (lockMode || (whoParam && LEARNERS[whoParam])) ? 'detail' : (uiGet(VIEW_KEY, 'detail') === 'all' ? 'all' : 'detail');
-  const LEARNER_ORDER = ['seohyeon', 'dad', 'uibin', 'iseo', 'doa', 'junho'];
+  const LEARNER_ORDER = ['seohyeon', 'uibin', 'iseo', 'doa', 'junho'];
   let dropdownOpen = false;
   function learnerEmoji(l){ return (l && l.emoji) || '🙂'; }
 
@@ -2762,8 +2592,7 @@ h1{
       b.push('<div class="blk tint"><h3>다음 목표</h3><p class="txt">' + inline(s.nextGoal) + '</p></div>');
     }
     if (s.reviewKo){
-      const label = learner.key === 'dad' ? '한글 발음 복습본 (카톡 복사용)' : '카톡 복사용 문구';
-      b.push('<div class="blk tint"><h3>' + label + '</h3><p class="txt">' + esc(s.reviewKo) + '</p></div>');
+      b.push('<div class="blk tint"><h3>카톡 복사용 문구</h3><p class="txt">' + esc(s.reviewKo) + '</p></div>');
     }
     b.push('<div class="s-actions">');
     b.push('<button class="copy-btn" type="button" data-copy="' + esc(s.id) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg><span>카톡 공유 복사</span></button>');
@@ -2822,20 +2651,13 @@ h1{
   /* ─────────────────────────────────────────────
      9. 카톡 공유 복사
      ───────────────────────────────────────────── */
-  function stripEnglish(text){
-    return String(text || '')
-      .replace(/[A-Za-z][A-Za-z0-9'’~.,?!:;()\-\/ ]*/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
   function shareTextFor(s, learner){
     if (s.shareText && s.shareText.trim()) return s.shareText.trim();
     if (s.reviewKo && s.reviewKo.trim()) return s.reviewKo.trim();
     const when = fmtStamp(s.date, s.time);
     if (s.status === 'missed'){
       const lines = ['[' + learner.name + ' 전화영어 ' + s.no + '회차] ' + when + ' — 전화가 연결되지 않았어요.'];
-      const fb = learner.key === 'dad' ? stripEnglish(plain(s.feedback)) : plain(s.feedback);
+      const fb = plain(s.feedback);
       if (fb) lines.push(fb);
       if (s.nextGoal) lines.push('다음 목표: ' + plain(s.nextGoal));
       return lines.join('\n');

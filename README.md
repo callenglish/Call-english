@@ -6,8 +6,8 @@
 ## 주소
 
 - 메인: https://callenglish.github.io/Call-english/
-- 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `dad`, `uibin`, `iseo`, `doa`, `junho`)
-- 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨어집니다. (개인 화면의 XP 랭킹 pill `🏆 현재 N위 · N위와 N XP 차`과 베스트 한 마디 말풍선은 그대로 보이며, 랭킹 pill을 누르면 1~6위 전체 순위표가 펼쳐집니다. 읽기 전용이라 다른 학습자 화면으로 이동하지 않습니다.)
+- 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `uibin`, `iseo`, `doa`, `junho`)
+- 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨어집니다. (개인 화면의 XP 랭킹 pill `🏆 현재 N위 · N위와 N XP 차`과 베스트 한 마디 말풍선은 그대로 보이며, 랭킹 pill을 누르면 1~5위 전체 순위표가 펼쳐집니다. 읽기 전용이라 다른 학습자 화면으로 이동하지 않습니다.)
 
 ## 배포 구조
 
@@ -47,7 +47,6 @@
         "gradeNote": "…"
       }
     ],
-    "dad": [],
     "uibin": [],
     "iseo": [],
     "doa": [],
@@ -56,7 +55,7 @@
 }
 ```
 
-- `extraSessions`의 키는 `seohyeon`, `dad`, `uibin`, `iseo`, `doa`, `junho` 중 하나이며 값은 회차 객체의 배열입니다.
+- `extraSessions`의 키는 `seohyeon`, `uibin`, `iseo`, `doa`, `junho` 중 하나이며 값은 회차 객체의 배열입니다.
 - 회차 필드는 미니앱의 `extra_session_<학습자>_<id>` 값과 같은 형식입니다
   (`date`, `time`, `durationSec`, `status`(`done`/`missed`), `stage`, `stageStep`, `learned`, `spoken`, `spokenNote`, `feedback`, `nextGoal`, `summary`, `shareText`, `reviewKo`, `grade`, `gradeNote`, `bestQuote`).
 - `bestQuote`(선택)는 히어로 카드 말풍선의 '베스트 한 마디'로 표시됩니다. 없으면 그 회차 `spoken`에서 가장 긴 영어 문장을 보여 줍니다.
