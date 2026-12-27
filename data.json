@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:40:14+09:00",
+  "updatedAt": "2026-12-27T19:04:45+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [
@@ -21,7 +21,31 @@
         "id": "2026-12-27"
       }
     ],
-    "uibin": [],
+    "uibin": [
+      {
+        "id": "2026-12-27",
+        "date": "2026-12-27",
+        "time": "19:00",
+        "durationSec": 207,
+        "status": "done",
+        "stage": "1단계 긴장 풀기 & 선택형 단답",
+        "stageStep": 1,
+        "learned": [
+          "I like",
+          "Charmander",
+          "Pokémon Go"
+        ],
+        "spoken": [
+          "I like"
+        ],
+        "feedback": "어머님이 옆에서 따뜻하게 도와주셔서 파이리를 고르고 I like를 따라 말했어요! 포켓몬고를 하는 것도 확인했고, 아직 처음이라 긴장이 커서 다음엔 훨씬 쉬운 단어(Yes/No, 색깔)로 천천히 풀어 갈 거예요.",
+        "nextGoal": "어려운 영문 포켓몬명 대신 쉬운 색깔(Red/Yellow)·간식 단어와 Yes/No 게임으로 긴장 풀기",
+        "grade": "F",
+        "gradeNote": "첫 전화영어 완료! 처음이라 수줍어했지만 어머님 도움으로 I like를 따라 말했어요.",
+        "bestQuote": "I like",
+        "reviewKo": "수줍어하면서도 어머님과 함께 I like를 따라 말했어요!"
+      }
+    ],
     "iseo": [
       {
         "date": "2026-12-27",
