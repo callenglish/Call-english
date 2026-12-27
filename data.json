@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:36:46+09:00",
+  "updatedAt": "2026-12-27T12:40:13+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [
@@ -66,10 +66,10 @@
           "Welcome to Pickle's shop.",
           "Apple."
         ],
-        "feedback": "토마토 이야기를 먼저 꺼내고, 과일 가게 역할놀이에서 'Welcome to Pickle's shop.' 문장을 두 번이나 또렷하게 말했어요!",
-        "nextGoal": "과일 가게에서 'One apple, please.'로 주문해 보고 좋아하는 색깔('It's pink.') 이어 말하기",
-        "grade": "E-",
-        "gradeNote": "E- 승급! 역할놀이 문장 'Welcome to Pickle's shop.'을 또박또박 말했어요.",
+        "feedback": "토마토 이야기를 먼저 꺼내고, 과일 가게 역할놀이에서 Welcome to Pickle's shop. 문장을 두 번이나 또렷하게 말했어요!",
+        "nextGoal": "과일 가게에서 One apple, please.로 주문해 보고 좋아하는 색깔(It's pink.) 이어 말하기",
+        "grade": "F+",
+        "gradeNote": "아빠와 함께 역할놀이 연습 중! 혼자 말할 때 다시 측정할게요.",
         "bestQuote": "Welcome to Pickle's shop.",
         "reviewKo": "과일 가게 놀이에서 Welcome to Pickle's shop을 또렷하게 말했어요!"
       },
