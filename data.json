@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T20:04:56+09:00",
+  "updatedAt": "2026-12-27T20:29:29+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -158,6 +158,35 @@
         "gradeNote": "아빠와 함께 티키타카 연습 중! 이서 혼자 통화할 때 정식 재판정 예정.",
         "bestQuote": "See you later.",
         "reviewKo": "오늘은 마지막에 See you later 인사까지 먼저 해 줬어요!"
+      },
+      {
+        "id": "2026-12-27-4",
+        "date": "2026-12-27",
+        "time": "20:25",
+        "durationSec": 234,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "What do you like?",
+          "I like inari sushi.",
+          "Bye-bye, Pickle."
+        ],
+        "spoken": [
+          "Pickle.",
+          "Hello.",
+          "What do you like?",
+          "I like 유부초밥.",
+          "I like inari sushi.",
+          "Wait.",
+          "Bye-bye, Pickle."
+        ],
+        "feedback": "오늘은 먼저 What do you like?라고 질문을 건네고, 유부초밥을 영어로 알려주니 I like inari sushi.라고 바로 따라 말했어요! 5세 눈높이에 맞지 않는 질문(가격 묻기)은 앞으로 피하고, 쉬운 영어로만 또박또박 진행할게요.",
+        "nextGoal": "쉬운 음식·색깔·동물 단어로 I like ~ / Do you like ~? 주고받기 (혼자 통화 시 등급 재판정)",
+        "grade": "F+",
+        "gradeNote": "아빠와 함께 연습 중 (F+ 유지, XP만 쑥쑥 누적!). 혼자 말할 때 정식 재판정 예정.",
+        "bestQuote": "I like inari sushi.",
+        "reviewKo": "오늘은 유부초밥을 영어로 배워서 I like inari sushi!라고 말했어요."
       }
     ],
     "doa": [
