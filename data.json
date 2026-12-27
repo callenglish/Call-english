@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:27:48+09:00",
+  "updatedAt": "2026-12-27T12:32:25+09:00",
   "extraSessions": {
     "seohyeon": [],
     "dad": [
@@ -74,7 +74,33 @@
         "reviewKo": "과일 가게 놀이에서 Welcome to Pickle's shop을 또렷하게 말했어요!"
       }
     ],
-    "doa": [],
+    "doa": [
+      {
+        "id": "2026-12-27-2",
+        "date": "2026-12-27",
+        "time": "12:29",
+        "durationSec": 168,
+        "status": "done",
+        "stage": "1단계 과일·동물 친해지기",
+        "stageStep": 1,
+        "learned": [
+          "Do you like corn?",
+          "I like carrots.",
+          "I like ice cream."
+        ],
+        "spoken": [
+          "Do you like corn?",
+          "Yes, sir.",
+          "Yes."
+        ],
+        "feedback": "시작하자마자 먼저 Do you like corn?이라고 영어로 질문을 던졌어요! 아이스크림과 강아지 질문에도 자신 있게 Yes.로 대답했습니다.",
+        "nextGoal": "좋아하는 색깔(It's pink!)과 과일·간식 이름으로 짧은 티키타카 이어 가기",
+        "grade": "E-",
+        "gradeNote": "E- 승급! 먼저 영어로 질문(Do you like corn?)까지 건넸어요.",
+        "bestQuote": "Do you like corn?",
+        "reviewKo": "오늘은 도아가 먼저 Do you like corn? 하고 영어로 물어봤어요!"
+      }
+    ],
     "junho": []
   }
 }
