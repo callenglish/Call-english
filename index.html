@@ -496,20 +496,68 @@ h1{
 .rl-xp{min-width:42px;text-align:right;font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-size:10.5px;color:var(--quiet);line-height:1.2;white-space:nowrap;letter-spacing:-.02em;}
 .rl-xp b{font-size:13.5px;font-weight:800;color:var(--text);}
 
+/* ── 진화 단계 드롭다운: 접힌 토글(다음 진화 요약) → 펼치면 1~4단계 전체 아이콘·이름·상태 ── */
 .evo-next{
-  display:flex;align-items:center;gap:10px;min-width:0;
-  background:var(--fill);border-radius:var(--radius-part);padding:8px 12px 8px 10px;
+  display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;
+  background:var(--fill);border-radius:var(--radius-part);padding:8px 12px 7px 10px;
+  transition:transform .12s ease-out, box-shadow .15s ease-out;
 }
+.evo-toggle:active{transform:scale(.985);}
+.evo-toggle[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--key);}
+.evo-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0;}
 .evo-thumb{width:46px;height:46px;flex:none;}
 .evo-thumb svg{display:block;width:100%;height:100%;filter:grayscale(1);opacity:.6;}
 .evo-next.is-max .evo-thumb svg{filter:none;opacity:1;}
 .evo-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
 .evo-k{font-size:11.5px;font-weight:700;color:var(--quiet);}
-.evo-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
+.evo-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere;}
 .evo-need{flex:none;text-align:right;line-height:1.15;color:var(--quiet);font-size:11px;white-space:nowrap;}
 .evo-need b{
   display:block;font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;
   font-size:18px;font-weight:800;color:var(--text);
+}
+.evo-hint{
+  display:flex;align-items:center;justify-content:center;gap:4px;width:100%;
+  margin-top:7px;padding-top:7px;border-top:1px solid var(--line);
+  font-size:12.5px;font-weight:800;color:var(--key);line-height:1.2;
+}
+.evo-chev{display:inline-block;font-size:11px;line-height:1;transition:transform .18s ease-out;}
+.evo-toggle[aria-expanded="true"] .evo-chev{transform:rotate(180deg);}
+.evo-panel{margin-top:8px;animation:unfold .18s ease-out;min-width:0;}
+.evo-list{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.evo-step{
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:9px;
+  min-width:0;padding:7px 9px 7px 7px;border-radius:12px;background:var(--fill);
+}
+.evo-step.is-now{background:rgb(30 86 200 / .10);box-shadow:inset 0 0 0 1.5px var(--key);}
+@media (prefers-color-scheme: dark){
+  .evo-step.is-now{background:rgb(91 155 255 / .16);}
+}
+.evo-step-thumb{width:44px;height:44px;min-width:0;}
+.evo-step-thumb svg{display:block;width:100%;height:100%;}
+.evo-step.is-locked .evo-step-thumb svg{filter:grayscale(1);opacity:.45;}
+.evo-step-main{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.evo-step-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-width:0;}
+.evo-step-lv{
+  flex:none;font-family:Jua, Pretendard, sans-serif;font-size:12px;line-height:1.2;
+  color:#3B2700;background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);
+  border-radius:8px;padding:1px 6px 2px;box-shadow:0 1px 0 #C98A12;
+}
+.evo-step.is-locked .evo-step-lv{background:var(--line);color:var(--quiet);box-shadow:none;}
+.evo-step-name{font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.3;min-width:0;overflow-wrap:anywhere;}
+.evo-step.is-locked .evo-step-name{color:var(--quiet);}
+.evo-step-title{font-size:12px;font-weight:600;color:var(--quiet);line-height:1.35;min-width:0;overflow-wrap:anywhere;}
+.evo-badge{
+  flex:none;align-self:center;display:inline-flex;align-items:baseline;gap:2px;
+  padding:3px 8px 4px;border-radius:999px;font-size:11px;font-weight:800;
+  line-height:1.2;white-space:nowrap;
+}
+.evo-badge b{font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-size:12.5px;font-weight:800;}
+.evo-badge.is-done{background:rgb(28 138 76 / .14);color:#146B3A;}
+.evo-badge.is-now{background:var(--key);color:var(--on-key);}
+.evo-badge.is-locked{color:var(--quiet);box-shadow:inset 0 0 0 1px var(--line);}
+@media (prefers-color-scheme: dark){
+  .evo-badge.is-done{background:rgb(95 214 149 / .16);color:#7FE3AD;}
 }
 
 .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
@@ -2302,16 +2350,41 @@ h1{
       h.push('</div>');
     }
 
+    /* 진화 단계 드롭다운: 접힌 토글(다음 진화 요약) — 누르면 전체 진화 단계(아이콘·이름·상태)가 펼쳐진다 */
+    const evoNeedNow = nextEvo ? Math.max(0, xpForLevel(nextEvo.minLv) - totalXp) : 0;
+    const evoAria = nextEvo
+      ? ('전체 진화 단계 보기: 다음 진화 Lv.' + nextEvo.minLv + ' ' + nextEvo.name + ', ' + evoNeedNow + ' XP 남음')
+      : ('전체 진화 단계 보기: 최종 진화 완성 ' + evo.name);
+    h.push('<button type="button" class="evo-next evo-toggle' + (nextEvo ? '' : ' is-max') + '" id="evoToggle" aria-expanded="false" aria-controls="evoPanel" aria-label="' + esc(evoAria) + '">');
+    h.push('<span class="evo-row">');
     if (nextEvo){
-      const needEvo = Math.max(0, xpForLevel(nextEvo.minLv) - totalXp);
-      h.push('<div class="evo-next">');
-      h.push('<div class="evo-thumb" aria-hidden="true">' + charSvg(nextEvo.id, '') + '</div>');
-      h.push('<div class="evo-info"><span class="evo-k">다음 진화 · Lv.' + nextEvo.minLv + '</span><span class="evo-name">' + esc(nextEvo.name) + '</span></div>');
-      h.push('<span class="evo-need"><b>' + needEvo + '</b><small>XP 남음</small></span>');
-      h.push('</div>');
+      h.push('<span class="evo-thumb" aria-hidden="true">' + charSvg(nextEvo.id, '') + '</span>');
+      h.push('<span class="evo-info"><span class="evo-k">다음 진화 · Lv.' + nextEvo.minLv + '</span><span class="evo-name">' + esc(nextEvo.name) + '</span></span>');
+      h.push('<span class="evo-need"><b>' + evoNeedNow + '</b><small>XP 남음</small></span>');
     } else {
-      h.push('<div class="evo-next is-max"><div class="evo-thumb" aria-hidden="true">' + charSvg(evo.id, '') + '</div><div class="evo-info"><span class="evo-k">최종 진화 완성</span><span class="evo-name">' + esc(evo.name) + '</span></div></div>');
+      h.push('<span class="evo-thumb" aria-hidden="true">' + charSvg(evo.id, '') + '</span>');
+      h.push('<span class="evo-info"><span class="evo-k">최종 진화 완성</span><span class="evo-name">' + esc(evo.name) + '</span></span>');
     }
+    h.push('</span>');
+    h.push('<span class="evo-hint">전체 진화 단계 보기 <span class="evo-chev" aria-hidden="true">▾</span></span>');
+    h.push('</button>');
+
+    h.push('<div class="evo-panel" id="evoPanel" role="region" aria-label="전체 진화 단계" hidden>');
+    h.push('<ol class="evo-list">');
+    for (let i = 0; i < evos.length; i++){
+      const ev = evos[i];
+      const st = i < ei ? 'done' : (i === ei ? 'now' : 'locked');
+      const evNeed = Math.max(0, xpForLevel(ev.minLv) - totalXp);
+      h.push('<li class="evo-step is-' + st + '" data-evo-id="' + esc(ev.id) + '" data-evo-lv="' + ev.minLv + '" data-evo-state="' + st + '"' + (st === 'now' ? ' aria-current="true"' : '') + '>');
+      h.push('<span class="evo-step-thumb">' + charSvg(ev.id, ev.name) + '</span>');
+      h.push('<span class="evo-step-main"><span class="evo-step-head"><span class="evo-step-lv">Lv.' + ev.minLv + '</span><span class="evo-step-name">' + esc(ev.name) + '</span></span><span class="evo-step-title">' + esc(ev.title) + '</span></span>');
+      if (st === 'done') h.push('<span class="evo-badge is-done">달성 ✓</span>');
+      else if (st === 'now') h.push('<span class="evo-badge is-now">현재</span>');
+      else h.push('<span class="evo-badge is-locked"><b>' + evNeed + '</b> XP 남음</span>');
+      h.push('</li>');
+    }
+    h.push('</ol>');
+    h.push('</div>');
 
     h.push('<div class="hero-stats">');
     h.push('<div class="hstat"><span class="hs-label">총 통화 시간</span><span class="hs-value">' + (totalSec ? esc(fmtDur(totalSec)) : '0분') + '</span></div>');
@@ -2430,6 +2503,21 @@ h1{
     rankOpen = !rankOpen;
     uiSet(RANK_OPEN_KEY, rankOpen ? '1' : '0');
     applyRankOpen();
+  }
+
+  /* 전체 진화 단계 목록은 기본 접힘 — 다음 진화 박스를 누를 때만 펼쳐진다 (이 기기에서만 기억) */
+  const EVO_OPEN_KEY = 'phoneEnglish.ui.evoOpen';
+  let evoOpen = uiGet(EVO_OPEN_KEY, '0') === '1';
+  function applyEvoOpen(){
+    const btn = $('evoToggle');
+    const body = $('evoPanel');
+    if (btn) btn.setAttribute('aria-expanded', evoOpen ? 'true' : 'false');
+    if (body) body.hidden = !evoOpen;
+  }
+  function toggleEvo(){
+    evoOpen = !evoOpen;
+    uiSet(EVO_OPEN_KEY, evoOpen ? '1' : '0');
+    applyEvoOpen();
   }
 
   /* ─────────────────────────────────────────────
@@ -2982,6 +3070,11 @@ h1{
       toggleRank();
       return;
     }
+    const evoBtn = t.closest('#evoToggle');
+    if (evoBtn){
+      toggleEvo();
+      return;
+    }
     const toggleBtn = t.closest('[data-toggle]');
     if (toggleBtn){
       handleToggle(toggleBtn.getAttribute('data-toggle'));
@@ -3070,6 +3163,7 @@ h1{
 
     renderHero(learner, sessions);
     applyRankOpen();
+    applyEvoOpen();
     renderGrade(learner, sessions);
     applyGradeOpen();
     applyRubricOpen();
