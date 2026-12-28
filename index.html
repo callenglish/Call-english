@@ -902,6 +902,9 @@ h1{
 .egg-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:8px 12px;border-radius:var(--radius-part);background:var(--fill);font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--text);transition:transform .12s ease-out;}
 .egg-toggle:active{transform:scale(.985);}
 .egg-toggle[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--key);}
+.egg-toggle.is-locked{background:var(--fill);color:var(--quiet);font-weight:700;cursor:default;}
+.egg-toggle.is-locked:active{transform:none;}
+.egg-toggle.is-locked .egg-sub{color:var(--faint);}
 .egg-toggle .egg-sub{font-size:11.5px;font-weight:700;color:var(--quiet);margin-left:4px;}
 .egg-toggle .chev{flex:none;color:var(--quiet);}
 .egg-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
@@ -1152,6 +1155,8 @@ button.dex-mon:active{transform:scale(.97);}
       },
       birdEgg: 'sky',
       dexSample: ['fire_01', 'fire_01', 'grass_01', 'water_02'],
+      /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
+      xpResetBefore: '2026-12-29',
       roadmap: [
         {
           span: '1~2주 차',
@@ -1219,6 +1224,8 @@ button.dex-mon:active{transform:scale(.97);}
       waitingNote: '첫 전화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       birdEgg: 'bolt',
       dexSample: ['electric_01', 'fire_02', 'electric_01'],
+      /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
+      xpResetBefore: '2026-12-29',
       roadmap: [
         {
           span: '1~2주 차',
@@ -1257,6 +1264,8 @@ button.dex-mon:active{transform:scale(.97);}
       waitingNote: '이서의 첫 역할놀이 통화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       birdEgg: 'forest',
       dexSample: ['grass_01', 'grass_01', 'water_01', 'light_01', 'grass_02'],
+      /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
+      xpResetBefore: '2026-12-29',
       roadmap: [
         {
           span: '1단계',
@@ -1293,6 +1302,8 @@ button.dex-mon:active{transform:scale(.97);}
       nextGoal: '좋아하는 색깔(Pink, Yellow)과 인사(Hello, Bye-bye)를 I like ~와 함께 말해 보기',
       birdEgg: 'wave',
       dexSample: ['water_01', 'water_01', 'grass_01', 'fire_01'],
+      /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
+      xpResetBefore: '2026-12-29',
       roadmap: [
         {
           span: '1단계',
@@ -1346,6 +1357,8 @@ button.dex-mon:active{transform:scale(.97);}
       },
       birdEgg: 'flame',
       dexSample: ['light_01', 'electric_02', 'water_02', 'fire_03', 'grass_03'],
+      /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
+      xpResetBefore: '2026-12-29',
       roadmap: [
         {
           span: 'B1',
@@ -2027,8 +2040,15 @@ button.dex-mon:active{transform:scale(.97);}
     while (lv < 99 && xp >= xpForLevel(lv + 1)) lv++;
     return lv;
   }
-  function sessionXp(s){
+  /* XP 리셋 기준일: learner.xpResetBefore(예: '2026-12-29') 이전 회차는 히스토리로만 남기고 XP·레벨·진화·도감·랭킹에 넣지 않는다 */
+  function resetBeforeOf(learner){ return (learner && learner.xpResetBefore) ? String(learner.xpResetBefore) : ''; }
+  function inSeason(s, resetBefore){
+    if (!resetBefore) return true;
+    return String((s && s.date) || '') >= resetBefore;
+  }
+  function sessionXp(s, resetBefore){
     if (s.status === 'missed') return 0;
+    if (!inSeason(s, resetBefore)) return 0;
     return 20 + Math.floor(Math.max(0, s.durationSec || 0) / 10) + s.spoken.length * 8;
   }
   function gradeNorm(g){
@@ -2407,9 +2427,11 @@ button.dex-mon:active{transform:scale(.97);}
   function learnerStats(learner){
     const sessions = getSessions(learner);
     const done = sessions.filter(function(s){ return s.status !== 'missed'; });
+    const rb = resetBeforeOf(learner);
+    const seasonDone = done.filter(function(s){ return inSeason(s, rb); }).length;
     const totalSec = done.reduce(function(a, s){ return a + s.durationSec; }, 0);
     const totalSpoken = done.reduce(function(a, s){ return a + s.spoken.length; }, 0);
-    const totalXp = sessions.reduce(function(a, s){ return a + sessionXp(s); }, 0);
+    const totalXp = sessions.reduce(function(a, s){ return a + sessionXp(s, rb); }, 0);
     const lv = levelFromXp(totalXp);
     const lvStart = xpForLevel(lv), lvNext = xpForLevel(lv + 1);
     const span = Math.max(1, lvNext - lvStart);
@@ -2419,7 +2441,7 @@ button.dex-mon:active{transform:scale(.97);}
     const evo = { id: bird.egg.id, name: bird.stage.name, title: bird.stage.title };
     const gr = resolveGrade(learner, sessions);
     return {
-      learner: learner, sessions: sessions, done: done, doneCount: done.length,
+      learner: learner, sessions: sessions, done: done, doneCount: done.length, seasonDone: seasonDone,
       totalSec: totalSec, totalSpoken: totalSpoken, totalXp: totalXp,
       lv: lv, lvStart: lvStart, lvNext: lvNext, inLv: inLv, pct: pct,
       evo: evo, bird: bird, grade: gr.grade, gradeNote: gr.note, gradeSession: gr.session
@@ -2511,16 +2533,16 @@ button.dex-mon:active{transform:scale(.97);}
     };
   }
 
-  /* 새 알 고르기: 완성한 현재 새는 보관함에 영구 보관하고, 새 알은 지금 레벨에서 다시 Lv.1(알)부터 키운다 */
+  /* 새 알 고르기 — 현재 키우는 새가 최종 진화(전설 왕관새, 100%)를 완성했을 때만 열린다.
+     완성한 현재 새는 보관함에 영구 보관하고, 새 알은 지금 레벨에서 다시 Lv.1(알)부터 키운다. */
   function chooseBirdEgg(learnerKey, eggId){
     if (!BIRD_EGG_MAP[eggId]) return false;
     const lv = learnerStats(LEARNERS[learnerKey]).lv;
     const before = birdProgressFor(learnerKey, lv);
+    if (!before.complete) return false; /* 잠금: 최종 진화 전에는 갈아타기·미리 고르기 불가 */
     const stored = birdStateFor(learnerKey);
-    if (before.complete){
-      stored.owned.push({ egg: before.egg.id, name: before.stage.name, lv: BIRD_DONE_LV, at: todayISO() });
-      lsSet('bird_owned_' + learnerKey, JSON.stringify(stored.owned));
-    }
+    stored.owned.push({ egg: before.egg.id, name: before.stage.name, lv: BIRD_DONE_LV, at: todayISO() });
+    lsSet('bird_owned_' + learnerKey, JSON.stringify(stored.owned));
     lsSet('bird_egg_' + learnerKey, eggId);
     lsSet('bird_base_lv_' + learnerKey, String(lv));
     return true;
@@ -2556,7 +2578,8 @@ button.dex-mon:active{transform:scale(.97);}
   /* 도감 계산: 완료 회차의 quiz/caughtMonsterId → 몬스터 획득(+1, 중복은 ★ 강화).
      퀴즈 기록이 없는 예전 회차(1~5회차)는 learner.dexSample 에서 차례로 시범 기록을 채운다. */
   function dexFor(learner, sessions){
-    const done = sessions.filter(function(s){ return s.status !== 'missed'; });
+    const rb = resetBeforeOf(learner);
+    const done = sessions.filter(function(s){ return s.status !== 'missed' && inSeason(s, rb); });
     const sample = learner.dexSample || [];
     let sampleIdx = 0;
     const counts = {};
@@ -2644,7 +2667,7 @@ button.dex-mon:active{transform:scale(.97);}
     });
     const sorted = rows.slice().sort(function(a, b){
       if (b.stats.totalXp !== a.stats.totalXp) return b.stats.totalXp - a.stats.totalXp;
-      if (b.stats.doneCount !== a.stats.doneCount) return b.stats.doneCount - a.stats.doneCount;
+      if (b.stats.seasonDone !== a.stats.seasonDone) return b.stats.seasonDone - a.stats.seasonDone;
       return a.idx - b.idx;
     });
     return { rows: rows, sorted: sorted };
@@ -2905,7 +2928,7 @@ button.dex-mon:active{transform:scale(.97);}
     const done = sessions.filter(function(s){ return s.status !== 'missed'; });
     const totalSec = done.reduce(function(a, s){ return a + s.durationSec; }, 0);
     const totalSpoken = done.reduce(function(a, s){ return a + s.spoken.length; }, 0);
-    const totalXp = sessions.reduce(function(a, s){ return a + sessionXp(s); }, 0);
+    const totalXp = sessions.reduce(function(a, s){ return a + sessionXp(s, resetBeforeOf(learner)); }, 0);
     const lv = levelFromXp(totalXp);
     const lvStart = xpForLevel(lv), lvNext = xpForLevel(lv + 1);
     const span = Math.max(1, lvNext - lvStart);
@@ -3254,25 +3277,30 @@ button.dex-mon:active{transform:scale(.97);}
     }
     h.push('</div>');
 
-    /* 다음 새 알 고르기 (6가지 속성의 알) */
-    h.push('<button type="button" class="egg-toggle" id="eggToggle" aria-expanded="false" aria-controls="eggPanel">');
-    h.push('<span>🥚 다음 새 알 고르기 <span class="egg-sub">6가지 속성의 알</span></span>');
-    h.push('<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>');
-    h.push('</button>');
-    h.push('<div class="egg-panel" id="eggPanel" role="region" aria-label="새 알 고르기" hidden>');
-    h.push('<ul class="egg-grid">');
-    BIRD_EGGS.forEach(function(e){
-      const isCur = e.id === egg.id;
-      const ownedSame = bp.owned.some(function(o){ return o.egg === e.id && !o.current; });
-      h.push('<li class="egg-item' + (isCur ? ' is-current' : '') + '" data-egg-id="' + e.id + '">');
-      h.push('<span class="egg-art" aria-hidden="true">' + charSvg(e.id, 0, '') + '</span>');
-      h.push('<span class="egg-name">' + e.emoji + ' ' + esc(e.name) + '</span>');
-      h.push('<button type="button" class="egg-pick" data-pick-egg="' + e.id + '"' + (isCur ? ' disabled aria-disabled="true"' : '') + '>' + (isCur ? '키우는 중' : (ownedSame ? '다시 키우기' : '키우기')) + '</button>');
-      h.push('</li>');
-    });
-    h.push('</ul>');
-    h.push('<p class="egg-note">완성한 새는 보관함에 남고, 새 알은 지금 레벨에서 다시 알(Lv.1)부터 자라요.</p>');
-    h.push('</div>');
+    /* 다음 새 알 고르기 — 현재 새를 최종 진화(100%)까지 다 키웠을 때만 열린다 (그 전에는 잠금) */
+    if (!bp.complete){
+      h.push('<button type="button" class="egg-toggle is-locked" id="eggToggle" aria-disabled="true" disabled>');
+      h.push('<span>🔒 다음 새 알 고르기 <span class="egg-sub">최종 진화 100% 완성 후 열려요</span></span>');
+      h.push('</button>');
+    } else {
+      h.push('<button type="button" class="egg-toggle" id="eggToggle" aria-expanded="false" aria-controls="eggPanel">');
+      h.push('<span>🥚 다음 새 알 고르기 <span class="egg-sub">6가지 속성의 알</span></span>');
+      h.push('<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>');
+      h.push('</button>');
+      h.push('<div class="egg-panel" id="eggPanel" role="region" aria-label="새 알 고르기" hidden>');
+      h.push('<ul class="egg-grid">');
+      BIRD_EGGS.forEach(function(e){
+        const ownedAny = bp.owned.some(function(o){ return o.egg === e.id; });
+        h.push('<li class="egg-item" data-egg-id="' + e.id + '">');
+        h.push('<span class="egg-art" aria-hidden="true">' + charSvg(e.id, 0, '') + '</span>');
+        h.push('<span class="egg-name">' + e.emoji + ' ' + esc(e.name) + '</span>');
+        h.push('<button type="button" class="egg-pick" data-pick-egg="' + e.id + '">' + (ownedAny ? '다시 키우기' : '키우기') + '</button>');
+        h.push('</li>');
+      });
+      h.push('</ul>');
+      h.push('<p class="egg-note">완성한 새는 보관함에 남고, 새 알은 지금 레벨에서 다시 알(Lv.1)부터 자라요.</p>');
+      h.push('</div>');
+    }
 
     $('birdBody').innerHTML = h.join('');
   }
@@ -3953,8 +3981,8 @@ button.dex-mon:active{transform:scale(.97);}
       const eggId = pickEggBtn.getAttribute('data-pick-egg');
       if (eggId && BIRD_EGG_MAP[eggId]){
         const before = birdProgressFor(state.learner, learnerStats(LEARNERS[state.learner]).lv);
-        if (before.egg.id === eggId && !before.complete){
-          toast('이미 키우고 있는 알이에요');
+        if (!before.complete){
+          toast('최종 진화를 100% 완성하면 다음 알을 고를 수 있어요');
           return;
         }
         if (chooseBirdEgg(state.learner, eggId)){
