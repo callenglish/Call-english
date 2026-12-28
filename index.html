@@ -568,6 +568,50 @@ h1{
 .grade-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
 .grade-body{padding-top:12px;animation:unfold .18s ease-out;}
 @keyframes unfold{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+/* 19단계 등급별 판정 기준표 — 실력 등급 카드 안 접이식 드롭다운 */
+.rubric-toggle{
+  display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:12px;
+  padding:8px 12px;border-radius:var(--radius-part);background:var(--fill);
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:var(--text);
+  transition:transform .12s ease-out;
+}
+.rubric-toggle:active{transform:scale(.985);}
+.rubric-toggle .rb-label{flex:1;min-width:0;}
+.rubric-toggle .chev{flex:none;color:var(--quiet);}
+.rubric-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.rubric-panel{margin-top:10px;animation:unfold .18s ease-out;min-width:0;}
+.rb-rule{background:var(--fill);border-radius:var(--radius-part);padding:10px 12px;margin-bottom:10px;min-width:0;}
+.rb-rule-k{display:block;font-size:12px;font-weight:800;color:var(--key);line-height:1.3;margin-bottom:3px;}
+.rb-rule-t{font-size:13px;font-weight:700;line-height:1.5;color:var(--text);}
+.rb-rule-t b{font-weight:800;}
+.rb-rule-sub{display:block;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--quiet);}
+.rb-group{min-width:0;}
+.rb-group + .rb-group{margin-top:9px;}
+.rb-ghead{display:flex;align-items:center;gap:7px;min-width:0;padding:0 2px 4px;}
+.rb-gletter{
+  flex:none;width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--g1);color:#0D1F35;border:1.5px solid var(--g2);
+  font-family:Jua, Pretendard, sans-serif;font-size:14px;line-height:1;
+}
+.rb-gtitle{font-size:13px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.3;min-width:0;}
+.rb-rows{display:flex;flex-direction:column;gap:3px;}
+.rb-row{
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px;
+  min-width:0;padding:6px 8px;border-radius:10px;background:var(--fill);
+}
+.rb-row.is-now{background:rgb(30 86 200 / .10);box-shadow:inset 0 0 0 1.5px var(--key);}
+@media (prefers-color-scheme: dark){ .rb-row.is-now{background:rgb(91 155 255 / .16);} }
+.rb-tier{
+  display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:24px;padding:0 4px;
+  border-radius:8px;background:var(--g1);color:#0D1F35;border:1.5px solid var(--g2);
+  font-family:Jua, Pretendard, sans-serif;font-size:13px;line-height:1;white-space:nowrap;
+}
+.rb-row.is-now .rb-tier{box-shadow:0 1.5px 0 var(--g2);}
+.rb-desc{font-size:13px;font-weight:600;line-height:1.42;color:var(--text);min-width:0;}
+.rb-now{
+  flex:none;padding:2px 6px 3px;border-radius:999px;background:var(--key);color:var(--on-key);
+  font-size:10.5px;font-weight:800;line-height:1.2;white-space:nowrap;
+}
 
 /* ── 다음 수업 ── */
 .next-card{padding:14px 16px;display:flex;flex-direction:column;gap:9px;}
@@ -1574,6 +1618,45 @@ h1{
     ['S']
   ];
   const XP_THRESH = [0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700];
+  /* 19단계 등급별 판정 기준표 — 전화 통화로 관찰 가능한 이해력·문장 길이·대화 주도권 기준 */
+  const RUBRIC_TITLE = '📏 19단계 등급별 판정 기준 보기';
+  const RUBRIC_RULE = '한 번 반짝 잘했다고 바로 올리지 않고, 해당 기준을 <b>2회 연속</b> 혼자 힘으로 채울 때만 한 단계 승급해요.';
+  const RUBRIC_RULE_SUB = '전화 통화로 관찰 가능한 이해력·문장 길이·대화 주도권 기준 · 발음 미세 차이·읽기/쓰기는 제외';
+  const RUBRIC_GROUPS = [
+    { key: 'F', title: '입문 · 말문 트기', rows: [
+      { tier: 'F-', desc: '한국어 반응만' },
+      { tier: 'F', desc: '따라 말하기/Yes·No' },
+      { tier: 'F+', desc: '통역 없이 인사·단어 1~2개 자발 발화' }
+    ]},
+    { key: 'E', title: '초급 · 한 문장 틀', rows: [
+      { tier: 'E-', desc: '고정 틀 1개(I like ~)' },
+      { tier: 'E', desc: '문장 틀 2~3개 + 쉬운 Wh- 질문 이해' },
+      { tier: 'E+', desc: '힌트 없이 1문장 대답 3턴 이상' }
+    ]},
+    { key: 'D', title: '기초 · 짧은 티키타카', rows: [
+      { tier: 'D-', desc: '단문 + 짧은 리액션(Me too 등)' },
+      { tier: 'D', desc: '되묻기(And you?) + 이유(because) 연결' },
+      { tier: 'D+', desc: '친숙한 주제 5분 통역 없이 대화' }
+    ]},
+    { key: 'C', title: '초중급 · 경험·역할놀이', rows: [
+      { tier: 'C-', desc: '주문 등 3~4턴 역할놀이' },
+      { tier: 'C', desc: '어제/오늘 한 일(과거 시제) 3~4문장 설명' },
+      { tier: 'C+', desc: '막히는 단어를 쉬운 영어로 풀어서 설명' }
+    ]},
+    { key: 'B', title: '중급 · 일상 프리토킹', rows: [
+      { tier: 'B-', desc: '익숙한 주제 긴 문장 설명(시제·연결어 일부 흔들림)' },
+      { tier: 'B', desc: '시제·연결어 안정 + 에피소드 처음~끝 매끄럽게 전달' },
+      { tier: 'B+', desc: '의견과 근거를 3~4문장 이상 전개' }
+    ]},
+    { key: 'A', title: '중상급 · 유창한 토론', rows: [
+      { tier: 'A-', desc: '낯선·돌발 주제 막힘없이 응대' },
+      { tier: 'A', desc: '가정법·감정 뉘앙스 살려 토론' },
+      { tier: 'A+', desc: '비유·관용어·유머로 대화 주도' }
+    ]},
+    { key: 'S', title: '최상급 · 원어민 수준', rows: [
+      { tier: 'S', desc: '전문 주제·농담까지 문법·속담 막힘없이 대등한 속도로 대화' }
+    ]}
+  ];
 
   function xpForLevel(lv){
     if (lv <= 1) return 0;
@@ -2276,6 +2359,31 @@ h1{
       h.push('</li>');
     });
     h.push('</ol>');
+
+    /* 19단계 등급별 판정 기준표 — 접이식 드롭다운 (현재 등급 행 하이라이트) */
+    h.push('<button type="button" class="rubric-toggle" id="rubricToggle" aria-expanded="false" aria-controls="rubricPanel">');
+    h.push('<span class="rb-label">' + esc(RUBRIC_TITLE) + '</span>');
+    h.push('<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>');
+    h.push('</button>');
+    h.push('<div class="rubric-panel" id="rubricPanel" role="region" aria-label="19단계 등급별 판정 기준표" hidden>');
+    h.push('<div class="rb-rule"><span class="rb-rule-k">공통 승급 원칙</span><p class="rb-rule-t">' + RUBRIC_RULE + '</p><p class="rb-rule-sub">' + esc(RUBRIC_RULE_SUB) + '</p></div>');
+    RUBRIC_GROUPS.forEach(function(group){
+      h.push('<div class="rb-group">');
+      h.push('<div class="rb-ghead"><span class="rb-gletter" data-tier="' + esc(group.key) + '" aria-hidden="true">' + esc(group.key) + '</span><span class="rb-gtitle">' + esc(group.title) + '</span></div>');
+      h.push('<ul class="rb-rows">');
+      group.rows.forEach(function(r){
+        const isNow = r.tier === tier;
+        h.push('<li class="rb-row' + (isNow ? ' is-now' : '') + '" data-rubric-tier="' + esc(r.tier) + '"' + (isNow ? ' aria-current="true"' : '') + '>');
+        h.push('<span class="rb-tier" data-tier="' + esc(r.tier) + '">' + esc(r.tier) + '</span>');
+        h.push('<span class="rb-desc">' + esc(r.desc) + '</span>');
+        if (isNow) h.push('<span class="rb-now">현재</span>');
+        h.push('</li>');
+      });
+      h.push('</ul>');
+      h.push('</div>');
+    });
+    h.push('</div>');
+
     $('gradeBody').innerHTML = h.join('');
   }
 
@@ -2292,6 +2400,21 @@ h1{
     gradeOpen = !gradeOpen;
     uiSet(GRADE_OPEN_KEY, gradeOpen ? '1' : '0');
     applyGradeOpen();
+  }
+
+  /* 19단계 판정 기준표는 기본 접힘 — 버튼을 누를 때만 펼쳐진다 (이 기기에서만 기억) */
+  const RUBRIC_OPEN_KEY = 'phoneEnglish.ui.rubricOpen';
+  let rubricOpen = uiGet(RUBRIC_OPEN_KEY, '0') === '1';
+  function applyRubricOpen(){
+    const btn = $('rubricToggle');
+    const body = $('rubricPanel');
+    if (btn) btn.setAttribute('aria-expanded', rubricOpen ? 'true' : 'false');
+    if (body) body.hidden = !rubricOpen;
+  }
+  function toggleRubric(){
+    rubricOpen = !rubricOpen;
+    uiSet(RUBRIC_OPEN_KEY, rubricOpen ? '1' : '0');
+    applyRubricOpen();
   }
 
   /* XP 랭킹 순위표는 기본 접힘 — 랭킹 pill 을 누를 때만 펼쳐진다 (이 기기에서만 기억) */
@@ -2849,6 +2972,11 @@ h1{
       toggleGrade();
       return;
     }
+    const rubricBtn = t.closest('#rubricToggle');
+    if (rubricBtn){
+      toggleRubric();
+      return;
+    }
     const rankBtn = t.closest('#rankToggle');
     if (rankBtn){
       toggleRank();
@@ -2944,6 +3072,7 @@ h1{
     applyRankOpen();
     renderGrade(learner, sessions);
     applyGradeOpen();
+    applyRubricOpen();
     renderNext(learner, sessions);
     drawChart(sessions);
     $('chartSide').textContent = sessions.length > 10 ? '최근 10회차' : '';
