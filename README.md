@@ -32,6 +32,13 @@
 - `status`: `pending`(⏳ 대기 중) · `pass`(✅ 통과) · `mid`(🟡 보통) · `fail`(🔴 미흡).
 - 미니앱에서는 `mini-app state get 5509382d-b5eb-4d10-a809-639fdee01824 academy_watch_<learner>`로 읽고 같은 키에 `mini-app state set`으로 결과를 갱신합니다.
 
+## 🔊 리포트 문장 바로 듣기
+
+- 대상: 회차 리포트의 **배운 표현(learned) · 실제 발화(spoken)**, 히어로 말풍선의 **베스트 한 마디(bestQuote)**, **💬 친구 한마디(shoutout.en)**.
+- **영문 알파벳 `[A-Za-z]`가 있는 문장에만** 듣기 버튼이 붙고, 순수 한글 발화(`안녕하세요.` · `아빠 공.` · `응.`)에는 붙지 않습니다.
+- 누르면 `window.speechSynthesis`로 `en-US` 원어민 음성 · `rate 0.88` 재생. 한글과 섞인 문장(`I like 유부초밥.`)은 영문 위주로 정제(`I like.`)해 읽습니다. 이전 발화는 `speechSynthesis.cancel()`로 멈추고 새로 재생하며, 재생 중인 버튼에는 `is-speaking` 강조가 표시되고 `onend`/`onerror`에서 해제됩니다.
+- `&lock=1` 어머님 링크에서도 동일하게 동작합니다. `speechSynthesis`가 없는 구형 웹뷰에서는 오류 없이 "이 기기에서는 음성 재생을 지원하지 않아요" 토스트를 보여 줍니다.
+
 ## 배포 구조
 
 - GitHub Pages 소스: `gh-pages` 브랜치 `/ (root)` (GitHub Pages 자동 활성화 경로).
