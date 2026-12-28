@@ -435,39 +435,8 @@ h1{
 .xp-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--quiet);}
 .xp-foot b{color:var(--text);font-weight:800;}
 
-/* ── XP 랭킹 pill + 펼쳐지는 전체 순위표 (개인 상세 히어로) ── */
-.hero-rank{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;}
-.rank-pill{
-  position:relative;display:inline-flex;align-items:center;gap:5px;
-  padding:4px 10px 5px 11px;border-radius:999px;
-  background:var(--fill);color:var(--text);
-  font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;
-  transition:transform .12s ease-out;
-}
-.rank-pill::before{content:"";position:absolute;inset:-9px -3px;}
-.rank-pill:active{transform:scale(.97);}
-.rank-pill .rk-trophy{font-size:15px;line-height:1;}
-.rank-pill b{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:17px;line-height:1;}
-.rank-pill .rk-chev{font-size:11px;line-height:1;margin-left:1px;opacity:.78;transition:transform .18s ease-out;}
-.rank-pill[aria-expanded="true"] .rk-chev{transform:rotate(180deg);}
-.rank-pill[data-rank="1"]{background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);color:#3B2700;box-shadow:0 2px 0 #C98A12;}
-.rank-pill[data-rank="2"]{background:linear-gradient(180deg,#E8F1FF 0%,#BED5F8 100%);color:#153461;box-shadow:0 2px 0 #8FADD8;}
-.rank-pill[data-rank="3"]{background:linear-gradient(180deg,#FFE0C2 0%,#F5BE8A 100%);color:#4A2A08;box-shadow:0 2px 0 #CE8B4A;}
-@media (prefers-color-scheme: dark){
-  .rank-pill[data-rank="2"]{background:linear-gradient(180deg,#3D5B8C 0%,#2C4775 100%);color:#EAF2FF;box-shadow:0 2px 0 #1B2F51;}
-  .rank-pill[data-rank="3"]{background:linear-gradient(180deg,#8C5B34 0%,#6E4526 100%);color:#FFF1E2;box-shadow:0 2px 0 #4A2D16;}
-}
-.rank-tie{font-size:10.5px;font-weight:800;padding:1px 6px 2px;border-radius:999px;background:rgb(0 0 0 / .12);}
-.rank-pill[data-rank="1"] .rank-tie{background:rgb(59 39 0 / .14);}
-.rank-diff{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.3;}
-.rank-diff b{color:var(--text);font-weight:800;}
-.rank-list{
-  flex:1 0 100%;min-width:0;margin-top:3px;padding:6px 6px 7px;
-  background:var(--fill);border-radius:14px;
-  animation:rankIn .2s ease-out;
-}
-@keyframes rankIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:none;}}
-.rl-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 4px 5px;font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.3;}
+/* ── 랭킹 행 (🏆 랭킹 탭 · 전체 플레이어 공용) ── */
+.rl-title{display:flex;align-items:center;justify-content:space-between;.rl-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 4px 5px;font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.3;}
 .rl-row{
   display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;
   min-width:0;padding:6px 4px;border-radius:10px;
@@ -2699,30 +2668,6 @@ button.dex-mon:active{transform:scale(.97);}
     return { rows: rows, sorted: sorted };
   }
 
-  function rankInfoFor(key){
-    const ranking = buildRanking();
-    let me = null;
-    ranking.rows.forEach(function(r){ if (r.key === key) me = r; });
-    if (!me) return null;
-    const above = ranking.rows.filter(function(o){ return o.stats.totalXp > me.stats.totalXp; });
-    const below = ranking.rows.filter(function(o){ return o.stats.totalXp < me.stats.totalXp; });
-    let diff = null, aheadRank = null, behindDiff = null, behindRank = null;
-    if (above.length){
-      const nearest = Math.min.apply(null, above.map(function(o){ return o.stats.totalXp; }));
-      diff = nearest - me.stats.totalXp;
-      aheadRank = 1 + ranking.rows.filter(function(o){ return o.stats.totalXp > nearest; }).length;
-    }
-    if (below.length){
-      const nearest = Math.max.apply(null, below.map(function(o){ return o.stats.totalXp; }));
-      behindDiff = me.stats.totalXp - nearest;
-      behindRank = 1 + ranking.rows.filter(function(o){ return o.stats.totalXp > nearest; }).length;
-    }
-    return {
-      key: key, rank: me.rank, tied: me.tied, totalXp: me.stats.totalXp,
-      diff: diff, aheadRank: aheadRank, behindDiff: behindDiff, behindRank: behindRank
-    };
-  }
-
   /* 🐦 보유 새 랭킹: 보관함에 보유한 새 마릿수 → 현재 새 진화 단계 → 레벨 순 */
   function buildBirdRanking(){
     const rows = LEARNER_ORDER.map(function(key, idx){
@@ -2798,22 +2743,6 @@ button.dex-mon:active{transform:scale(.97);}
       h.push('<span class="rl-lv">Lv.' + st.lv + '</span>');
       h.push('<span class="rl-xp"><b>' + st.totalXp + '</b> XP</span>');
     }
-    h.push('</div>');
-    return h.join('');
-  }
-
-  /* 펼쳐지는 랭킹창 — 탭(⚡XP · 🐦보유새 · 📖도감)을 눌러 3가지 랭킹을 따로 본다. 읽기 전용 */
-  function rankListHtml(currentKey){
-    const tab = rankTab;
-    const ranking = tab === 'bird' ? buildBirdRanking() : (tab === 'dex' ? buildDexRanking() : buildRanking());
-    const title = tab === 'bird' ? '전체 보유 새 순위' : (tab === 'dex' ? '전체 도감 순위' : '전체 XP 순위');
-    const h = [];
-    h.push('<div class="rank-list" id="rankList" role="region" aria-label="전체 랭킹 — XP 랭킹 · 보유 새 랭킹 · 도감 랭킹" hidden>');
-    h.push('<div class="rk-tabs" role="tablist" aria-label="랭킹 종류">' + rankTabsHtml('rankTab-') + '</div>');
-    h.push('<div class="rl-title" aria-hidden="true"><span>' + title + '</span><span>' + ranking.sorted.length + '명</span></div>');
-    h.push('<div role="list" aria-label="' + title + '">');
-    ranking.sorted.forEach(function(r){ h.push(rankRowHtml(r, currentKey, tab)); });
-    h.push('</div>');
     h.push('</div>');
     return h.join('');
   }
@@ -2994,32 +2923,6 @@ button.dex-mon:active{transform:scale(.97);}
     h.push('<div class="xp-bar" role="progressbar" aria-valuemin="' + lvStart + '" aria-valuemax="' + lvNext + '" aria-valuenow="' + totalXp + '" aria-label="Lv.' + lv + ' 경험치 게이지"><i class="xp-fill" style="--w:' + pct + '%' + (totalXp === 0 ? ';min-width:0' : '') + '"></i></div>');
     h.push('<div class="xp-foot"><span>다음 레벨까지 <b>' + needLv + ' XP</b></span><span>' + pct + '%</span></div>');
 
-    /* XP 랭킹 pill: 현재 순위 + 바로 윗사람과의 XP 차 */
-    const rk = rankInfoFor(learner.key);
-    if (rk){
-      const rankColor = rk.rank <= 3 ? String(rk.rank) : 'n';
-      let sub = '', ariaExtra = '';
-      if (rk.rank === 1){
-        if (rk.behindDiff != null){
-          sub = '선두! ' + rk.behindRank + '위와 <b>' + rk.behindDiff + ' XP</b> 차';
-          ariaExtra = ', ' + rk.behindRank + '위와 ' + rk.behindDiff + ' XP 차';
-        } else {
-          sub = rk.tied ? '아직 모두 0 XP' : '선두!';
-        }
-      } else if (rk.diff != null){
-        sub = rk.aheadRank + '위와 <b>' + rk.diff + ' XP</b> 차';
-        ariaExtra = ', ' + rk.aheadRank + '위와 ' + rk.diff + ' XP 차';
-      }
-      const rankLabel = 'XP 순위: ' + (rk.tied ? '공동 ' : '') + rk.rank + '위' + ariaExtra;
-      h.push('<div class="hero-rank" aria-label="' + esc(rankLabel) + '">');
-      h.push('<button type="button" class="rank-pill" data-rank="' + rankColor + '" id="rankToggle" aria-expanded="false" aria-controls="rankList" aria-label="' + esc(rankLabel) + ' — 랭킹창 열기 (XP · 보유 새 · 도감)">');
-      h.push('<span class="rk-trophy" aria-hidden="true">🏆</span><span>현재 <b>' + rk.rank + '위</b></span>' + (rk.tied ? '<span class="rank-tie">공동</span>' : '') + '<span class="rk-chev" aria-hidden="true">▾</span>');
-      h.push('</button>');
-      if (sub) h.push('<span class="rank-diff">' + sub + '</span>');
-      h.push(rankListHtml(learner.key));
-      h.push('</div>');
-    }
-
     /* 진화 단계 드롭다운: 접힌 토글(다음 진화 요약) — 누르면 전체 진화 단계(아이콘·이름·상태)가 펼쳐진다 */
     const evoAria = nextEvo
       ? ('전체 진화 단계 보기: 다음 진화 Lv.' + bp.nextLv + ' ' + nextEvo.name + ', ' + evoNeedNow + ' XP 남음')
@@ -3160,21 +3063,6 @@ button.dex-mon:active{transform:scale(.97);}
     applyRubricOpen();
   }
 
-  /* XP 랭킹 순위표는 기본 접힘 — 랭킹 pill 을 누를 때만 펼쳐진다 (이 기기에서만 기억) */
-  const RANK_OPEN_KEY = 'phoneEnglish.ui.rankOpen';
-  let rankOpen = uiGet(RANK_OPEN_KEY, '0') === '1';
-  function applyRankOpen(){
-    const btn = $('rankToggle');
-    const body = $('rankList');
-    if (btn) btn.setAttribute('aria-expanded', rankOpen ? 'true' : 'false');
-    if (body) body.hidden = !rankOpen;
-  }
-  function toggleRank(){
-    rankOpen = !rankOpen;
-    uiSet(RANK_OPEN_KEY, rankOpen ? '1' : '0');
-    applyRankOpen();
-  }
-
   /* 전체 진화 단계 목록은 기본 접힘 — 다음 진화 박스를 누를 때만 펼쳐진다 (이 기기에서만 기억) */
   const EVO_OPEN_KEY = 'phoneEnglish.ui.evoOpen';
   let evoOpen = uiGet(EVO_OPEN_KEY, '0') === '1';
@@ -3251,7 +3139,6 @@ button.dex-mon:active{transform:scale(.97);}
     rankTab = tab;
     uiSet(RANK_TAB_KEY, rankTab);
     renderAll();
-    applyRankOpen();
   }
   function setDexAttr(attr){
     if (attr !== 'all' && !MONSTER_ATTR_MAP[attr]) return;
@@ -3976,11 +3863,6 @@ button.dex-mon:active{transform:scale(.97);}
       toggleRubric();
       return;
     }
-    const rankBtn = t.closest('#rankToggle');
-    if (rankBtn){
-      toggleRank();
-      return;
-    }
     const evoBtn = t.closest('#evoToggle');
     if (evoBtn){
       toggleEvo();
@@ -4129,7 +4011,6 @@ button.dex-mon:active{transform:scale(.97);}
 
     applyPlay();
     renderHero(learner, sessions);
-    applyRankOpen();
     applyEvoOpen();
     renderBirdCard(learner, sessions);
     applyEggOpen();
