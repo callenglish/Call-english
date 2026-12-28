@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T18:36:29+09:00",
+  "updatedAt": "2026-12-28T19:03:53+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -95,6 +95,35 @@
         "gradeNote": "첫 전화영어 완료! 처음이라 수줍어했지만 어머님 도움으로 I like를 따라 말했어요.",
         "bestQuote": "I like",
         "reviewKo": "수줍어하면서도 어머님과 함께 I like를 따라 말했어요!"
+      },
+      {
+        "id": "2026-12-28",
+        "date": "2026-12-28",
+        "time": "19:00",
+        "durationSec": 123,
+        "status": "done",
+        "stage": "1단계 긴장 풀기 & 선택형 단답",
+        "stageStep": 1,
+        "learned": [
+          "Yellow",
+          "Pizza",
+          "I like pizza.",
+          "I like ice cream."
+        ],
+        "spoken": [
+          "Yellow.",
+          "Pizza.",
+          "I like pizza.",
+          "Yes.",
+          "I like ice cream.",
+          "Fine. Bye."
+        ],
+        "feedback": "한국어 설명 비율을 높여 부드럽게 다가가니 어제와 달리 긴장이 싹 풀렸어요! 색깔·간식 질문에 막힘없이 답하고 'I like pizza.', 'I like ice cream.'에 끝인사 'Fine. Bye.'까지 완벽하게 해냈습니다.",
+        "nextGoal": "내일(12/29) 저녁 7시 3회차: 오늘 분위기를 이어 한국어 포켓몬(피카츄·파이리) 퀴즈로 대화 시간 5분까지 자연스럽게 늘리기",
+        "grade": "F",
+        "gradeNote": "F 유지 (긴장 풀고 문장 따라 말하기 완벽 성공! 다음 회차 자발 발화 확인 후 F+ 승급 예정).",
+        "bestQuote": "I like pizza.",
+        "reviewKo": "긴장 풀고 'I like pizza.'와 'I like ice cream.'을 또렷하게 말했어요!"
       }
     ],
     "iseo": [
