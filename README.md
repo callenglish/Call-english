@@ -9,6 +9,29 @@
 - 학습자 화면으로 바로 열기: `?who=seohyeon` (또는 `uibin`, `iseo`, `doa`, `junho`)
 - 단독 공유: `?who=seohyeon&lock=1` — 그 학습자 화면만 보이고, 학습자 선택 드롭다운과 `👥 전체` 버튼이 숨어집니다. (개인 화면의 XP 랭킹 pill `🏆 현재 N위 · N위와 N XP 차`과 베스트 한 마디 말풍선은 그대로 보이며, 랭킹 pill을 누르면 1~5위 전체 순위표가 펼쳐집니다. 읽기 전용이라 다른 학습자 화면으로 이동하지 않습니다.)
 
+## 💸 학원비 본전 검증기
+
+- 위치: 기본 화면 **📊 영어 균형 리포트(5각형 차트) 바로 아래** 접이식 카드 (`#academyToggle`, 기본 접힘, `sessionStorage('phoneEnglish.ui.academyOpen')`).
+- 헤더 배지: 등록 전 `미등록` · 모두 대기 `N개 대기` · 검증 결과가 있으면 `소화율 XX% (소화 개수/전체)` — 소화는 `pass`(통과)와 `mid`(보통)을 합친 수입니다.
+- 미니앱(`localStorage` `academy_watch_<learner>`)과 웹 비잠금 모드: 학원 교재의 단어·내용을 쉼표(`,`)로 여러 개 입력해 `[등록]`, 항목별 `×`로 삭제.
+- 어머님 단독 링크(`?who=<learner>&lock=1`): 입력창·삭제 버튼 없이 `data.json`의 결과만 읽기 전용으로 보여 주며, 항목이 없으면 안내 문구를 보여 줍니다.
+- 데이터 모양 (`academy_watch_<learner>` 값과 `data.json`의 `academyWatch[learner]` 또는 `learners[learner].academyWatch` 공통):
+
+```json
+{
+  "items": [
+    { "id": "w1", "keyword": "elephant", "status": "pass", "note": "힌트 없이 'I like elephant!' 문장으로 바로 말함" },
+    { "id": "w2", "keyword": "giraffe", "status": "mid", "note": "첫 글자 힌트로 기억" },
+    { "id": "w3", "keyword": "swimming", "status": "fail", "note": "복습 필요" }
+  ],
+  "review": "AI 검증 리뷰 본문",
+  "updatedAt": "2026-12-29"
+}
+```
+
+- `status`: `pending`(⏳ 대기 중) · `pass`(✅ 통과) · `mid`(🟡 보통) · `fail`(🔴 미흡).
+- 미니앱에서는 `mini-app state get 5509382d-b5eb-4d10-a809-639fdee01824 academy_watch_<learner>`로 읽고 같은 키에 `mini-app state set`으로 결과를 갱신합니다.
+
 ## 배포 구조
 
 - GitHub Pages 소스: `gh-pages` 브랜치 `/ (root)` (GitHub Pages 자동 활성화 경로).

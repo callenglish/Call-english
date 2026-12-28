@@ -870,23 +870,8 @@ h1{
 .all-rk-tabs{margin:0 0 2px;max-width:520px;}
 .all-rk-tabs .rk-tab{font-size:12px;min-height:44px;}
 
-/* ── 내 새 키우기 · 보유한 새 보관함 · 새 알 고르기 ── */
+/* ── 내가 보유한 새들 · 다음 새 알 고르기 ── */
 .bird-card{display:flex;flex-direction:column;gap:10px;}
-.bird-now{display:flex;align-items:center;gap:11px;min-width:0;background:var(--fill);border-radius:var(--radius-part);padding:9px 11px 10px 9px;}
-.bird-now-art{width:74px;height:74px;flex:none;}
-.bird-now-art svg{display:block;width:100%;height:100%;}
-.bird-now-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
-.bird-now-name{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:18px;line-height:1.25;letter-spacing:-.01em;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
-.bird-lvchip{font-family:Jua, Pretendard, sans-serif;font-size:12.5px;line-height:1.2;color:#3B2700;background:linear-gradient(180deg,#FFE473 0%,#FFBE2E 100%);border-radius:8px;padding:1px 7px 2px;box-shadow:0 1px 0 #C98A12;}
-.bird-now-title{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.35;overflow-wrap:anywhere;}
-.bird-now-prog{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.4;overflow-wrap:anywhere;}
-.bird-now-prog b{font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-weight:800;}
-.bird-now.is-complete{background:linear-gradient(180deg,rgb(255 228 115 / .30) 0%,rgb(255 190 46 / .18) 100%);box-shadow:inset 0 0 0 1.5px #E2A21C;}
-.bird-now.is-complete .bird-now-prog{color:#8A5200;}
-@media (prefers-color-scheme: dark){ .bird-now.is-complete .bird-now-prog{color:#FFD76B;} }
-.bo-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px;}
-.bo-title{font-size:13px;font-weight:800;letter-spacing:-.01em;}
-.bo-count{font-size:12px;font-weight:700;color:var(--quiet);white-space:nowrap;}
 .bo-list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;}
 @media (min-width:520px){ .bo-list{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .bo-item{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 8px 7px 6px;border-radius:12px;background:var(--fill);}
@@ -966,6 +951,81 @@ button.dex-mon:active{transform:scale(.97);}
 .rank-board-list .rl-row.is-me{background:rgb(30 86 200 / .09);}
 @media (prefers-color-scheme: dark){ .rank-board-list .rl-row.is-me{background:rgb(91 155 255 / .16);} }
 .rank-card .rl-title{padding:1px 4px 6px;}
+/* ── 💸 학원비 본전 검증기 (영어 균형 리포트 바로 아래 · 접이식 기본 접힘) ── */
+.academy-card{padding-top:12px;padding-bottom:14px;}
+.academy-toggle{
+  display:flex;align-items:center;gap:6px;width:100%;min-height:44px;text-align:left;
+  transition:transform .12s ease-out;
+}
+.academy-toggle:active{transform:scale(.985);}
+.academy-toggle .ct{flex:1 1 auto;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.academy-side{
+  flex:none;margin-left:auto;display:inline-flex;align-items:center;padding:2px 8px 3px;border-radius:999px;
+  font-size:11px;font-weight:800;line-height:1.35;white-space:nowrap;
+  background:var(--fill);color:var(--quiet);
+}
+.academy-side[data-kind="pending"]{background:#FFF3D1;color:#7A4A00;}
+.academy-side[data-kind="done"]{background:#DDF5E7;color:#146A3A;}
+.academy-toggle .chev{flex:none;color:var(--quiet);transition:transform .15s ease-out;}
+.academy-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.academy-panel{padding-top:2px;animation:unfold .18s ease-out;min-width:0;}
+.academy-intro{margin:0;font-size:12px;font-weight:600;line-height:1.5;color:var(--quiet);overflow-wrap:anywhere;}
+.aw-form{display:flex;align-items:stretch;gap:8px;margin-top:10px;min-width:0;}
+.aw-input{
+  flex:1 1 auto;min-width:0;min-height:46px;padding:0 13px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--fill);color:var(--text);
+  font:inherit;font-size:14.5px;font-weight:600;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.aw-input::placeholder{color:var(--quiet);opacity:1;font-weight:500;}
+.aw-input:focus{border-color:var(--key);background:var(--card);}
+.aw-add{
+  flex:none;min-width:64px;min-height:46px;padding:0 15px;border-radius:14px;text-align:center;
+  background:var(--key-grad);color:#FFFFFF;font-size:14.5px;font-weight:800;
+  box-shadow:0 2px 0 #174199;transition:transform .12s ease-out;
+}
+.aw-add:active{transform:scale(.97);}
+.aw-list{display:flex;flex-direction:column;gap:9px;margin-top:12px;min-width:0;}
+.aw-item{
+  --aw-bg:var(--fill);--aw-line:var(--line);--aw-ink:var(--quiet);--aw-badge-bg:var(--card);--aw-badge-line:var(--line);
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+  padding:10px 12px;border-radius:14px;border:1.5px solid var(--aw-line);background:var(--aw-bg);
+}
+.aw-pass{--aw-bg:#EAF9F0;--aw-line:#74C997;--aw-ink:#146A3A;--aw-badge-line:#74C997;}
+.aw-mid{--aw-bg:#FFF7DF;--aw-line:#E3B23C;--aw-ink:#7A4A00;--aw-badge-line:#E3B23C;}
+.aw-fail{--aw-bg:#FDECEC;--aw-line:#E78686;--aw-ink:#A12622;--aw-badge-line:#E78686;}
+.aw-pending{--aw-bg:var(--fill);--aw-line:var(--line);--aw-ink:var(--quiet);--aw-badge-line:var(--line);}
+.aw-top{display:flex;align-items:center;gap:8px;min-width:0;}
+.aw-badge{
+  flex:none;display:inline-flex;align-items:center;padding:2px 8px 3px;border-radius:999px;
+  border:1px solid var(--aw-badge-line);background:var(--aw-badge-bg);color:var(--aw-ink);
+  font-size:11.5px;font-weight:800;line-height:1.35;white-space:nowrap;
+}
+.aw-keyword{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere;}
+.aw-del{
+  flex:none;width:44px;height:44px;margin:-11px -10px -11px -4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:12px;color:var(--quiet);font-size:20px;font-weight:700;line-height:1;
+}
+.aw-del:active{background:var(--fill);}
+.aw-note{margin:0;font-size:12.5px;line-height:1.5;color:var(--quiet);overflow-wrap:anywhere;}
+.aw-empty{
+  margin:0;padding:14px 12px;border-radius:14px;background:var(--fill);
+  text-align:center;font-size:13px;font-weight:600;line-height:1.55;color:var(--quiet);overflow-wrap:anywhere;
+}
+.aw-review{margin-top:12px;padding:11px 13px 12px;border-radius:14px;border:1.5px solid #C9DDFB;background:#EDF4FF;min-width:0;}
+.aw-review-title{margin:0 0 3px;font-size:12px;font-weight:800;line-height:1.4;color:var(--key);}
+.aw-review-body{margin:0;font-size:13.5px;line-height:1.55;color:var(--text);white-space:pre-line;overflow-wrap:anywhere;}
+@media (prefers-color-scheme: dark){
+  .academy-side[data-kind="pending"]{background:rgb(242 193 78 / .18);color:#FFD76A;}
+  .academy-side[data-kind="done"]{background:rgb(95 214 149 / .18);color:#8BE8B0;}
+  .aw-add{color:#06152E;box-shadow:0 2px 0 #1D4DA6;}
+  .aw-pass{--aw-bg:rgb(95 214 149 / .13);--aw-line:rgb(95 214 149 / .55);--aw-ink:#8BE8B0;--aw-badge-line:rgb(95 214 149 / .55);}
+  .aw-mid{--aw-bg:rgb(242 193 78 / .13);--aw-line:rgb(242 193 78 / .55);--aw-ink:#FFD76A;--aw-badge-line:rgb(242 193 78 / .55);}
+  .aw-fail{--aw-bg:rgb(255 120 120 / .13);--aw-line:rgb(255 138 138 / .55);--aw-ink:#FFA7A7;--aw-badge-line:rgb(255 138 138 / .55);}
+  .aw-review{border-color:rgb(91 155 255 / .38);background:rgb(91 155 255 / .13);}
+}
+
 /* ── 🎮 아이들 놀이·도감 게이트 (최상위 접이식, 기본 숨김) ── */
 .play-gate{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;min-height:52px;padding:9px 14px;margin:0 0 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-sm);text-align:left;transition:transform .12s ease-out;}
 .play-gate:active{transform:scale(.99);}
@@ -1065,7 +1125,7 @@ button.dex-mon:active{transform:scale(.97);}
 
         <section class="card bird-card" id="birdCard" aria-labelledby="birdTitle">
           <div class="card-head">
-            <h2 class="ct" id="birdTitle">🐦 내 새 키우기</h2>
+            <h2 class="ct" id="birdTitle">🎁 내가 보유한 새들</h2>
             <span class="card-side" id="birdSide"></span>
           </div>
           <div id="birdBody"></div>
@@ -1130,6 +1190,23 @@ button.dex-mon:active{transform:scale(.97);}
         <div class="radar-panel" id="radarPanel" role="region" aria-label="5각형 영어 균형 리포트">
           <div class="radar-box" id="radarChart"></div>
           <div class="radar-comment" id="radarComment" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="card academy-card" id="academyCard" aria-labelledby="academyTitle">
+        <button class="academy-toggle" type="button" id="academyToggle" aria-expanded="false" aria-controls="academyPanel">
+          <span class="ct" id="academyTitle">💸 학원비 본전 검증기</span>
+          <span class="card-side academy-side" id="academySide">미등록</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div class="academy-panel" id="academyPanel" role="region" aria-label="학원비 본전 검증기" hidden>
+          <p class="academy-intro">미리 학원 교재에 단어나 내용을 전달 주시면 잘 배워 왔는지 검증해 드립니다.</p>
+          <div class="aw-form aw-edit" id="academyForm">
+            <input class="aw-input" id="academyInput" type="text" enterkeyhint="done" autocomplete="off" placeholder="예: elephant, giraffe, I am swimming…" aria-label="학원 교재 단어·내용 입력 (쉼표로 여러 개)">
+            <button class="aw-add" id="academyAdd" type="button">등록</button>
+          </div>
+          <div class="aw-list" id="academyList"></div>
+          <div class="aw-review" id="academyReview" hidden></div>
         </div>
       </section>
 
@@ -2410,6 +2487,18 @@ button.dex-mon:active{transform:scale(.97);}
         delete remoteBirds[k];
       }
     });
+
+    /* 💸 학원비 본전 검증기: data.json.academyWatch[who] 또는 learners[who].academyWatch
+       { items:[{ id, keyword, status, note }], review, updatedAt } */
+    const aw = (webData.academyWatch && typeof webData.academyWatch === 'object') ? webData.academyWatch : {};
+    const learners = (webData.learners && typeof webData.learners === 'object') ? webData.learners : {};
+    EXTRA_KEYS.forEach(function(k){
+      let raw = aw[k];
+      if (raw == null && learners[k] && typeof learners[k] === 'object') raw = learners[k].academyWatch;
+      const norm = raw == null ? null : academyNormalize(raw);
+      if (norm) remoteAcademy[k] = norm;
+      else delete remoteAcademy[k];
+    });
   }
 
   function loadExtras(learnerKey){
@@ -3286,6 +3375,203 @@ button.dex-mon:active{transform:scale(.97);}
     applyRadarOpen();
   }
 
+  /* ─────────────────────────────────────────────
+     5-b1b. 💸 학원비 본전 검증기
+       키: academy_watch_<learner>  (localStorage · 미니앱 state)
+       값: { items:[{ id, keyword, status:'pending'|'pass'|'mid'|'fail', note }], review:'', updatedAt:'YYYY-MM-DD' }
+       웹(data.json)은 academyWatch[learner] 또는 learners[learner].academyWatch 로 같은 모양을 읽는다.
+       &lock=1 단독 링크에서는 입력·삭제를 숨기고 data.json 결과만 읽기 전용으로 보여 준다.
+     ───────────────────────────────────────────── */
+  const ACADEMY_EMPTY_HINT = '어머님이 카톡으로 이번 주 학원 단어를 전달 주시면 다음 전화영어 때 검증해 드립니다.';
+  const ACADEMY_EMPTY_EDIT_HINT = '아직 등록된 학원 단어가 없어요. 위에 학원 교재의 단어나 내용을 적고 [등록]을 눌러 주세요.';
+  const ACADEMY_STATUS = {
+    pending: { label: '⏳ 대기 중' },
+    pass: { label: '✅ 통과' },
+    mid: { label: '🟡 보통' },
+    fail: { label: '🔴 미흡' }
+  };
+  const remoteAcademy = {}; /* 웹 빌드에서 data.json 의 academyWatch 를 받아 채운다 */
+
+  function academyLocked(){ return typeof lockMode !== 'undefined' && !!lockMode; }
+  function academyEmpty(){ return { items: [], review: '', updatedAt: '' }; }
+
+  function academyNormalize(raw){
+    let obj = raw;
+    if (typeof raw === 'string'){
+      if (!raw.trim()) return null;
+      try { obj = JSON.parse(raw); } catch (e){ return null; }
+    }
+    if (!obj || typeof obj !== 'object') return null;
+    const items = [];
+    const seen = {};
+    const list = Array.isArray(obj.items) ? obj.items : [];
+    list.forEach(function(it, idx){
+      if (!it || typeof it !== 'object') return;
+      const keyword = String(it.keyword == null ? '' : it.keyword).trim();
+      if (!keyword) return;
+      let id = String(it.id == null ? '' : it.id).trim();
+      if (!id) id = 'kw-' + (idx + 1);
+      if (seen[id]) id = id + '-' + (idx + 1);
+      seen[id] = true;
+      let status = String(it.status == null ? 'pending' : it.status).trim().toLowerCase();
+      if (!ACADEMY_STATUS[status]) status = 'pending';
+      items.push({ id: id, keyword: keyword, status: status, note: String(it.note == null ? '' : it.note).trim() });
+    });
+    return {
+      items: items,
+      review: String(obj.review == null ? '' : obj.review).trim(),
+      updatedAt: String(obj.updatedAt == null ? '' : obj.updatedAt).trim()
+    };
+  }
+
+  function academyCopy(st){ return academyNormalize(JSON.stringify(st)) || academyEmpty(); }
+
+  function academyStateFor(learnerKey){
+    const remote = remoteAcademy[learnerKey] ? academyCopy(remoteAcademy[learnerKey]) : null;
+    if (academyLocked()) return remote || academyEmpty();
+    const local = academyNormalize(lsGet('academy_watch_' + learnerKey, null));
+    return local || remote || academyEmpty();
+  }
+
+  function academySave(learnerKey, st){
+    st.updatedAt = todayISO();
+    lsSet('academy_watch_' + learnerKey, JSON.stringify(st));
+  }
+
+  /* 헤더 배지: 미등록 / N개 대기 / 소화율 XX% (소화=통과+보통, 전체 기준) */
+  function academyBadge(st){
+    const total = st.items.length;
+    if (!total) return { text: '미등록', kind: 'empty' };
+    let pending = 0, verified = 0, digested = 0;
+    st.items.forEach(function(it){
+      if (it.status === 'pending'){ pending++; return; }
+      verified++;
+      if (it.status === 'pass' || it.status === 'mid') digested++;
+    });
+    if (!verified) return { text: pending + '개 대기', kind: 'pending' };
+    const pct = Math.round((digested / total) * 100);
+    return { text: '소화율 ' + pct + '% (' + digested + '/' + total + ')', kind: 'done' };
+  }
+
+  function fmtAcademyReviewDate(iso){
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(iso || ''));
+    if (!m) return '';
+    return parseInt(m[2], 10) + '/' + parseInt(m[3], 10);
+  }
+
+  function renderAcademy(learner){
+    const who = learner.key;
+    const st = academyStateFor(who);
+    const locked = academyLocked();
+
+    const side = $('academySide');
+    if (side){
+      const b = academyBadge(st);
+      side.textContent = b.text;
+      side.setAttribute('data-kind', b.kind);
+    }
+    const form = $('academyForm');
+    if (form) form.hidden = locked;
+
+    const list = $('academyList');
+    if (list){
+      const h = [];
+      st.items.forEach(function(it){
+        const meta = ACADEMY_STATUS[it.status] || ACADEMY_STATUS.pending;
+        const note = it.note || (it.status === 'pending' ? '다음 전화영어 때 확인할 예정이에요.' : '');
+        h.push(
+          '<div class="aw-item aw-' + it.status + '" data-aw-status="' + it.status + '">' +
+            '<div class="aw-top">' +
+              '<span class="aw-badge">' + esc(meta.label) + '</span>' +
+              '<span class="aw-keyword">' + esc(it.keyword) + '</span>' +
+              (locked ? '' : '<button class="aw-del" type="button" data-academy-del="' + esc(it.id) + '" aria-label="' + esc(it.keyword + ' 삭제') + '">×</button>') +
+            '</div>' +
+            (note ? '<p class="aw-note">' + inline(note) + '</p>' : '') +
+          '</div>'
+        );
+      });
+      if (!st.items.length){
+        h.push('<p class="aw-empty">' + esc(locked ? ACADEMY_EMPTY_HINT : ACADEMY_EMPTY_EDIT_HINT) + '</p>');
+      }
+      list.innerHTML = h.join('');
+    }
+
+    const rev = $('academyReview');
+    if (rev){
+      const show = st.items.length > 0 || !!st.review;
+      if (!show){
+        rev.hidden = true;
+        rev.innerHTML = '';
+      } else {
+        const d = fmtAcademyReviewDate(st.updatedAt);
+        const title = 'AI 검증 리뷰' + (d ? ' (' + d + ' 수업 기준)' : '');
+        const body = st.review || '아직 검증 리뷰가 없어요. 다음 전화영어 때 확인한 뒤 이곳에 정리해 드릴게요.';
+        rev.hidden = false;
+        rev.innerHTML = '<p class="aw-review-title">' + esc(title) + '</p><p class="aw-review-body">' + inline(body) + '</p>';
+      }
+    }
+  }
+
+  function addAcademyKeywords(){
+    if (academyLocked()) return;
+    const input = $('academyInput');
+    if (!input) return;
+    const raw = String(input.value == null ? '' : input.value);
+    const parts = raw.split(/[,，、\n]+/).map(function(s){ return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (!parts.length){
+      toast('학원 교재의 단어나 내용을 먼저 입력해 주세요');
+      return;
+    }
+    const who = state.learner;
+    const st = academyStateFor(who);
+    const have = {};
+    st.items.forEach(function(it){ have[it.keyword.toLowerCase()] = true; });
+    let added = 0, dup = 0;
+    const stamp = Date.now().toString(36);
+    parts.forEach(function(kw, idx){
+      const low = kw.toLowerCase();
+      if (have[low]){ dup++; return; }
+      have[low] = true;
+      st.items.push({ id: 'kw-' + stamp + '-' + (idx + 1), keyword: kw, status: 'pending', note: '' });
+      added++;
+    });
+    if (!added){
+      toast(dup ? '이미 등록된 키워드예요' : '학원 교재의 단어나 내용을 먼저 입력해 주세요');
+      return;
+    }
+    academySave(who, st);
+    input.value = '';
+    renderAcademy(LEARNERS[who]);
+    toast((added > 1 ? added + '개 키워드를' : '키워드를') + ' 대기 목록에 등록했어요');
+  }
+
+  function removeAcademyKeyword(id){
+    if (academyLocked()) return;
+    const who = state.learner;
+    const st = academyStateFor(who);
+    const before = st.items.length;
+    st.items = st.items.filter(function(it){ return it.id !== id; });
+    if (st.items.length === before) return;
+    academySave(who, st);
+    renderAcademy(LEARNERS[who]);
+    toast('키워드를 삭제했어요');
+  }
+
+  /* 학원비 본전 검증기는 기본 접힘 — 헤더 바를 누를 때만 펼쳐진다 (이 기기에서만 기억) */
+  const ACADEMY_OPEN_KEY = 'phoneEnglish.ui.academyOpen';
+  let academyOpen = uiGet(ACADEMY_OPEN_KEY, '0') === '1';
+  function applyAcademyOpen(){
+    const btn = $('academyToggle');
+    const panel = $('academyPanel');
+    if (btn) btn.setAttribute('aria-expanded', academyOpen ? 'true' : 'false');
+    if (panel) panel.hidden = !academyOpen;
+  }
+  function toggleAcademy(){
+    academyOpen = !academyOpen;
+    uiSet(ACADEMY_OPEN_KEY, academyOpen ? '1' : '0');
+    applyAcademyOpen();
+  }
+
   /* 실력 등급 카드는 기본 접힘 — 헤더 바를 누를 때만 펼쳐진다 (이 기기에서만 기억) */
   const GRADE_OPEN_KEY = 'phoneEnglish.ui.gradeOpen';
   let gradeOpen = uiGet(GRADE_OPEN_KEY, '0') === '1';
@@ -3406,31 +3692,15 @@ button.dex-mon:active{transform:scale(.97);}
     renderDex(LEARNERS[state.learner], getSessions(LEARNERS[state.learner]));
   }
 
-  /* 🐦 내 새 키우기 — 현재 새 · 내가 보유한 새들 · 다음 새 알 고르기 (도감 탭) */
+  /* 🐦 보유 새 & 다음 알 — 현재 키우는 새 요약은 위 히어로 카드와 겹쳐서 빼고, 보유한 새 목록 + 다음 새 알 고르기만 둔다 */
   function renderBirdCard(learner, sessions){
     const st = learnerStats(learner);
     const bp = birdProgressFor(learner.key, st.lv);
     const egg = bp.egg, stage = bp.stage;
-    $('birdSide').textContent = egg.emoji + ' ' + egg.name;
-    const needNext = bp.next ? Math.max(0, xpForLevel(bp.nextLv) - st.totalXp) : 0;
+    $('birdSide').textContent = bp.ownedCount + '마리';
     const h = [];
 
-    h.push('<div class="bird-now' + (bp.complete ? ' is-complete' : '') + '">');
-    h.push('<span class="bird-now-art" aria-hidden="true">' + charSvg(egg.id, bp.si, '') + '</span>');
-    h.push('<span class="bird-now-main">');
-    h.push('<span class="bird-now-name">' + esc(stage.name) + ' <span class="bird-lvchip">Lv.' + st.lv + '</span></span>');
-    h.push('<span class="bird-now-title">' + esc(stage.title) + '</span>');
-    if (bp.complete){
-      h.push('<span class="bird-now-prog">🎉 최종 진화 완성! 다음 새 알을 골라 주세요</span>');
-    } else {
-      h.push('<span class="bird-now-prog">다음 진화 <b>' + esc(bp.next.name) + '</b> (Lv.' + bp.nextLv + ')까지 <b>' + needNext + ' XP</b></span>');
-    }
-    h.push('</span>');
-    h.push('</div>');
-
     /* 내가 보유한 새들 — 완성해 보관한 새 + 현재 키우는 새 */
-    h.push('<div class="bird-owned">');
-    h.push('<div class="bo-head"><span class="bo-title">🎁 내가 보유한 새들</span><span class="bo-count">' + bp.ownedCount + '마리</span></div>');
     const items = [];
     bp.owned.forEach(function(o){
       const e = BIRD_EGG_MAP[o.egg];
@@ -3450,6 +3720,7 @@ button.dex-mon:active{transform:scale(.97);}
         '<span class="bo-badge is-now">키우는 중</span>' +
         '</li>');
     }
+    h.push('<div class="bird-owned">');
     h.push('<ul class="bo-list">' + items.join('') + '</ul>');
     if (!bp.ownedCount){
       h.push('<p class="bo-empty">최종 진화(전설 왕관새)를 달성하면 보관함에 남아요</p>');
@@ -4154,6 +4425,21 @@ button.dex-mon:active{transform:scale(.97);}
       toggleRadar();
       return;
     }
+    const academyBtn = t.closest('#academyToggle');
+    if (academyBtn){
+      toggleAcademy();
+      return;
+    }
+    const academyAddBtn = t.closest('#academyAdd');
+    if (academyAddBtn){
+      addAcademyKeywords();
+      return;
+    }
+    const academyDelBtn = t.closest('[data-academy-del]');
+    if (academyDelBtn){
+      removeAcademyKeyword(academyDelBtn.getAttribute('data-academy-del'));
+      return;
+    }
     const rubricBtn = t.closest('#rubricToggle');
     if (rubricBtn){
       toggleRubric();
@@ -4236,6 +4522,15 @@ button.dex-mon:active{transform:scale(.97);}
   $('sheetBg').addEventListener('click', function(ev){
     if (ev.target === $('sheetBg')) closeSheet();
   });
+  const academyInputEl = $('academyInput');
+  if (academyInputEl && academyInputEl.addEventListener){
+    academyInputEl.addEventListener('keydown', function(ev){
+      if (ev && ev.key === 'Enter'){
+        if (ev.preventDefault) ev.preventDefault();
+        addAcademyKeywords();
+      }
+    });
+  }
   $('sheetClose').addEventListener('click', closeSheet);
   $('sheetCopy').addEventListener('click', function(){
     const btn = $('sheetCopy');
@@ -4268,8 +4563,13 @@ button.dex-mon:active{transform:scale(.97);}
     return JSON.stringify([bs.egg, bs.baseLv, bs.owned]);
   }
 
+  function academySigFor(learnerKey){
+    const st = academyStateFor(learnerKey);
+    return JSON.stringify([st.items, st.review, st.updatedAt]);
+  }
+
   function allSig(){
-    return LEARNER_ORDER.map(function(k){ return sigFor(k) + '#' + birdSigFor(k); }).join('|');
+    return LEARNER_ORDER.map(function(k){ return sigFor(k) + '#' + birdSigFor(k) + '#' + academySigFor(k); }).join('|');
   }
 
   let lastSig = '';
@@ -4318,6 +4618,8 @@ button.dex-mon:active{transform:scale(.97);}
     applyRubricOpen();
     renderRadar(learner, sessions);
     applyRadarOpen();
+    renderAcademy(learner);
+    applyAcademyOpen();
     renderNext(learner, sessions);
     drawChart(sessions);
     $('chartSide').textContent = sessions.length > 10 ? '최근 10회차' : '';
@@ -4332,7 +4634,7 @@ button.dex-mon:active{transform:scale(.97);}
   }
 
   window.addEventListener('storage', function(ev){
-    if (!ev || !ev.key || ev.key.indexOf('extra_session_') === 0 || ev.key.indexOf('bird_') === 0) refresh();
+    if (!ev || !ev.key || ev.key.indexOf('extra_session_') === 0 || ev.key.indexOf('bird_') === 0 || ev.key.indexOf('academy_watch_') === 0) refresh();
   });
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden) refresh();
