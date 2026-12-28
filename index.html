@@ -944,8 +944,26 @@ button.dex-mon:active{transform:scale(.97);}
 .play-gate .chev{flex:none;color:var(--quiet);transition:transform .18s ease-out;}
 .play-gate[aria-expanded="true"] .chev{transform:rotate(180deg);}
 .play-panel{max-width:520px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px;min-width:0;}
-.play-panel .seg-tabs{margin:0;}
+.play-panel .seg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;}
+@media (min-width:480px){ .play-panel .seg-tabs{grid-template-columns:repeat(4,minmax(0,1fr));} }
 .play-panel .view-pane .col{gap:12px;}
+/* ── 💬 친구 한마디 보드 ── */
+.shout-list{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none;}
+.shout-bubble{position:relative;background:var(--fill);border-radius:16px 16px 16px 5px;padding:11px 14px 9px;min-width:0;}
+.shout-bubble:nth-child(3n+1){background:rgb(30 86 200 / .08);}
+.shout-bubble:nth-child(3n+2){background:rgb(255 190 46 / .18);}
+.shout-bubble:nth-child(3n){background:rgb(28 138 76 / .11);}
+@media (prefers-color-scheme: dark){
+  .shout-bubble:nth-child(3n+1){background:rgb(91 155 255 / .14);}
+  .shout-bubble:nth-child(3n+2){background:rgb(255 190 46 / .12);}
+  .shout-bubble:nth-child(3n){background:rgb(95 214 149 / .12);}
+}
+.sb-en{font-family:Jua, Pretendard, sans-serif;font-size:18px;font-weight:400;line-height:1.35;letter-spacing:-.005em;color:var(--text);overflow-wrap:anywhere;}
+.sb-ko{font-size:12px;font-weight:600;color:var(--quiet);line-height:1.4;margin-top:1px;overflow-wrap:anywhere;}
+.sb-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;font-weight:700;color:var(--quiet);line-height:1.2;}
+.sb-who{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sb-date{flex:none;}
+.shout-empty{margin:0;padding:16px 8px;text-align:center;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.55;}
 </style>
 </head>
 <body>
@@ -1005,6 +1023,7 @@ button.dex-mon:active{transform:scale(.97);}
       <button type="button" class="seg-tab" role="tab" data-play-tab="bird" aria-selected="true">🐦 새 키우기</button>
       <button type="button" class="seg-tab" role="tab" data-play-tab="dex" aria-selected="false">📖 몬스터 도감</button>
       <button type="button" class="seg-tab" role="tab" data-play-tab="rank" aria-selected="false">🏆 랭킹</button>
+      <button type="button" class="seg-tab" role="tab" data-play-tab="shout" aria-selected="false">💬 친구 한마디</button>
     </nav>
 
     <section class="view-pane" id="birdPane">
@@ -1044,11 +1063,20 @@ button.dex-mon:active{transform:scale(.97);}
         <div id="rankBoard"></div>
       </section>
     </section>
+
+    <section class="view-pane" id="shoutPane">
+      <section class="card shout-card" aria-labelledby="shoutTitle">
+        <div class="card-head">
+          <h2 class="ct" id="shoutTitle">💬 친구 한마디</h2>
+          <span class="card-side" id="shoutSide"></span>
+        </div>
+        <div id="shoutBoard"></div>
+      </section>
+    </section>
   </section>
 
   <main class="layout" id="detailView">
     <div class="col">
-      <section class="card grade-card" aria-labelledby="gradeTitle">
       <section class="card grade-card" aria-labelledby="gradeTitle">
         <button class="grade-toggle" type="button" id="gradeToggle" aria-expanded="false" aria-controls="gradeBody">
           <svg class="glyph grade-ico" aria-hidden="true"><use href="#glyph-medal"></use></svg>
@@ -2197,7 +2225,8 @@ button.dex-mon:active{transform:scale(.97);}
       grade: obj.grade ? String(obj.grade).trim() : '',
       gradeNote: obj.gradeNote ? String(obj.gradeNote) : '',
       bestQuote: obj.bestQuote ? String(obj.bestQuote).trim() : '',
-      quiz: normalizeQuiz(obj)
+      quiz: normalizeQuiz(obj),
+      shoutout: normalizeShout(obj.shoutout)
     };
   }
 
@@ -2318,7 +2347,8 @@ button.dex-mon:active{transform:scale(.97);}
       grade: s.grade ? String(s.grade).trim() : '',
       gradeNote: s.gradeNote || '',
       bestQuote: s.bestQuote ? String(s.bestQuote).trim() : '',
-      quiz: normalizeQuiz(s)
+      quiz: normalizeQuiz(s),
+      shoutout: normalizeShout(s.shoutout)
     };
   }
 
@@ -2569,6 +2599,15 @@ button.dex-mon:active{transform:scale(.97);}
     return { solved: !!mid, monsterId: mid, question: q.question || '', answer: q.answer || '' };
   }
   function hasQuizRecord(s){ return !!(s && s.quiz); }
+
+  /* 💬 친구 한마디: 회차의 shoutout {en, ko} — 통화 마지막에 친구들에게 남긴 영어 한마디 */
+  function normalizeShout(obj){
+    if (!obj || typeof obj !== 'object') return null;
+    const en = obj.en != null ? String(obj.en).trim() : '';
+    if (!en) return null;
+    const ko = obj.ko != null ? String(obj.ko).trim() : '';
+    return { en: en.slice(0, 160), ko: ko.slice(0, 160) };
+  }
 
   /* 도감 계산: 완료 회차의 quiz/caughtMonsterId → 몬스터 획득(+1, 중복은 ★ 강화).
      퀴즈 기록이 없는 예전 회차(1~5회차)는 learner.dexSample 에서 차례로 시범 기록을 채운다. */
@@ -3085,7 +3124,7 @@ button.dex-mon:active{transform:scale(.97);}
   const PLAY_OPEN_KEY = 'phoneEnglish.ui.playOpen';
   let playOpen = uiGet(PLAY_OPEN_KEY, '0') === '1';
   const PLAY_TAB_KEY = 'phoneEnglish.ui.playTab';
-  let playTab = (function(){ const v = uiGet(PLAY_TAB_KEY, 'bird'); return (v === 'dex' || v === 'rank') ? v : 'bird'; })();
+  let playTab = (function(){ const v = uiGet(PLAY_TAB_KEY, 'bird'); return (v === 'dex' || v === 'rank' || v === 'shout') ? v : 'bird'; })();
   function setPlayOpen(open){
     playOpen = !!open;
     uiSet(PLAY_OPEN_KEY, playOpen ? '1' : '0');
@@ -3093,7 +3132,7 @@ button.dex-mon:active{transform:scale(.97);}
   }
   function togglePlay(){ setPlayOpen(!playOpen); }
   function setPlayTab(tab){
-    if (tab !== 'bird' && tab !== 'dex' && tab !== 'rank') return;
+    if (tab !== 'bird' && tab !== 'dex' && tab !== 'rank' && tab !== 'shout') return;
     playTab = tab;
     uiSet(PLAY_TAB_KEY, playTab);
     renderAll();
@@ -3111,6 +3150,7 @@ button.dex-mon:active{transform:scale(.97);}
     $('birdPane').hidden = playTab !== 'bird';
     $('dexPane').hidden = playTab !== 'dex';
     $('rankBoardView').hidden = playTab !== 'rank';
+    $('shoutPane').hidden = playTab !== 'shout';
     gate.hidden = false;
   }
 
@@ -3303,6 +3343,43 @@ button.dex-mon:active{transform:scale(.97);}
     ranking.sorted.forEach(function(r){ h.push(rankRowHtml(r, learner.key, tab)); });
     h.push('</div>');
     $('rankBoard').innerHTML = h.join('');
+  }
+
+  /* 💬 친구 한마디 — 모든 수강생이 통화 마지막에 남긴 영어 한마디(shoutout {en, ko})를 말풍선 보드로 모아 본다 */
+  function shoutoutsFor(){
+    const out = [];
+    LEARNER_ORDER.forEach(function(key){
+      const L = LEARNERS[key];
+      getSessions(L).forEach(function(s){
+        if (s.status === 'missed' || !s.shoutout) return;
+        out.push({ key: key, name: L.name, emoji: learnerEmoji(L), en: s.shoutout.en, ko: s.shoutout.ko, date: s.date, time: s.time });
+      });
+    });
+    out.sort(function(a, b){
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      if (a.time !== b.time) return a.time < b.time ? 1 : -1;
+      return 0;
+    });
+    return out;
+  }
+  function renderShouts(){
+    const items = shoutoutsFor();
+    $('shoutSide').textContent = items.length ? items.length + '개' : '';
+    const h = [];
+    if (!items.length){
+      h.push('<p class="shout-empty">통화 마지막에 친구들에게 한마디 남기면 영어 말풍선이 여기에 모여요!</p>');
+    } else {
+      h.push('<ul class="shout-list" aria-label="친구들에게 남긴 한마디">');
+      items.forEach(function(it){
+        h.push('<li class="shout-bubble" data-shout-key="' + esc(it.key) + '" data-shout-date="' + esc(it.date) + '">');
+        h.push('<p class="sb-en">“' + esc(it.en) + '”</p>');
+        if (it.ko) h.push('<p class="sb-ko">' + esc(it.ko) + '</p>');
+        h.push('<div class="sb-meta"><span class="sb-who">' + it.emoji + ' ' + esc(it.name) + '</span><span class="sb-date">' + esc(fmtDateShort(it.date)) + '</span></div>');
+        h.push('</li>');
+      });
+      h.push('</ul>');
+    }
+    $('shoutBoard').innerHTML = h.join('');
   }
 
   /* ─────────────────────────────────────────────
@@ -3963,7 +4040,7 @@ button.dex-mon:active{transform:scale(.97);}
   function sigFor(learnerKey){
     const sessions = getSessions(LEARNERS[learnerKey]);
     return JSON.stringify(sessions.map(function(s){
-      return [s.id, s.date, s.time, s.durationSec, s.status, s.stage, s.stageStep, s.learned, s.spoken, s.spokenNote, s.feedback, s.nextGoal, s.summary, s.shareText, s.reviewKo, s.grade, s.gradeNote, s.bestQuote, s.quiz ? [s.quiz.solved, s.quiz.monsterId, s.quiz.question, s.quiz.answer] : null];
+      return [s.id, s.date, s.time, s.durationSec, s.status, s.stage, s.stageStep, s.learned, s.spoken, s.spokenNote, s.feedback, s.nextGoal, s.summary, s.shareText, s.reviewKo, s.grade, s.gradeNote, s.bestQuote, s.quiz ? [s.quiz.solved, s.quiz.monsterId, s.quiz.question, s.quiz.answer] : null, s.shoutout ? [s.shoutout.en, s.shoutout.ko] : null];
     }));
   }
 
@@ -4016,6 +4093,7 @@ button.dex-mon:active{transform:scale(.97);}
     applyEggOpen();
     renderDex(learner, sessions);
     renderRankBoard(learner);
+    renderShouts();
     renderGrade(learner, sessions);
     applyGradeOpen();
     applyRubricOpen();
