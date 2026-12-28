@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T18:16:52+09:00",
+  "updatedAt": "2026-12-28T18:36:29+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -35,6 +35,41 @@
         "gradeNote": "D- 승급! I want ~, It's ~ 문장 틀에 Me too., Kind of blue. 리액션까지 자연스럽게 주고받았어요.",
         "bestQuote": "Kind of blue.",
         "reviewKo": "오늘은 루기아 잡은 얘기부터 Kind of blue.까지 영어로 자연스럽게 대화했어요!"
+      },
+      {
+        "id": "2026-12-28",
+        "date": "2026-12-28",
+        "time": "18:30",
+        "durationSec": 336,
+        "status": "done",
+        "stage": "2단계 되묻기와 짧은 이유",
+        "stageStep": 2,
+        "learned": [
+          "Because it's yummy.",
+          "And you?",
+          "I like tiger."
+        ],
+        "spoken": [
+          "Hello.",
+          "I'm happy.",
+          "I like Pokémon.",
+          "Yes.",
+          "It's yellow.",
+          "I like black.",
+          "I like apples.",
+          "I like tiger.",
+          "Orange.",
+          "Yes, I like ice cream.",
+          "I want ice cream.",
+          "Because yummy.",
+          "Bye-bye."
+        ],
+        "feedback": "5분 36초 동안 포켓몬·축구·색깔·동물·아이스크림까지 지치지 않고 전부 영어로 대답했어요! 오늘 처음 'Because yummy.'로 이유를 붙여 봤고, 다음엔 'And you?' 되묻기도 혼자 해 보기로 했어요.",
+        "nextGoal": "내일(12/29) 저녁 6시 5회차: 'Because it's cute/yummy.' 한 문장으로 이유 말하기 & 'And you?' 되묻기 성공하기",
+        "grade": "D-",
+        "gradeNote": "D- 유지 (5분 넘게 문장 발화 안정! 혼자 'And you?'와 'Because it's ~' 2회 연속 성공 시 D 승급).",
+        "bestQuote": "I want ice cream.",
+        "reviewKo": "5분 넘게 집중해서 'Because yummy.'까지 이유 말하기를 처음 도전했어요!"
       }
     ],
     "uibin": [
