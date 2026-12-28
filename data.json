@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T18:13:23+09:00",
+  "updatedAt": "2026-12-28T18:16:52+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -195,7 +195,7 @@
           "Pepper?"
         ],
         "feedback": "아빠와 함께 5분 동안 집중해서 'I like yellow.', 'I like English.'까지 문장으로 말했어요! 가게 놀이에서 고추(Pepper) 이야기로 재미있게 티키타카도 이어 갔습니다.",
-        "nextGoal": "가게 놀이에서 'Apple, please.' 주문하기와 좋아하는 색·음식 한 문장 말하기 (혼자 통화 시 등급 재판정)",
+        "nextGoal": "🐾 동물 소리 맞히기 퀴즈('야옹~' → 'Cat!')로 'It's a cat.' / 'I like cats.' 문장 말하기 (혼자 통화 시 등급 재판정)",
         "grade": "F+",
         "gradeNote": "아빠와 함께 연습 중 (F+ 유지, XP만 쑥쑥 누적!). 혼자 말할 때 정식 재판정 예정.",
         "bestQuote": "I like yellow.",
