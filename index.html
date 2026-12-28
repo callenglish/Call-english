@@ -630,6 +630,39 @@ h1{
   font-size:10.5px;font-weight:800;line-height:1.2;white-space:nowrap;
 }
 
+/* ── 📊 5각형 영어 균형 리포트 (실력 등급 바로 아래 · 기본 펼침 · 1.0~5.0) ── */
+.radar-card{padding-top:12px;padding-bottom:14px;}
+.radar-toggle{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;
+  transition:transform .12s ease-out;
+}
+.radar-toggle:active{transform:scale(.985);}
+.radar-toggle .ct{flex:none;}
+.radar-toggle .radar-side{margin-left:auto;font-size:12px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.radar-toggle .chev{flex:none;color:var(--quiet);transition:transform .15s ease-out;}
+.radar-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.radar-panel{padding-top:2px;animation:unfold .18s ease-out;min-width:0;}
+.radar-box{width:100%;min-width:0;display:flex;justify-content:center;}
+.radar-box svg{display:block;width:100%;max-width:320px;height:auto;}
+.rd-ring{fill:none;stroke:var(--chart-grid);stroke-width:1.2;}
+.rd-ring.is-outer{stroke:var(--chart-track);}
+.rd-spoke{stroke:var(--chart-grid);stroke-width:1;}
+.rd-area{fill:rgb(30 86 200 / .22);stroke:var(--key);stroke-width:2.5;stroke-linejoin:round;}
+.rd-dot{fill:var(--key);stroke:var(--card);stroke-width:1.6;}
+.rd-dot.is-strong{fill:var(--s2);stroke:var(--card);}
+.rd-label{font-family:Pretendard, system-ui, sans-serif;font-size:12.5px;font-weight:700;fill:var(--text);}
+.rd-num{font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-size:11.5px;font-weight:800;fill:var(--key);}
+@media (prefers-color-scheme: dark){
+  .rd-area{fill:rgb(91 155 255 / .24);}
+}
+.radar-comment{
+  margin-top:6px;background:var(--fill);border-radius:var(--radius-part);
+  padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.rd-cm-row{font-size:12.5px;line-height:1.5;color:var(--text);min-width:0;}
+.rd-cm-k{font-weight:800;color:var(--key);}
+.rd-cm-row b{font-weight:800;}
+
 /* ── 다음 수업 ── */
 .next-card{padding:14px 16px;display:flex;flex-direction:column;gap:9px;}
 .nx-when{
@@ -1006,7 +1039,7 @@ button.dex-mon:active{transform:scale(.97);}
     <div class="learner-meta" id="learnerMeta">
       <span class="schedule-badge">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
-        <span id="scheduleText">월~금 10:00</span>
+        <span id="scheduleText">월~금 18:00</span>
       </span>
       <span class="learner-info" id="learnerInfo">7세 · 관심사 포켓몬, 축구</span>
     </div>
@@ -1088,6 +1121,18 @@ button.dex-mon:active{transform:scale(.97);}
         <div class="grade-body" id="gradeBody" hidden></div>
       </section>
 
+      <section class="card radar-card" aria-labelledby="radarTitle">
+        <button class="radar-toggle" type="button" id="radarToggle" aria-expanded="true" aria-controls="radarPanel">
+          <span class="ct" id="radarTitle">📊 영어 균형 리포트</span>
+          <span class="card-side radar-side" id="radarSide"></span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div class="radar-panel" id="radarPanel" role="region" aria-label="5각형 영어 균형 리포트">
+          <div class="radar-box" id="radarChart"></div>
+          <div class="radar-comment" id="radarComment" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section class="card next-card" id="nextCard" aria-label="다음 수업"></section>
 
       <section class="card" aria-labelledby="chartTitle">
@@ -1162,6 +1207,7 @@ button.dex-mon:active{transform:scale(.97);}
      failed → 내장 데이터만으로 그린다.
      optional: grade("D"), gradeNote("...") → 그 회차가 최신 등급이 된다.
      optional: bestQuote("...") → 히어로 말풍선의 '베스트 한 마디'가 된다.
+     optional: radar({ comprehension, sentence, vocab, spontaneity, interaction }) → 5각형 영어 균형 리포트 (1.0~5.0)
      ───────────────────────────────────────────── */
 
   const LEARNERS = {
@@ -1170,8 +1216,8 @@ button.dex-mon:active{transform:scale(.97);}
       name: '서현이',
       emoji: '🐥',
       info: '7세 · 관심사 포켓몬, 축구',
-      scheduleText: '월~금 10:00',
-      schedule: { weekdays: [1, 2, 3, 4, 5], hour: 10, minute: 0 },
+      scheduleText: '월~금 18:00',
+      schedule: { weekdays: [1, 2, 3, 4, 5], hour: 18, minute: 0 },
       grade: {
         grade: 'E+',
         note: '단어 단답에서 `I like ~`, `It\'s ~` 완전한 문장으로 올라섰어요!'
@@ -1224,6 +1270,7 @@ button.dex-mon:active{transform:scale(.97);}
           learned: ['I like ~', "It's ~"],
           spoken: ["I'm happy.", 'I like strawberry.', 'My favorite animal is tiger.', 'I like tiger.', "It's red.", "It's yellow.", 'Let me try.'],
           bestQuote: 'My favorite animal is tiger.',
+          radar: { comprehension: 3.5, sentence: 2.8, vocab: 3.0, spontaneity: 3.0, interaction: 2.1 },
           feedback: "단어 위주에서 완전한 문장(`I like ~`, `It's ~`)으로 크게 성장. 다음(12/28 월 10:00) 목표는 최소 5~7분 이상, `I want ~`와 포켓몬·축구 주제 확장, 충분한 답변 대기(5~6초).",
           nextGoal: '최소 5~7분 이상, `I want ~`와 포켓몬·축구 주제 확장, 충분한 답변 대기(5~6초)'
         }
@@ -1361,6 +1408,7 @@ button.dex-mon:active{transform:scale(.97);}
           grade: 'F+',
           gradeNote: '첫 놀이 영어 완료! I like apples / bananas / strawberries를 또렷하게 따라 말했어요.',
           bestQuote: 'I like strawberries.',
+          radar: { comprehension: 2.5, sentence: 1.8, vocab: 2.0, spontaneity: 1.7, interaction: 1.3 },
           reviewKo: '도아 첫 영어에서 I like apples, I like bananas, I like strawberries를 크게 말했어요!'
         }
       ]
@@ -1415,7 +1463,8 @@ button.dex-mon:active{transform:scale(.97);}
           nextGoal: 'B2 승급을 위해 연결어와 과거 시제 스토리텔링 다듬기',
           grade: 'B-',
           gradeNote: 'CEFR B1 초입! 일상과 경험을 긴 문장으로 자연스럽게 이어 말해요.',
-          bestQuote: 'I work at Korea Testing Laboratory.'
+          bestQuote: 'I work at Korea Testing Laboratory.',
+          radar: { comprehension: 4.3, sentence: 3.9, vocab: 4.0, spontaneity: 4.1, interaction: 3.5 }
         }
       ]
     }
@@ -2090,6 +2139,88 @@ button.dex-mon:active{transform:scale(.97);}
     const dg = gradeNorm(learner.grade.grade);
     return { grade: dg || 'F', note: learner.grade.note, session: null };
   }
+
+  /* ─────────────────────────────────────────────
+     2-c. 📊 5각형 영어 균형 리포트 (radar)
+     5개 축 · 1.0 ~ 5.0 점. 각 회차의 radar 필드가 있으면 최신 회차 값을 쓰고,
+     없으면 그 시점 등급에 맞춘 기본 프로필로 자연스러운 오각형을 만든다.
+       radar: { comprehension(이해력), sentence(문장력), vocab(어휘력), spontaneity(자발성), interaction(대화력) }
+     ───────────────────────────────────────────── */
+  const RADAR_AXES = [
+    { key: 'comprehension', label: '이해력', emoji: '👂', strong: '통역 없이 영문 질문을 바로 알아들어요!', grow: '영문 질문을 천천히 다시 들으며 알아듣기 연습을 해요.' },
+    { key: 'sentence', label: '문장력', emoji: '🗣️', strong: '단어를 넘어 완전한 문장으로 또박또박 말해요!', grow: '단답 대신 `I like ~`, `Because it\'s ~` 한 문장으로 이어 말해 봐요.' },
+    { key: 'vocab', label: '어휘력', emoji: '📚', strong: '스스로 꺼내 쓰는 단어 폭이 넓어요!', grow: '색깔·동물·음식 단어를 하나씩 더 넣어 어휘를 넓혀 봐요.' },
+    { key: 'spontaneity', label: '자발성', emoji: '✨', strong: '따라 말하기를 넘어 스스로 먼저 말해요!', grow: '아는 단어라도 먼저 스스로 말해 보는 연습을 해요.' },
+    { key: 'interaction', label: '대화력', emoji: '🤝', strong: '`And you?`, `Me too.`처럼 대화를 주고받아요!', grow: '`And you?` 되묻기와 `Me too.` 리액션으로 티키타카를 늘려 봐요.' }
+  ];
+  /* 등급별 기본 프로필 [이해력, 문장력, 어휘력, 자발성, 대화력] — 1점대 따라 말하기 ~ 5점대 다턴 프리토킹 */
+  const RADAR_GRADE_PROFILE = {
+    'F-': [1.6, 1.0, 1.0, 1.0, 1.0],
+    'F':  [2.0, 1.3, 1.4, 1.2, 1.1],
+    'F+': [2.4, 1.7, 1.9, 1.6, 1.3],
+    'E-': [2.8, 2.0, 2.3, 2.1, 1.5],
+    'E':  [3.1, 2.3, 2.6, 2.4, 1.7],
+    'E+': [3.5, 2.7, 3.0, 2.9, 2.0],
+    'D-': [4.2, 3.3, 3.6, 3.8, 2.4],
+    'D':  [4.3, 3.6, 3.8, 3.9, 2.8],
+    'D+': [4.4, 3.8, 4.0, 4.0, 3.1],
+    'C-': [4.4, 3.9, 4.1, 4.1, 3.4],
+    'C':  [4.5, 4.1, 4.2, 4.2, 3.7],
+    'C+': [4.5, 4.2, 4.3, 4.3, 3.9],
+    'B-': [4.4, 4.0, 4.1, 4.2, 3.7],
+    'B':  [4.5, 4.3, 4.3, 4.4, 4.0],
+    'B+': [4.6, 4.5, 4.4, 4.5, 4.2],
+    'A-': [4.8, 4.7, 4.6, 4.7, 4.5],
+    'A':  [4.9, 4.8, 4.8, 4.8, 4.7],
+    'A+': [5.0, 4.9, 4.9, 4.9, 4.9],
+    'S':  [5.0, 5.0, 5.0, 5.0, 5.0]
+  };
+  const RADAR_MIN = 1.0, RADAR_MAX = 5.0;
+  function clampRadar(v){
+    v = Number(v);
+    if (!isFinite(v)) return RADAR_MIN;
+    v = Math.max(RADAR_MIN, Math.min(RADAR_MAX, v));
+    return Math.round(v * 10) / 10;
+  }
+  function fmtRadar(v){ return clampRadar(v).toFixed(1); }
+  /* 회차의 radar 필드 정규화 — 유효한 축이 하나도 없으면 null */
+  function normalizeRadar(r){
+    if (!r || typeof r !== 'object') return null;
+    const out = {};
+    let any = false;
+    RADAR_AXES.forEach(function(ax){
+      const v = Number(r[ax.key]);
+      if (isFinite(v) && v > 0){ out[ax.key] = clampRadar(v); any = true; }
+    });
+    return any ? out : null;
+  }
+  function radarFromGrade(grade){
+    const row = RADAR_GRADE_PROFILE[gradeNorm(grade)] || RADAR_GRADE_PROFILE['F'];
+    const out = {};
+    RADAR_AXES.forEach(function(ax, i){ out[ax.key] = row[i]; });
+    return out;
+  }
+  /* 현재 균형 리포트: 최신 완료 회차의 radar → 없으면 등급 기준 기본 프로필 */
+  function radarSummary(learner, sessions){
+    const done = sessions.filter(function(s){ return s.status !== 'missed'; });
+    let raw = null, src = null;
+    for (let i = done.length - 1; i >= 0; i--){
+      const r = normalizeRadar(done[i].radar);
+      if (r){ raw = r; src = done[i]; break; }
+    }
+    const gr = resolveGrade(learner, sessions);
+    const base = radarFromGrade(gr.grade);
+    const score = {};
+    RADAR_AXES.forEach(function(ax){
+      score[ax.key] = (raw && raw[ax.key] != null) ? raw[ax.key] : base[ax.key];
+    });
+    let hi = RADAR_AXES[0], lo = RADAR_AXES[0];
+    RADAR_AXES.forEach(function(ax){
+      if (score[ax.key] > score[hi.key]) hi = ax;
+      if (score[ax.key] < score[lo.key]) lo = ax;
+    });
+    return { score: score, source: src, kind: src ? 'session' : 'grade', grade: gr.grade, strong: hi, weak: lo };
+  }
   function streakDays(done){
     const seen = {};
     done.forEach(function(s){ if (parseDate(s.date)) seen[s.date] = 1; });
@@ -2225,6 +2356,7 @@ button.dex-mon:active{transform:scale(.97);}
       grade: obj.grade ? String(obj.grade).trim() : '',
       gradeNote: obj.gradeNote ? String(obj.gradeNote) : '',
       bestQuote: obj.bestQuote ? String(obj.bestQuote).trim() : '',
+      radar: normalizeRadar(obj.radar),
       quiz: normalizeQuiz(obj),
       shoutout: normalizeShout(obj.shoutout)
     };
@@ -2347,6 +2479,7 @@ button.dex-mon:active{transform:scale(.97);}
       grade: s.grade ? String(s.grade).trim() : '',
       gradeNote: s.gradeNote || '',
       bestQuote: s.bestQuote ? String(s.bestQuote).trim() : '',
+      radar: normalizeRadar(s.radar),
       quiz: normalizeQuiz(s),
       shoutout: normalizeShout(s.shoutout)
     };
@@ -3070,6 +3203,87 @@ button.dex-mon:active{transform:scale(.97);}
     h.push('</div>');
 
     $('gradeBody').innerHTML = h.join('');
+  }
+
+  /* ─────────────────────────────────────────────
+     5-b2. 그리기 — 📊 5각형 영어 균형 리포트 (SVG 레이더 차트)
+       위(이해력)부터 시계방향: 이해력 → 문장력 → 어휘력 → 자발성 → 대화력
+       1.0 ~ 5.0 점 · 카드 안 컴팩트 높이(viewBox 320×216, 모바일 약 200~220px)
+     ───────────────────────────────────────────── */
+  const RADAR_VIEW_W = 320, RADAR_VIEW_H = 216;
+  const RADAR_LABEL_POS = [
+    { x: 160, y: 20, anchor: 'middle' },   /* 이해력 — 위 */
+    { x: 236, y: 90, anchor: 'start' },    /* 문장력 — 오른쪽 위 */
+    { x: 204, y: 192, anchor: 'middle' },  /* 어휘력 — 오른쪽 아래 */
+    { x: 116, y: 192, anchor: 'middle' },  /* 자발성 — 왼쪽 아래 */
+    { x: 84, y: 90, anchor: 'end' }        /* 대화력 — 왼쪽 위 */
+  ];
+  function radarVertex(i, cx, cy, R, value){
+    const rad = (-90 + i * 72) * Math.PI / 180;
+    const rr = R * (clampRadar(value) / RADAR_MAX);
+    return [cx + rr * Math.cos(rad), cy + rr * Math.sin(rad)];
+  }
+  function radarPoly(vals, cx, cy, R){
+    return vals.map(function(v, i){
+      const p = radarVertex(i, cx, cy, R, v);
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ');
+  }
+  function renderRadar(learner, sessions){
+    const box = $('radarChart');
+    const cm = $('radarComment');
+    if (!box) return;
+    const sum = radarSummary(learner, sessions);
+    const vals = RADAR_AXES.map(function(ax){ return sum.score[ax.key]; });
+    const cx = 160, cy = 108, R = 72;
+    const parts = [];
+    parts.push('<svg class="radar" viewBox="0 0 ' + RADAR_VIEW_W + ' ' + RADAR_VIEW_H + '" role="img" aria-label="' + esc(learner.name + ' 영어 균형 리포트 — ' + RADAR_AXES.map(function(ax){ return ax.label + ' ' + fmtRadar(sum.score[ax.key]); }).join(', ')) + '">');
+    /* 격자 링 1.0 ~ 5.0 + 축 선 */
+    [1, 2, 3, 4, 5].forEach(function(lv){
+      const ring = RADAR_AXES.map(function(_, i){ const p = radarVertex(i, cx, cy, R, lv); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      parts.push('<polygon class="rd-ring' + (lv === 5 ? ' is-outer' : '') + '" points="' + ring + '"></polygon>');
+    });
+    RADAR_AXES.forEach(function(_, i){
+      const p = radarVertex(i, cx, cy, R, RADAR_MAX);
+      parts.push('<line class="rd-spoke" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"></line>');
+    });
+    /* 데이터 오각형 + 꼭짓점 */
+    parts.push('<polygon class="rd-area" points="' + radarPoly(vals, cx, cy, R) + '"></polygon>');
+    vals.forEach(function(v, i){
+      const p = radarVertex(i, cx, cy, R, v);
+      const isStrong = RADAR_AXES[i].key === sum.strong.key;
+      parts.push('<circle class="rd-dot' + (isStrong ? ' is-strong' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isStrong ? 5.2 : 4.2) + '"></circle>');
+    });
+    /* 5개 축 라벨 + 점수 */
+    RADAR_AXES.forEach(function(ax, i){
+      const lp = RADAR_LABEL_POS[i];
+      parts.push('<text class="rd-label" x="' + lp.x + '" y="' + lp.y + '" text-anchor="' + lp.anchor + '" data-radar-axis="' + ax.key + '">' + esc(ax.label) + ' <tspan class="rd-num">' + fmtRadar(sum.score[ax.key]) + '</tspan></text>');
+    });
+    parts.push('</svg>');
+    box.innerHTML = parts.join('');
+    if (cm){
+      const hi = sum.strong, lo = sum.weak;
+      cm.innerHTML =
+        '<p class="rd-cm-row" data-cm="strong"><span class="rd-cm-k">🌟 강점</span> <b>' + esc(hi.label + ' ' + fmtRadar(sum.score[hi.key])) + '</b> · ' + inline(hi.strong) + '</p>' +
+        '<p class="rd-cm-row" data-cm="grow"><span class="rd-cm-k">💡 키울 점</span> <b>' + esc(lo.label + ' ' + fmtRadar(sum.score[lo.key])) + '</b> · ' + inline(lo.grow) + '</p>';
+    }
+    const side = $('radarSide');
+    if (side) side.textContent = sum.kind === 'session' ? ('피클 기록 · ' + sum.source.no + '회차') : ('등급 ' + sum.grade + ' 기준');
+  }
+
+  /* 5각형 영어 균형 리포트는 기본 펼침 — 헤더 바를 누르면 접힌다 (이 기기에서만 기억) */
+  const RADAR_OPEN_KEY = 'phoneEnglish.ui.radarOpen';
+  let radarOpen = uiGet(RADAR_OPEN_KEY, '1') !== '0';
+  function applyRadarOpen(){
+    const btn = $('radarToggle');
+    const panel = $('radarPanel');
+    if (btn) btn.setAttribute('aria-expanded', radarOpen ? 'true' : 'false');
+    if (panel) panel.hidden = !radarOpen;
+  }
+  function toggleRadar(){
+    radarOpen = !radarOpen;
+    uiSet(RADAR_OPEN_KEY, radarOpen ? '1' : '0');
+    applyRadarOpen();
   }
 
   /* 실력 등급 카드는 기본 접힘 — 헤더 바를 누를 때만 펼쳐진다 (이 기기에서만 기억) */
@@ -3935,6 +4149,11 @@ button.dex-mon:active{transform:scale(.97);}
       toggleGrade();
       return;
     }
+    const radarBtn = t.closest('#radarToggle');
+    if (radarBtn){
+      toggleRadar();
+      return;
+    }
     const rubricBtn = t.closest('#rubricToggle');
     if (rubricBtn){
       toggleRubric();
@@ -4040,7 +4259,7 @@ button.dex-mon:active{transform:scale(.97);}
   function sigFor(learnerKey){
     const sessions = getSessions(LEARNERS[learnerKey]);
     return JSON.stringify(sessions.map(function(s){
-      return [s.id, s.date, s.time, s.durationSec, s.status, s.stage, s.stageStep, s.learned, s.spoken, s.spokenNote, s.feedback, s.nextGoal, s.summary, s.shareText, s.reviewKo, s.grade, s.gradeNote, s.bestQuote, s.quiz ? [s.quiz.solved, s.quiz.monsterId, s.quiz.question, s.quiz.answer] : null, s.shoutout ? [s.shoutout.en, s.shoutout.ko] : null];
+      return [s.id, s.date, s.time, s.durationSec, s.status, s.stage, s.stageStep, s.learned, s.spoken, s.spokenNote, s.feedback, s.nextGoal, s.summary, s.shareText, s.reviewKo, s.grade, s.gradeNote, s.bestQuote, s.radar ? [s.radar.comprehension, s.radar.sentence, s.radar.vocab, s.radar.spontaneity, s.radar.interaction] : null, s.quiz ? [s.quiz.solved, s.quiz.monsterId, s.quiz.question, s.quiz.answer] : null, s.shoutout ? [s.shoutout.en, s.shoutout.ko] : null];
     }));
   }
 
@@ -4097,6 +4316,8 @@ button.dex-mon:active{transform:scale(.97);}
     renderGrade(learner, sessions);
     applyGradeOpen();
     applyRubricOpen();
+    renderRadar(learner, sessions);
+    applyRadarOpen();
     renderNext(learner, sessions);
     drawChart(sessions);
     $('chartSide').textContent = sessions.length > 10 ? '최근 10회차' : '';

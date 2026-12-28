@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T22:13:14+09:00",
+  "updatedAt": "2026-12-28T22:23:09+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -69,7 +69,14 @@
         "grade": "D-",
         "gradeNote": "D- 유지 (5분 넘게 문장 발화 안정! 혼자 'And you?'와 'Because it's ~' 2회 연속 성공 시 D 승급).",
         "bestQuote": "I want ice cream.",
-        "reviewKo": "5분 넘게 집중해서 'Because yummy.'까지 이유 말하기를 처음 도전했어요!"
+        "reviewKo": "5분 넘게 집중해서 'Because yummy.'까지 이유 말하기를 처음 도전했어요!",
+        "radar": {
+          "comprehension": 4.3,
+          "sentence": 3.4,
+          "vocab": 3.7,
+          "spontaneity": 3.8,
+          "interaction": 2.6
+        }
       }
     ],
     "uibin": [
@@ -123,7 +130,14 @@
         "grade": "F",
         "gradeNote": "F 유지 (긴장 풀고 문장 따라 말하기 완벽 성공! 다음 회차 자발 발화 확인 후 F+ 승급 예정).",
         "bestQuote": "I like pizza.",
-        "reviewKo": "긴장 풀고 'I like pizza.'와 'I like ice cream.'을 또렷하게 말했어요!"
+        "reviewKo": "긴장 풀고 'I like pizza.'와 'I like ice cream.'을 또렷하게 말했어요!",
+        "radar": {
+          "comprehension": 2.2,
+          "sentence": 1.6,
+          "vocab": 1.7,
+          "spontaneity": 1.4,
+          "interaction": 1.2
+        }
       }
     ],
     "iseo": [
@@ -263,7 +277,14 @@
         "grade": "F+",
         "gradeNote": "아빠와 함께 연습 중 (F+ 유지, XP만 쑥쑥 누적!). 혼자 말할 때 정식 재판정 예정.",
         "bestQuote": "I like yellow.",
-        "reviewKo": "가게 놀이에서 'I like yellow.'와 'I like English.'를 문장으로 말했어요!"
+        "reviewKo": "가게 놀이에서 'I like yellow.'와 'I like English.'를 문장으로 말했어요!",
+        "radar": {
+          "comprehension": 2.8,
+          "sentence": 2.0,
+          "vocab": 2.3,
+          "spontaneity": 2.2,
+          "interaction": 1.6
+        }
       }
     ],
     "doa": [
@@ -348,7 +369,14 @@
         "grade": "E-",
         "gradeNote": "E- 유지 (아빠와 함께 단어 8개 따라 말하기 완료! XP 누적).",
         "bestQuote": "Red.",
-        "reviewKo": "가족·과일·동물·색깔 영단어 8개를 5분 넘게 신나게 따라 말했어요!"
+        "reviewKo": "가족·과일·동물·색깔 영단어 8개를 5분 넘게 신나게 따라 말했어요!",
+        "radar": {
+          "comprehension": 2.9,
+          "sentence": 2.0,
+          "vocab": 2.5,
+          "spontaneity": 2.3,
+          "interaction": 1.5
+        }
       }
     ],
     "junho": [
@@ -390,7 +418,14 @@
         "grade": "B-",
         "gradeNote": "B- 유지! 2회 연속 시제·연결어 스토리텔링 기준 충족 시 B 승급 예정.",
         "bestQuote": "I got stressed out, so I need to relieve my stress.",
-        "reviewKo": "벨포레 계획, 루기아 레이드, 넷플릭스 핫텐트 캠핑까지 13분 프리토킹 완료! (B- 유지)"
+        "reviewKo": "벨포레 계획, 루기아 레이드, 넷플릭스 핫텐트 캠핑까지 13분 프리토킹 완료! (B- 유지)",
+        "radar": {
+          "comprehension": 4.5,
+          "sentence": 4.1,
+          "vocab": 4.1,
+          "spontaneity": 4.3,
+          "interaction": 3.7
+        }
       }
     ]
   }
