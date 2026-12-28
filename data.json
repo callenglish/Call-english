@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T22:02:28+09:00",
+  "updatedAt": "2026-12-28T22:07:04+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -379,12 +379,5 @@
         "reviewKo": "벨포레 계획, 루기아 레이드, 넷플릭스 핫텐트 캠핑까지 13분 프리토킹 완료! (B- 유지)"
       }
     ]
-  },
-  "birds": {
-    "iseo": {
-      "egg": "sky",
-      "baseLv": 3,
-      "owned": []
-    }
   }
 }
