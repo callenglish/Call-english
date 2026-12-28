@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T18:07:28+09:00",
+  "updatedAt": "2026-12-28T18:13:23+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -169,6 +169,37 @@
         "gradeNote": "아빠와 함께 연습 중 (F+ 유지, XP만 쑥쑥 누적!). 혼자 말할 때 정식 재판정 예정.",
         "bestQuote": "I like inari sushi.",
         "reviewKo": "오늘은 유부초밥을 영어로 배워서 I like inari sushi!라고 말했어요."
+      },
+      {
+        "id": "2026-12-28",
+        "date": "2026-12-28",
+        "time": "18:08",
+        "durationSec": 301,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "I like yellow.",
+          "Do you like cats?",
+          "pepper",
+          "apple"
+        ],
+        "spoken": [
+          "I'm good.",
+          "Yes.",
+          "I like it.",
+          "No.",
+          "I like English.",
+          "Yellow.",
+          "I like yellow.",
+          "Pepper?"
+        ],
+        "feedback": "아빠와 함께 5분 동안 집중해서 'I like yellow.', 'I like English.'까지 문장으로 말했어요! 가게 놀이에서 고추(Pepper) 이야기로 재미있게 티키타카도 이어 갔습니다.",
+        "nextGoal": "가게 놀이에서 'Apple, please.' 주문하기와 좋아하는 색·음식 한 문장 말하기 (혼자 통화 시 등급 재판정)",
+        "grade": "F+",
+        "gradeNote": "아빠와 함께 연습 중 (F+ 유지, XP만 쑥쑥 누적!). 혼자 말할 때 정식 재판정 예정.",
+        "bestQuote": "I like yellow.",
+        "reviewKo": "가게 놀이에서 'I like yellow.'와 'I like English.'를 문장으로 말했어요!"
       }
     ],
     "doa": [
