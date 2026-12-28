@@ -59,7 +59,7 @@
 - 회차 필드는 미니앱의 `extra_session_<학습자>_<id>` 값과 같은 형식입니다
   (`date`, `time`, `durationSec`, `status`(`done`/`missed`), `stage`, `stageStep`, `learned`, `spoken`, `spokenNote`, `feedback`, `nextGoal`, `summary`, `shareText`, `reviewKo`, `grade`, `gradeNote`, `bestQuote`, `radar`).
 - `bestQuote`(선택)는 히어로 카드 말풍선의 '베스트 한 마디'로 표시됩니다. 없으면 그 회차 `spoken`에서 가장 긴 영어 문장을 보여 줍니다.
-- `radar`(선택)는 실력 등급 카드 바로 아래 **📊 영어 균형 리포트(5각형 레이더)** 의 5축 점수입니다 (1.0~5.0): `{ "comprehension", "sentence", "vocab", "spontaneity", "interaction" }` (이해력·문장력·어휘력·자발성·소통력). 최신 완료 회차의 `radar`가 차트에 바로 반영되며, `radar`가 없는 회차뿐이면 현재 등급에 맞춘 기본 프로필로 채워집니다.
+- `radar`(선택)는 실력 등급 카드 바로 아래 **📊 영어 균형 리포트(5각형 레이더)** 의 5축 점수입니다 (1.0~5.0): `{ "comprehension", "sentence", "vocab", "spontaneity", "interaction" }` (이해력·문장력·어휘력·자발성·문법). 최신 완료 회차의 `radar`가 차트에 바로 반영되며, `radar`가 없는 회차뿐이면 현재 등급에 맞춘 기본 프로필로 채워집니다.
 - 실력 등급은 19단계(`F-` ~ `A+` · `S`)이며, 누적 XP 랭킹은 전체 플레이어 화면과 개인 화면 랭킹 pill에 자동 계산됩니다.
 - 내장 회차와 같은 날·같은 시각(`date` + `time`)인 항목, 같은 `id`의 항목은 중복으로 보지 않고 건너뜁니다.
 - 전화번호·성명 같은 민감 정보는 넣지 않습니다.
