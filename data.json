@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T21:01:34+09:00",
+  "updatedAt": "2026-12-28T15:56:04+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -221,6 +221,33 @@
         "reviewKo": "오늘은 한국어로 '아빠 공' 이야기를 하면서 영어로 ball을 배웠어요!"
       }
     ],
-    "junho": []
+    "junho": [
+      {
+        "id": "2026-12-28",
+        "date": "2026-12-28",
+        "time": "14:45",
+        "durationSec": 783,
+        "status": "done",
+        "stage": "CEFR B1 · 중급 회화",
+        "stageStep": 0,
+        "learned": [
+          "relieve stress",
+          "interrupt / cut off",
+          "hot tent camping"
+        ],
+        "spoken": [
+          "I'll check my wife's schedule and then make a reservation.",
+          "I got stressed out, so I need to relieve my stress.",
+          "I played Pokémon Go raids for an hour with my niece.",
+          "I watched a Netflix video about -50°C winter hot tent camping."
+        ],
+        "feedback": "벨포레 여행 계획부터 주말 포켓몬고 레이드, 넷플릭스 Outdoor Boys(-50°C 핫텐트 캠핑) 영상까지 즉석에서 길게 설명하셨어요! 중간에 감정 표현(relieve my stress)이나 피드백 전달도 막힘없이 자연스러웠습니다.",
+        "nextGoal": "일상 에피소드를 과거 시제로 이어 말할 때 연결어 다양화 및 원어민식 짧은 맞장구 연습",
+        "grade": "B",
+        "gradeNote": "B 승급! 여행 계획·레이드·넷플릭스 영상 스토리텔링까지 즉흥 프리토킹을 막힘없이 이어 가셨어요.",
+        "bestQuote": "I got stressed out, so I need to relieve my stress.",
+        "reviewKo": "벨포레 계획, 루기아 레이드, 넷플릭스 핫텐트 캠핑까지 13분 프리토킹 완료! (B 승급)"
+      }
+    ]
   }
 }
