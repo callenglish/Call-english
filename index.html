@@ -780,7 +780,7 @@ h1{
 .blk .txt{font-size:14px;line-height:1.55;}
 .blk.tint{background:var(--fill);border-radius:var(--radius-part);padding:10px 12px 11px;}
 .blk .note{font-size:13px;color:var(--quiet);line-height:1.5;margin-top:7px;}
-/* ── 🔊 문장 바로 듣기 (배운 표현·실제 발화·베스트 한마디·친구 한마디) ── */
+/* ── 🔊 배운 표현 칩 바로 듣기 (배운 표현에만 스피커 버튼) ── */
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .chips li{background:var(--fill);border-radius:999px;font-size:13.5px;font-weight:600;line-height:1.4;min-width:0;max-width:100%;}
 .chips li.chip-plain{padding:7px 12px;}
@@ -794,39 +794,16 @@ h1{
 .say-chip:active{transform:scale(.97);}
 .say-chip .say-txt{min-width:0;overflow-wrap:anywhere;}
 .say-chip .say-ico{flex:none;width:15px;height:15px;color:var(--key);}
-.spoken{display:flex;flex-direction:column;gap:3px;}
-.spoken li{font-size:14px;font-weight:600;line-height:1.45;min-width:0;}
-.spoken li.sp-plain{padding:5px 8px;}
+.spoken{display:flex;flex-direction:column;gap:5px;}
+.spoken li{font-size:14px;font-weight:600;line-height:1.45;}
 .spoken .q{color:var(--faint);font-weight:400;}
-.say-line{
-  display:flex;align-items:center;gap:2px;width:100%;min-height:44px;
-  padding:6px 8px;border-radius:12px;text-align:left;
-  transition:background-color .15s ease-out;
-}
-.say-line .say-txt{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;}
-.say-line .say-ico{flex:none;margin-left:auto;width:18px;height:18px;color:var(--key);padding-left:4px;box-sizing:content-box;}
-.sb-say{
-  display:flex;align-items:center;gap:8px;width:calc(100% + 12px);margin:0 -6px;
-  min-height:44px;padding:2px 6px;border-radius:12px;text-align:left;
-  transition:background-color .15s ease-out;
-}
-.sb-say .sb-en{flex:1 1 auto;min-width:0;}
-.sb-say .say-ico{flex:none;width:20px;height:20px;color:var(--key);}
-.speech-say{
-  display:flex;align-items:center;gap:6px;width:calc(100% + 12px);margin:0 -6px;
-  min-height:44px;padding:2px 6px;border-radius:10px;text-align:left;color:inherit;
-  transition:background-color .15s ease-out;
-}
-.speech-say .speech-q{flex:1 1 auto;min-width:0;}
-.speech-say .say-ico{flex:none;width:17px;height:17px;color:#1E56C8;}
-.say-chip.is-speaking,.say-line.is-speaking,.sb-say.is-speaking{
+.say-chip.is-speaking{
   background:rgb(30 86 200 / .14);box-shadow:inset 0 0 0 1.5px var(--key);color:var(--key);
 }
-.speech-say.is-speaking{background:rgb(30 86 200 / .10);box-shadow:inset 0 0 0 1.5px #1E56C8;}
 .is-speaking .say-ico{animation:sayPulse .75s ease-in-out infinite;}
 @keyframes sayPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.25);opacity:.6;}}
 @media (prefers-color-scheme: dark){
-  .say-chip.is-speaking,.say-line.is-speaking,.sb-say.is-speaking{background:rgb(91 155 255 / .2);}
+  .say-chip.is-speaking{background:rgb(91 155 255 / .2);}
 }
 .s-actions{display:flex;flex-direction:column;gap:2px;margin-top:2px;}
 .copy-btn{
@@ -3218,11 +3195,7 @@ button.dex-mon:active{transform:scale(.97);}
     h.push('<div class="hero-char">' + charSvg(bp.egg.id, bp.si, evo.name) + '</div>');
     h.push('<div class="speech' + (bq.from ? '' : ' is-empty') + '" role="note" aria-label="베스트 한 마디: ' + esc(qText) + '">');
     h.push('<span class="speech-k">베스트 한 마디' + (bq.from ? ' · ' + bq.from.no + '회차' : '') + '</span>');
-    if (bq.from && listenableText(bq.text)){
-      h.push('<button type="button" class="speech-say" data-say="' + esc(bq.text) + '" aria-label="' + esc('베스트 한 마디 듣기: ' + bq.text) + '"><span class="speech-q">“' + esc(qText) + '”</span>' + sayIcon() + '</button>');
-    } else {
-      h.push('<p class="speech-q">' + (bq.from ? '“' + esc(qText) + '”' : esc(qText)) + '</p>');
-    }
+    h.push('<p class="speech-q">' + (bq.from ? '“' + esc(qText) + '”' : esc(qText)) + '</p>');
     h.push('</div>');
     h.push('</div>');
     h.push('</div>');
@@ -3905,11 +3878,7 @@ button.dex-mon:active{transform:scale(.97);}
       h.push('<ul class="shout-list" aria-label="친구들에게 남긴 한마디">');
       items.forEach(function(it){
         h.push('<li class="shout-bubble" data-shout-key="' + esc(it.key) + '" data-shout-date="' + esc(it.date) + '">');
-        if (listenableText(it.en)){
-          h.push('<button type="button" class="sb-say" data-say="' + esc(it.en) + '" aria-label="' + esc(it.en + ' 듣기') + '"><span class="sb-en">“' + esc(it.en) + '”</span>' + sayIcon() + '</button>');
-        } else {
-          h.push('<p class="sb-en">“' + esc(it.en) + '”</p>');
-        }
+        h.push('<p class="sb-en">“' + esc(it.en) + '”</p>');
         if (it.ko) h.push('<p class="sb-ko">' + esc(it.ko) + '</p>');
         h.push('<div class="sb-meta"><span class="sb-who">' + it.emoji + ' ' + esc(it.name) + '</span><span class="sb-date">' + esc(fmtDateShort(it.date)) + '</span></div>');
         h.push('</li>');
@@ -4171,8 +4140,9 @@ button.dex-mon:active{transform:scale(.97);}
   }
 
   /* ─────────────────────────────────────────────
-     8-b. 🔊 문장 바로 듣기 (window.speechSynthesis · en-US · rate 0.88)
-       [data-say] 버튼만 재생한다. 영문 알파벳 [A-Za-z] 이 있는 문장에만 버튼을 단다.
+     8-b. 🔊 배운 표현 칩 바로 듣기 (window.speechSynthesis · en-US · rate 0.88)
+       [data-say] 버튼(배운 표현 칩)만 재생한다. 영문 알파벳 [A-Za-z] 이 있는 표현에만 버튼을 단다.
+       실제 발화·베스트 한마디·친구 한마디에는 스피커 버튼을 달지 않는다.
        &lock=1 어머님 링크에서도 그대로 동작하고, 미지원 웹뷰에서는 토스트만 띄운다.
      ───────────────────────────────────────────── */
   let speakingEl = null;
@@ -4259,8 +4229,7 @@ button.dex-mon:active{transform:scale(.97);}
   }
   function spokenList(list){
     return '<ul class="spoken">' + list.map(function(x){
-      if (!listenableText(x)) return '<li class="sp-plain"><span class="q" aria-hidden="true">“</span><span>' + esc(x) + '</span><span class="q" aria-hidden="true">”</span></li>';
-      return '<li><button type="button" class="say-line" data-say="' + esc(x) + '" aria-label="' + esc(x + ' 듣기') + '"><span class="q" aria-hidden="true">“</span><span class="say-txt">' + esc(x) + '</span><span class="q" aria-hidden="true">”</span>' + sayIcon() + '</button></li>';
+      return '<li><span class="q" aria-hidden="true">“</span><span>' + esc(x) + '</span><span class="q" aria-hidden="true">”</span></li>';
     }).join('') + '</ul>';
   }
 
@@ -4498,7 +4467,7 @@ button.dex-mon:active{transform:scale(.97);}
     const t = ev.target;
     if (!t || !t.closest) return;
 
-    /* 🔊 문장 바로 듣기 — 다른 어떤 클릭보다 먼저 처리 */
+    /* 🔊 배운 표현 듣기 — 다른 어떤 클릭보다 먼저 처리 */
     const sayBtn = t.closest('[data-say]');
     if (sayBtn){
       if (ev.preventDefault) ev.preventDefault();
