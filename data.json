@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T11:25:42+09:00",
+  "updatedAt": "2026-12-29T18:05:39+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -76,6 +76,48 @@
           "vocab": 3.7,
           "spontaneity": 3.8,
           "interaction": 2.6
+        }
+      },
+      {
+        "id": "2026-12-29",
+        "date": "2026-12-29",
+        "time": "18:00",
+        "durationSec": 232,
+        "status": "done",
+        "stage": "2단계 되묻기와 짧은 이유",
+        "stageStep": 2,
+        "learned": [
+          "I like Pikachu.",
+          "Because it's cute.",
+          "Because it's yummy."
+        ],
+        "spoken": [
+          "I'm happy.",
+          "I like Pickle.",
+          "I like Pikachu.",
+          "Yes.",
+          "I like.",
+          "Yummy.",
+          "Cute."
+        ],
+        "feedback": "3분 52초 동안 피카츄 흉내를 내며 즐겁게 참여했어요! 'I like Pikachu.', 'I like.', 'Yummy.'까지 또렷하게 말했고, 마지막 도감 퀴즈도 'Cute!'로 마무리했어요. 오늘은 장난기 모드여서 'Because it's ~'랑 'And you?'는 내일 다시 가볍게 도전해 볼게요.",
+        "nextGoal": "내일(12/30) 저녁 6시 6회차: 쉬운 주제로 흥미 돋우고 'Because it's ~' 따라 하기 & 'And you?' 1회 도전",
+        "grade": "D-",
+        "gradeNote": "D- 유지 (장난기 가득한 피카츄 모드로 즐긴 날 · 혼자 'And you?'와 'Because it's ~' 2회 연속 성공 시 D 승급).",
+        "bestQuote": "I like Pikachu.",
+        "reviewKo": "피카츄 장난을 치며 'I like Pikachu.'와 'Yummy.'를 즐겁게 말했어요!",
+        "quiz": {
+          "question": "피카츄가 왜 귀여울까? (Cute / Because it's cute!)",
+          "answered": true,
+          "correct": true,
+          "reward": "도감 퀴즈 완료"
+        },
+        "radar": {
+          "comprehension": 4.1,
+          "sentence": 3.2,
+          "vocab": 3.5,
+          "spontaneity": 3.6,
+          "interaction": 2.5
         }
       }
     ],
