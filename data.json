@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T19:06:00+09:00",
+  "updatedAt": "2026-12-29T19:19:57+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -413,6 +413,54 @@
           "monsterId": "electric_01",
           "question": "🐾 동물 소리 맞히기 퀴즈 — 어흥! 호랑이·고양이·개·돼지 중 어떤 동물일까?",
           "answer": "타이거! (호랑이·고양이·개·돼지 4종 맞힘)"
+        }
+      },
+      {
+        "id": "2026-12-29-2",
+        "date": "2026-12-29",
+        "time": "19:16",
+        "durationSec": 180,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "Animal",
+          "Cat",
+          "Meow",
+          "Woof",
+          "Fish",
+          "Dog"
+        ],
+        "spoken": [
+          "Animal.",
+          "Cat.",
+          "Meow.",
+          "Pickle.",
+          "What?",
+          "I can.",
+          "Fish.",
+          "Yes.",
+          "Dog.",
+          "One more."
+        ],
+        "feedback": "아침보다 훨씬 적극적으로 영단어를 스스로 꺼냈어요! 'Animal', 'Cat', 'Fish', 'Dog'은 물론 'I can.', 'One more.'까지 통역 없이 자발적으로 말해서 F+ 기준을 처음 채웠습니다. (음성 인식이 'Dog'을 'Stop'으로 잘못 알아들어 잠깐 흐름이 꼬인 점은 아쉬웠어요.)",
+        "nextGoal": "다음 회차에서도 스스로 영단어 2개 이상 말하기 & 'I like cats.' 짧은 문장 도전해 F+ 승급 달성!",
+        "grade": "F",
+        "gradeNote": "F 유지 (오늘 자발 영단어 다수 발화로 F+ 기준 첫 충족! 다음 회차 한 번 더 이어가면 F+ 승급)",
+        "bestQuote": "I can.",
+        "reviewKo": "'Animal', 'Cat', 'Fish', 'Dog'에 'I can.', 'One more.'까지 스스로 말하며 F+ 기준을 처음 채웠어요!",
+        "radar": {
+          "comprehension": 2.7,
+          "sentence": 1.9,
+          "vocab": 2.4,
+          "spontaneity": 2.4,
+          "interaction": 1.6
+        },
+        "quiz": {
+          "solved": true,
+          "monsterId": "water_01",
+          "question": "🐾 동물 소리 맞히기 퀴즈 — Woof woof! 이건 무슨 동물일까?",
+          "answer": "Dog!"
         }
       }
     ],
