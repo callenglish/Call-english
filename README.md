@@ -39,6 +39,12 @@
 - 누르면 `window.speechSynthesis`로 `en-US` 원어민 음성 · `rate 0.88` 재생. 한글과 섞인 문장(`I like 유부초밥.`)은 영문 위주로 정제(`I like.`)해 읽습니다. 이전 발화는 `speechSynthesis.cancel()`로 멈추고 새로 재생하며, 재생 중인 버튼에는 `is-speaking` 강조가 표시되고 `onend`/`onerror`에서 해제됩니다.
 - `&lock=1` 어머님 링크에서도 동일하게 동작합니다. `speechSynthesis`가 없는 구형 웹뷰에서는 오류 없이 "이 기기에서는 음성 재생을 지원하지 않아요" 토스트를 보여 줍니다.
 
+## 👀 전체 새 6종 구경하기
+
+- 위치: `🎁 내가 보유한 새들` 카드 안, 보유 새 목록과 `다음 새 알 고르기` 사이의 접이식 드롭다운 (`#watchToggle` → `#watchPanel`, 기본 접힘, `sessionStorage('phoneEnglish.ui.watchOpen')`).
+- 6종(`🐦 하늘새 · 🔥 불꽃새 · 💧 물결새 · ⚡ 번개새 · 🌿 숲속새 · 🌟 별빛새`)을 2열(넓은 화면 3열) 카드로 보여 줍니다. 각 카드에는 전설 왕관새 일러스트 · 이름 · 짧은 설명 · 상태 배지(`키우는 중` / `보유 중` / `미보유`)가 붙습니다.
+- 읽기 전용 조회라 `&lock=1` 어머님 링크에서도 그대로 펼쳐 볼 수 있습니다.
+
 ## 배포 구조
 
 - GitHub Pages 소스: `gh-pages` 브랜치 `/ (root)` (GitHub Pages 자동 활성화 경로).
