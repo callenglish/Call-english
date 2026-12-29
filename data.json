@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T18:05:39+09:00",
+  "updatedAt": "2026-12-29T19:05:57+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -179,6 +179,51 @@
           "vocab": 1.8,
           "spontaneity": 1.7,
           "interaction": 1.8
+        }
+      },
+      {
+        "id": "2026-12-29",
+        "date": "2026-12-29",
+        "time": "19:00",
+        "durationSec": 243,
+        "status": "done",
+        "stage": "1단계 긴장 풀기 & 선택형 단답",
+        "stageStep": 1,
+        "learned": [
+          "Yellow",
+          "Pizza",
+          "I like ice cream.",
+          "I love banana.",
+          "I love pizza.",
+          "Blue"
+        ],
+        "spoken": [
+          "Yellow.",
+          "Pizza.",
+          "Are you ice cream?",
+          "I like ice cream.",
+          "I love banana.",
+          "I love pizza.",
+          "Blue."
+        ],
+        "feedback": "피카츄·파이리·꼬부기 색깔 퀴즈와 간식·과일 이야기를 차분하게 잘 따라왔어요! 특히 'I like ~'를 따라 할 때 스스로 'I love banana.', 'I love pizza.'로 바꿔 말하고 'Are you ice cream?' 같은 자발 질문까지 던진 점이 정말 멋졌습니다. 도감 퀴즈(꼬부기 색깔 Blue)도 한 번에 맞혔어요!",
+        "nextGoal": "내일(12/30) 저녁 7시 4회차: 오늘 스스로 써낸 'I love ~'를 2번 이상 다시 말하며 E- 승급(2회 연속 기준 충족) 도전!",
+        "grade": "F+",
+        "gradeNote": "F+ 유지 (오늘 'I love ~' 자발 응용으로 E- 기준 첫 충족, 다음 회차 한 번 더 이어가면 E- 승급!)",
+        "bestQuote": "I love banana.",
+        "reviewKo": "스스로 'I love banana.'와 'I love pizza.'로 응용해 말하고 도감 퀴즈도 맞혔어요!",
+        "quiz": {
+          "question": "꼬부기는 무슨 색이었지? (Blue or Yellow?)",
+          "answer": "Blue",
+          "passed": true,
+          "rewardId": "water_01"
+        },
+        "radar": {
+          "comprehension": 2.3,
+          "sentence": 2.1,
+          "vocab": 2.0,
+          "spontaneity": 2.0,
+          "interaction": 2.0
         }
       }
     ],
