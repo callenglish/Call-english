@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T10:11:22+09:00",
+  "updatedAt": "2026-12-30T19:04:34+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -224,6 +224,54 @@
           "vocab": 2.0,
           "spontaneity": 2.0,
           "interaction": 2.0
+        }
+      },
+      {
+        "id": "2026-12-30",
+        "date": "2026-12-30",
+        "time": "19:00",
+        "durationSec": 154,
+        "status": "done",
+        "stage": "1단계 긴장 풀기 & 선택형 단답",
+        "stageStep": 1,
+        "learned": [
+          "Hello",
+          "I love banana.",
+          "I love pizza.",
+          "I like blue.",
+          "I love ice cream.",
+          "Yellow",
+          "Blue",
+          "Bye"
+        ],
+        "spoken": [
+          "Hello.",
+          "I love banana.",
+          "I love pizza.",
+          "I like blue.",
+          "I love ice cream.",
+          "Yellow.",
+          "Blue.",
+          "Bye."
+        ],
+        "feedback": "시작부터 또박또박 큰 목소리로 'Hello.' 하고 인사해 긴장 없이 아주 밝게 참여했어요! 지난 회차 워밍업('I love banana.', 'I love pizza.')을 바로 해내고, 'I like blue.', 'I love ice cream.'까지 4문장을 막힘없이 말했습니다. 피카츄·꼬부기 색깔 퀴즈와 바나나 색깔 도감 퀴즈(Yellow)도 한 번에 맞혔어요!",
+        "nextGoal": "내일(12/31) 저녁 7시 5회차: 따라 말하기 없이 'I like ~' / 'I love ~' 중 1문장을 스스로 말해 보기 & 조금 더 길게(4~5분) 즐겁게 이어 가기!",
+        "grade": "E-",
+        "gradeNote": "E- 승급! (3~4회차 2회 연속 'I like/love ~' 문장 틀 안정 발화 및 포켓몬 색깔 자발 답변 성공)",
+        "bestQuote": "I like blue.",
+        "reviewKo": "또박또박 큰 목소리로 4문장을 따라 말하고 도감 퀴즈(Yellow)까지 한 번에 맞혀 E-로 승급했어요!",
+        "quiz": {
+          "question": "바나나는 무슨 색일까?",
+          "answer": "Yellow",
+          "passed": true,
+          "rewardId": "fire_01"
+        },
+        "radar": {
+          "comprehension": 2.5,
+          "sentence": 2.3,
+          "vocab": 2.2,
+          "spontaneity": 2.1,
+          "interaction": 2.1
         }
       }
     ],
