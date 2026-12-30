@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T19:04:34+09:00",
+  "updatedAt": "2026-12-30T19:16:50+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -118,6 +118,55 @@
           "vocab": 3.5,
           "spontaneity": 3.6,
           "interaction": 2.5
+        }
+      },
+      {
+        "id": "2026-12-30",
+        "date": "2026-12-30",
+        "time": "19:10",
+        "durationSec": 337,
+        "status": "done",
+        "stage": "2단계 되묻기와 짧은 이유",
+        "stageStep": 2,
+        "learned": [
+          "I went to school.",
+          "I like hamburger.",
+          "Because it's yummy.",
+          "And you?",
+          "Because it's cute."
+        ],
+        "spoken": [
+          "I'm happy.",
+          "Yes.",
+          "I went to school.",
+          "I like hamburger.",
+          "Because it's yummy.",
+          "And you?",
+          "I like tiger.",
+          "Orange.",
+          "Because it's cute.",
+          "Blue. Yes.",
+          "Pizza.",
+          "It's yummy."
+        ],
+        "feedback": "5분 37초 동안 6개 코너를 집중력 잃지 않고 전부 완주했어요! 'Because yummy.'에서 한 단계 더 나아가 'Because it's yummy.', 'Because it's cute.'까지 문장으로 말했고, 드디어 'And you?' 되묻기에도 성공했습니다. 'What animal do you like?'에 스스로 'I like tiger.'로 완전한 문장으로 답한 점이 정말 멋졌어요!",
+        "nextGoal": "내일(12/31) 저녁 6시 7회차: 오늘 성공한 'And you?'와 'Because it's ~'를 힌트 없이 스스로 써 보며 D 승급 도전 & 5분 이상 꾸준히 유지",
+        "grade": "D-",
+        "gradeNote": "D- 유지 (오늘 'And you?'·'Because it's ~' 따라 말하기 완주! 혼자 힘으로 2회 연속 사용 시 D 승급).",
+        "bestQuote": "I like tiger.",
+        "reviewKo": "5분 37초 동안 6개 코너를 완주하고 드디어 'And you?'와 'Because it's yummy/cute.'까지 모두 해냈어요!",
+        "quiz": {
+          "question": "Why do you like pizza? (왜 피자 좋아해?)",
+          "answer": "It's yummy",
+          "passed": true,
+          "rewardId": "leaf_01"
+        },
+        "radar": {
+          "comprehension": 4.2,
+          "sentence": 3.4,
+          "vocab": 3.6,
+          "spontaneity": 3.7,
+          "interaction": 2.7
         }
       }
     ],
