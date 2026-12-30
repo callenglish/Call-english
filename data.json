@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T19:31:08+09:00",
+  "updatedAt": "2026-12-30T10:11:22+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -461,6 +461,47 @@
           "monsterId": "water_01",
           "question": "🐾 동물 소리 맞히기 퀴즈 — Woof woof! 이건 무슨 동물일까?",
           "answer": "Dog!"
+        }
+      },
+      {
+        "id": "2026-12-30",
+        "date": "2026-12-30",
+        "time": "10:07",
+        "durationSec": 220,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "Airplane",
+          "Fish",
+          "Doll",
+          "Octopus",
+          "Piano"
+        ],
+        "spoken": [
+          "OK.",
+          "Yes.",
+          "No.",
+          "Bye-bye."
+        ],
+        "feedback": "오늘 본 뽀로로 영상 단어(Airplane, Fish, Doll, Octopus, Piano)로 재미있게 놀았어요! 비행기 퀴즈에서 'Airplane'을 맞히고 마지막에 팔을 벌려 비행기 놀이까지 신나게 따라 하며 'OK', 'Yes', 'No', 'Bye-bye'로 끝까지 참여했습니다. (음성 인식이 짧게 답한 말들을 중국어로 잘못 적어 흐름이 살짝 꼬인 점은 아쉬웠어요.)",
+        "nextGoal": "다음 회차에서 아는 영단어(Airplane, Fish 등) 2개 이상 직접 소리 내어 말하기 (F+ 승급 도전)",
+        "grade": "F",
+        "gradeNote": "F 유지 (OK·Yes/No·Bye-bye 참여는 좋았지만 오늘 자발 영단어 발화는 적어 F 유지)",
+        "bestQuote": "Bye-bye.",
+        "reviewKo": "오늘 본 뽀로로 단어(Airplane·Fish·Doll)로 놀이하고 비행기 퀴즈를 맞혔어요!",
+        "radar": {
+          "comprehension": 2.7,
+          "sentence": 1.9,
+          "vocab": 2.4,
+          "spontaneity": 2.3,
+          "interaction": 1.6
+        },
+        "quiz": {
+          "solved": true,
+          "monsterId": "sky_01",
+          "question": "✈️ 슈~우 하늘을 나는 건 무엇일까요? (Airplane or Fish?)",
+          "answer": "Airplane! (Yes!)"
         }
       }
     ],
