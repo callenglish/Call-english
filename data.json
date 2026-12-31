@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T19:16:50+09:00",
+  "updatedAt": "2026-12-31T16:43:47+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -771,6 +771,47 @@
           "sentence": 4.1,
           "vocab": 4.1,
           "spontaneity": 4.3,
+          "interaction": 3.7
+        }
+      },
+      {
+        "id": "2026-12-31",
+        "date": "2026-12-31",
+        "time": "16:18",
+        "durationSec": 1060,
+        "status": "done",
+        "stage": "CEFR B1 · 중급 회화",
+        "stageStep": 0,
+        "learned": [
+          "went to work",
+          "check the weather",
+          "New Year's Day",
+          "haven't decided yet",
+          "kept whining",
+          "persuaded her",
+          "didn't have much time",
+          "to eat anything"
+        ],
+        "spoken": [
+          "Maybe we would have a nice dinner with my family.",
+          "I'm going to pick my daughters up. Both of them.",
+          "I'm driving right now, and it's snowy.",
+          "Mostly I get home before 6, and we watch English YouTube together with my older daughter.",
+          "I found a moldy tangerine, so I threw it away and checked the other one.",
+          "She has a cold, and she's getting better and better.",
+          "I persuaded her to wake up because we didn't have much time."
+        ],
+        "feedback": "눈길 운전 중 17분 넘게 연말 저녁 계획, 아이들 픽업 루틴, 아침 귤 에피소드까지 막힘없이 이어 가셨어요! 특히 지난번에 익힌 'She has a cold!'를 스스로 바로잡으신 점이 멋졌고, 오늘 확실한 문법 포인트 8개는 준호 복습 앱에도 반영해 뒀습니다. (음성 인식이 'moldy'를 잘못 적은 부분은 평가에서 제외했습니다.)",
+        "nextGoal": "일상 에피소드를 과거 시제(kept / persuaded / didn't have)와 부정문 anything으로 자연스럽게 이어 말하기",
+        "grade": "B-",
+        "gradeNote": "B- 유지 (눈길 운전 중 17분 실전 프리토킹 완료 · 오인식 오류를 제외한 실제 어휘·표현은 안정적 B1 수준)",
+        "bestQuote": "She has a cold, and she's getting better and better.",
+        "reviewKo": "눈길 운전 중 17분 프리토킹 완료! 'She has a cold!' 자가 교정 성공 & 핵심 문법 8개 복습 앱 반영 (B- 유지)",
+        "radar": {
+          "comprehension": 4.5,
+          "sentence": 4.1,
+          "vocab": 4.2,
+          "spontaneity": 4.4,
           "interaction": 3.7
         }
       }
