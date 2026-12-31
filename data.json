@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T19:55:46+09:00",
+  "updatedAt": "2026-12-31T20:00:56+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -812,6 +812,37 @@
           "spontaneity": 1.1,
           "interaction": 1.0
         }
+      },
+      {
+        "id": "2026-12-31",
+        "date": "2026-12-31",
+        "time": "19:56",
+        "durationSec": 214,
+        "status": "done",
+        "stage": "1단계 과일·동물 친해지기",
+        "stageStep": 1,
+        "learned": [
+          "I'm happy.",
+          "Dog"
+        ],
+        "spoken": [
+          "I'm happy.",
+          "Dog, yes, dog."
+        ],
+        "feedback": "엄마랑 함께 기분 좋게 참여해서 'I'm happy.'를 또렷하게 말하고, 멍멍이 퀴즈에서 'Dog, yes, dog.'까지 한 번에 맞혔어요! 곰 세 마리 노래도 요청하며 즐겁게 놀다가 3분 34초 만에 마무리했습니다. (초반 음성 인식이 이상한 글자로 적힌 점은 앞으로 더 잘 걸러서 들을게요!)",
+        "nextGoal": "곰 세 마리·동물 소리 놀이 속에서 'I'm happy.', 'Dog', 'Cat', 'Bear' 말하기",
+        "grade": "F-",
+        "gradeNote": "F- 유지 (엄마와 함께 즐겁게 입문 중! 'I'm happy.'와 'Dog, yes, dog.' 발화 성공)",
+        "bestQuote": "Dog, yes, dog.",
+        "reviewKo": "'I'm happy.'를 말하고 멍멍이 퀴즈도 'Dog, yes, dog.'로 맞혔어요!",
+        "radar": {
+          "comprehension": 1.5,
+          "sentence": 1.1,
+          "vocab": 1.4,
+          "spontaneity": 1.2,
+          "interaction": 1.1
+        },
+        "quiz": null
       }
     ],
     "junho": [
