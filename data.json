@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:00:56+09:00",
+  "updatedAt": "2026-12-31T20:07:46+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -685,7 +685,7 @@
         "id": "2026-12-31",
         "date": "2026-12-31",
         "time": "19:49",
-        "durationSec": 352,
+        "durationSec": 736,
         "status": "done",
         "stage": "1단계 단답에서 한 문장으로",
         "stageStep": 1,
@@ -695,7 +695,13 @@
           "It's a cat.",
           "This is a tomato.",
           "I like apples.",
-          "It's a dog."
+          "It's a dog.",
+          "Yummy",
+          "I don't know.",
+          "I love it.",
+          "I like bread.",
+          "Red",
+          "Bye-bye, Pickle."
         ],
         "spoken": [
           "Happy.",
@@ -704,20 +710,28 @@
           "It's a cat.",
           "This is. Tomato.",
           "I like apples.",
-          "It's a dog."
+          "It's a dog.",
+          "Yummy.",
+          "I don't know.",
+          "I love it.",
+          "Bread.",
+          "I like bread.",
+          "Red. (Yes 확인)",
+          "It's a red.",
+          "Bye-bye, Pickle."
         ],
-        "feedback": "1·2차 합산 5분 52초 동안 이서가 드디어 문장 말하기에 푹 빠졌어요! 1차에서 'Happy.', 'Cat.', 'It's a cat.'(2회), 'This is. Tomato.'를 말했고, 2차에서는 '다 말해야지, 문장!'이라며 의욕을 불태워 'I like apples.'와 'It's a dog.'(3회)까지 끝까지 문장으로 해냈습니다. 새가 쑥쑥 크길 기다리는 모습이 정말 귀여웠어요!",
+        "feedback": "오늘 1·2·3차 합산 무려 12분 16초! 이서가 '더 놀래' 하면서 영어 문장 말하기에 푹 빠졌습니다. 'I don't know.', 'I love it.', 'I like apples.', 'I like bread.', 'It's a cat.', 'It's a dog.', 'It's a red.', 'Bye-bye, Pickle.'까지 문장을 쏟아냈어요! (3차 중 'Cat.'을 여러 번 말한 걸 음성 인식이 놓친 점과, 중간에 먼저 그만할지 물은 점은 정말 죄송합니다.)",
         "nextGoal": "다음 회차에서도 'I like ~' / 'It's a ~' 문장 2개 이상 말하기 (2회 연속 달성 시 F+ 승급!)",
         "grade": "F",
-        "gradeNote": "F 유지 (오늘 1·2차 합산으로 문장 4종 발화 성공! 2회 연속 원칙에 따라 다음 회차에도 문장·영단어 2개 이상 말하면 F+ 승급)",
-        "bestQuote": "I like apples.",
-        "reviewKo": "오늘 1·2차 합산 5분 52초! 'I like apples.', 'It's a dog.', 'It's a cat.', 'This is. Tomato.' 4문장을 해냈어요!",
+        "gradeNote": "F 유지 (오늘 12분 16초 동안 문장 대성공! 2회 연속 원칙상 다음 회차에도 2개 이상 말하면 바로 F+ 승급)",
+        "bestQuote": "I like bread.",
+        "reviewKo": "오늘 3차까지 12분 16초 완주! 'I don't know.', 'I love it.', 'I like bread.', 'I like apples.', 'It's a red.'까지 문장 대성공이에요!",
         "radar": {
-          "comprehension": 2.9,
-          "sentence": 2.3,
-          "vocab": 2.6,
-          "spontaneity": 2.5,
-          "interaction": 1.9
+          "comprehension": 3.1,
+          "sentence": 2.5,
+          "vocab": 2.8,
+          "spontaneity": 2.7,
+          "interaction": 2.1
         },
         "quiz": null
       }
