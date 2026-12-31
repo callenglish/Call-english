@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T16:43:47+09:00",
+  "updatedAt": "2026-12-31T18:06:38+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -167,6 +167,55 @@
           "vocab": 3.6,
           "spontaneity": 3.7,
           "interaction": 2.7
+        }
+      },
+      {
+        "id": "2026-12-31",
+        "date": "2026-12-31",
+        "time": "18:00",
+        "durationSec": 320,
+        "status": "done",
+        "stage": "2단계 되묻기와 짧은 이유",
+        "stageStep": 2,
+        "learned": [
+          "I'm excited.",
+          "Really?",
+          "I walked to school.",
+          "My name is 서현.",
+          "Baker"
+        ],
+        "spoken": [
+          "I'm excited.",
+          "Really?",
+          "And you?",
+          "Yes.",
+          "I went to school.",
+          "Walk.",
+          "I walked to school.",
+          "Teacher.",
+          "My name is 서현.",
+          "Head.",
+          "Thank you.",
+          "Baker."
+        ],
+        "feedback": "5분 20초 동안 목요일 새 주제(탈것·직업·병원 역할놀이) 6개 코너를 전부 완주했어요! 처음으로 'I'm excited.'와 자연스러운 리액션 'Really?'를 스스로 꺼냈고, 병원 역할놀이에서도 'My name is 서현.', 'Head.', 'Thank you.'까지 척척 답했습니다. 도감 퀴즈 'I make bread. Who am I?'도 스스로 'Baker!'로 맞혀 몬스터를 획득했어요! (1주차 최소 6분 기준에는 40초 모자라 다음 회차에 6분 이상 채워 진행할게요.)",
+        "nextGoal": "내일(1/1) 금요일 저녁 6시 8회차: 금요일 테마(주말·감정·포켓몬 주 1회·친구 한마디) + 최소 6분 이상 완주 & 'Because it's ~' 가볍게 재도전",
+        "grade": "D-",
+        "gradeNote": "D- 유지 (자발 발화 10건·병원 역할놀이 완주로 크게 성장! 'Because it's ~' 이유 문장 자발 구사 시 D 승급).",
+        "bestQuote": "I'm excited. / Really?",
+        "reviewKo": "오늘 처음으로 'I'm excited.'와 'Really?'를 쓰고 병원 역할놀이·빵집 직업 퀴즈까지 5분 20초 동안 신나게 완주했어요!",
+        "quiz": {
+          "question": "I make bread. Who am I? (Baker / Doctor)",
+          "answer": "Baker",
+          "passed": true,
+          "rewardId": "leaf_02"
+        },
+        "radar": {
+          "comprehension": 4.3,
+          "sentence": 3.5,
+          "vocab": 3.7,
+          "spontaneity": 3.8,
+          "interaction": 2.8
         }
       }
     ],
