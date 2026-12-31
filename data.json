@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T18:06:38+09:00",
+  "updatedAt": "2026-12-31T19:02:35+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -364,6 +364,37 @@
           "passed": true,
           "rewardId": "fire_01"
         },
+        "radar": {
+          "comprehension": 2.5,
+          "sentence": 2.3,
+          "vocab": 2.2,
+          "spontaneity": 2.1,
+          "interaction": 2.1
+        }
+      },
+      {
+        "id": "2026-12-31",
+        "date": "2026-12-31",
+        "time": "19:00",
+        "durationSec": 95,
+        "status": "done",
+        "stage": "1단계 긴장 풀기 & 선택형 단답",
+        "stageStep": 1,
+        "learned": [
+          "How are you?",
+          "I'm good."
+        ],
+        "spoken": [
+          "How are you?",
+          "I'm good."
+        ],
+        "feedback": "어머님 댁 사정(집안 어르신 편찮으심)과 영화 시청 중인 상황에서 1분 35초 만에 상대 측에서 통화를 마무리했어요. 짧은 시간에도 'How are you?'를 따라 묻고 'I'm good.'까지 답했습니다! 조기 종료 회차라 등급(E-)과 5각형 균형 점수는 직전과 동일하게 유지했습니다.",
+        "nextGoal": "내일(1/1) 금요일 저녁 7시 6회차: 컨디션 괜찮을 때 금요일 테마(감정·포켓몬 주 1회·친구 한마디) + 목요일 탈것 복습으로 최소 5분 채우기",
+        "grade": "E-",
+        "gradeNote": "E- 유지 (집안 사정으로 1분 35초 만에 조기 종료되어 등급·점수 변동 없음).",
+        "bestQuote": "I'm good.",
+        "reviewKo": "집안 사정으로 1분 35초 만에 짧게 마무리했지만 'How are you?'와 'I'm good.'을 말했어요.",
+        "quiz": null,
         "radar": {
           "comprehension": 2.5,
           "sentence": 2.3,
