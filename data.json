@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:41:31+09:00",
+  "updatedAt": "2027-01-01T13:49:07+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -1058,6 +1058,44 @@
           "vocab": 4.2,
           "spontaneity": 4.4,
           "interaction": 3.7
+        }
+      },
+      {
+        "id": "2027-01-01",
+        "date": "2027-01-01",
+        "time": "13:44",
+        "durationSec": 301,
+        "status": "done",
+        "stage": "CEFR B1 · 중급 회화",
+        "stageStep": 0,
+        "learned": [
+          "catch someone red-handed",
+          "I caught them (not catched)",
+          "threw away (past of throw)",
+          "reach B2 level (no 'to')",
+          "keep it up",
+          "raising kids / taking care of kids"
+        ],
+        "spoken": [
+          "I was born ready.",
+          "It's too cold to go out, so I stayed at home and took a rest with my family.",
+          "When I went to the bathroom, they got coins without flipping.",
+          "In the end, we just threw away our coins and destroyed the board.",
+          "I want to keep going to the gym 3 times a week and reach B2 level.",
+          "More than 3 years, and I want to keep it up this year too."
+        ],
+        "feedback": "신정(1/1) 낮 5분간 보드게임 에피소드부터 2027년 새해 목표(주 3회 헬스 3년 유지, 영어 B2 달성)까지 재치 있게 풀어가셨어요! 특히 첫마디 'I was born ready.' 센스가 최고였습니다. 불규칙 과거(caught, threw)와 reach 뒤 전치사 생략(reach B2)만 챙기면 문장이 훨씬 매끄러워져요. (음성 오인식 단어들은 평가에서 제외했습니다.)",
+        "nextGoal": "과거 에피소드 말할 때 불규칙 과거(caught / threw)와 reach B2, keep it up 자연스럽게 써 보기",
+        "grade": "B-",
+        "gradeNote": "B- 유지 (자연스러운 에피소드 전개 & 유머 굿 · 불규칙 과거/전치사 교정 포인트 확보)",
+        "bestQuote": "I was born ready.",
+        "reviewKo": "신정 보드게임 반칙 썰 & 새해 목표(헬스 3년 유지·B2) 프리토킹 5분 완료! 핵심 교정 4개 확보 (B- 유지)",
+        "radar": {
+          "comprehension": 4.5,
+          "sentence": 4.1,
+          "vocab": 4.2,
+          "spontaneity": 4.5,
+          "interaction": 3.8
         }
       }
     ]
