@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T18:09:16+09:00",
+  "updatedAt": "2027-01-01T19:06:00+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -519,6 +519,46 @@
           "spontaneity": 2.1,
           "interaction": 2.1
         }
+      },
+      {
+        "date": "2027-01-01",
+        "time": "19:00",
+        "durationSec": 271,
+        "status": "done",
+        "stage": "E- · 6회차 (역대 최장 4분 31초)",
+        "stageStep": 1,
+        "learned": [
+          "Happy New Year!",
+          "I'm happy.",
+          "Can 꼬부기 swim or fly?",
+          "Is 파이리 strong or sleepy?",
+          "Is a train fast or slow?"
+        ],
+        "spoken": [
+          "Happy New Year.",
+          "Hello.",
+          "Happy.",
+          "I'm happy.",
+          "Yes. (파이리·swim·strong·bus)",
+          "No. (블록·그림)",
+          "파이리",
+          "루기아",
+          "빨라."
+        ],
+        "feedback": "의빈이 역대 최장 4분 31초! 처음부터 밝게 'Happy New Year.', 'Hello.'로 열고, 힌트 없이 스스로 'I'm happy.' 문장까지 꺼냈어요. 블록·그림 질문(No)부터 파이리·꼬부기·루기아 포켓몬 질문, 버스·기차 질문까지 막힘없이 답하며 자발 발화 10건을 기록했어요. 가게 역할놀이 초반 상대 측에서 종료돼 도감 퀴즈·친구 한마디는 도달하지 못했습니다. (첫인사에 'AI 피클이에요'가 섞여 들어간 점은 다음 회차에 다시 바로잡겠습니다.)",
+        "nextGoal": "내일(1/2 토) 19:00 ⭐ 스페셜 도감 퀴즈 첫 출제! (#S01 레쿠쟈 sp_01) — 우리 집·위치 놀이(In/On/Under) + 5분 완주 도전!",
+        "grade": "E-",
+        "gradeNote": "E- 유지 (역대 최장 4분 31초 · 자발 발화 10건 & 'I'm happy.' 성공!)",
+        "quiz": null,
+        "shoutout": null,
+        "radar": {
+          "comprehension": 2.7,
+          "sentence": 2.4,
+          "vocab": 2.3,
+          "spontaneity": 2.4,
+          "grammar": 2.2
+        },
+        "id": "2027-01-01"
       }
     ],
     "iseo": [
