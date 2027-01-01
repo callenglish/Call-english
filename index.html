@@ -2176,21 +2176,21 @@ button.dex-mon:active{transform:scale(.97);}
   const MONSTER_MAP = {};
   MONSTERS.forEach(function(m){ MONSTER_MAP[m.id] = m; });
 
-  /* ── ⭐ 스페셜 몬스터 13종 — 서현이가 직접 그린 손그림 · 매주 토요일 스페셜 퀴즈로 1마리씩 획득 ── */
+  /* ── ⭐ 스페셜 몬스터 13종 — 매주 토요일 스페셜 퀴즈로 1마리씩 획득 ── */
   const SPECIAL_MONSTERS = [
-    { id: 'sp_01', no: 'S01', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '서현이가 직접 그린 하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.jpg', sil: 'special_rayquaza_sil.png' },
-    { id: 'sp_02', no: 'S02', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '서현이가 직접 그린 바다의 스페셜 전설 몬스터.', img: 'special_kyogre.jpg', sil: 'special_kyogre_sil.png' },
-    { id: 'sp_03', no: 'S03', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '서현이가 직접 그린 대지의 스페셜 전설 몬스터.', img: 'special_groudon.jpg', sil: 'special_groudon_sil.png' },
-    { id: 'sp_04', no: 'S04', attr: 'special', name: '라이코', rarity: '스페셜', desc: '서현이가 직접 그린 번개의 스페셜 전설 몬스터.', img: 'special_raikou.jpg', sil: 'special_raikou_sil.png' },
-    { id: 'sp_05', no: 'S05', attr: 'special', name: '뮤', rarity: '스페셜', desc: '서현이가 직접 그린 신비의 스페셜 전설 몬스터.', img: 'special_mew.jpg', sil: 'special_mew_sil.png' },
-    { id: 'sp_06', no: 'S06', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '서현이가 직접 그린 북풍의 스페셜 전설 몬스터.', img: 'special_suicune.jpg', sil: 'special_suicune_sil.png' },
-    { id: 'sp_07', no: 'S07', attr: 'special', name: '썬더', rarity: '스페셜', desc: '서현이가 직접 그린 번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.jpg', sil: 'special_zapdos_sil.png' },
-    { id: 'sp_08', no: 'S08', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '서현이가 직접 그린 초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.jpg', sil: 'special_mewtwo_sil.png' },
-    { id: 'sp_09', no: 'S09', attr: 'special', name: '파이어', rarity: '스페셜', desc: '서현이가 직접 그린 불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.jpg', sil: 'special_moltres_sil.png' },
-    { id: 'sp_10', no: 'S10', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '서현이가 직접 그린 화염의 스페셜 전설 몬스터.', img: 'special_entei.jpg', sil: 'special_entei_sil.png' },
-    { id: 'sp_11', no: 'S11', attr: 'special', name: '프리져', rarity: '스페셜', desc: '서현이가 직접 그린 얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.jpg', sil: 'special_articuno_sil.png' },
-    { id: 'sp_12', no: 'S12', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '서현이가 직접 그린 무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.jpg', sil: 'special_hooh_sil.png' },
-    { id: 'sp_13', no: 'S13', attr: 'special', name: '루기아', rarity: '스페셜', desc: '서현이가 직접 그린 바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.jpg', sil: 'special_lugia_sil.png' }
+    { id: 'sp_01', no: 'S01', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.jpg', sil: 'special_rayquaza_sil.png' },
+    { id: 'sp_02', no: 'S02', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '바다의 스페셜 전설 몬스터.', img: 'special_kyogre.jpg', sil: 'special_kyogre_sil.png' },
+    { id: 'sp_03', no: 'S03', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '대지의 스페셜 전설 몬스터.', img: 'special_groudon.jpg', sil: 'special_groudon_sil.png' },
+    { id: 'sp_04', no: 'S04', attr: 'special', name: '라이코', rarity: '스페셜', desc: '번개의 스페셜 전설 몬스터.', img: 'special_raikou.jpg', sil: 'special_raikou_sil.png' },
+    { id: 'sp_05', no: 'S05', attr: 'special', name: '뮤', rarity: '스페셜', desc: '신비의 스페셜 전설 몬스터.', img: 'special_mew.jpg', sil: 'special_mew_sil.png' },
+    { id: 'sp_06', no: 'S06', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '북풍의 스페셜 전설 몬스터.', img: 'special_suicune.jpg', sil: 'special_suicune_sil.png' },
+    { id: 'sp_07', no: 'S07', attr: 'special', name: '썬더', rarity: '스페셜', desc: '번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.jpg', sil: 'special_zapdos_sil.png' },
+    { id: 'sp_08', no: 'S08', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.jpg', sil: 'special_mewtwo_sil.png' },
+    { id: 'sp_09', no: 'S09', attr: 'special', name: '파이어', rarity: '스페셜', desc: '불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.jpg', sil: 'special_moltres_sil.png' },
+    { id: 'sp_10', no: 'S10', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '화염의 스페셜 전설 몬스터.', img: 'special_entei.jpg', sil: 'special_entei_sil.png' },
+    { id: 'sp_11', no: 'S11', attr: 'special', name: '프리져', rarity: '스페셜', desc: '얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.jpg', sil: 'special_articuno_sil.png' },
+    { id: 'sp_12', no: 'S12', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.jpg', sil: 'special_hooh_sil.png' },
+    { id: 'sp_13', no: 'S13', attr: 'special', name: '루기아', rarity: '스페셜', desc: '바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.jpg', sil: 'special_lugia_sil.png' }
   ];
   const SPECIAL_MONSTER_MAP = {};
   SPECIAL_MONSTERS.forEach(function(m){ SPECIAL_MONSTER_MAP[m.id] = m; MONSTER_MAP[m.id] = m; });
@@ -3962,7 +3962,7 @@ button.dex-mon:active{transform:scale(.97);}
     const showNormal = dexAttr !== 'special';
     if (showSpecial){
       card.push('<div class="dex-banner" role="note">⭐ 매주 토요일 스페셜 퀴즈로 1마리씩 획득!</div>');
-      card.push('<div class="dex-sec dex-sec-special" role="presentation"><span class="dex-sec-t">⭐ 스페셜 ' + SPECIAL_MONSTERS.length + '종</span><span class="dex-sec-s">서현이가 직접 그린 손그림 · 획득 ' + dex.specialOwnedCount + '/' + dex.specialTotal + '</span></div>');
+      card.push('<div class="dex-sec dex-sec-special" role="presentation"><span class="dex-sec-t">⭐ 스페셜 ' + SPECIAL_MONSTERS.length + '종</span><span class="dex-sec-s">획득 ' + dex.specialOwnedCount + '/' + dex.specialTotal + '</span></div>');
       dex.specialEntries.forEach(function(e){ card.push(specialCardHtml(e, dexSelected)); });
     }
     if (showNormal){
