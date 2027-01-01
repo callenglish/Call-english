@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:54:58+09:00",
+  "updatedAt": "2027-01-01T17:35:39+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -941,6 +941,35 @@
           "interaction": 1.1
         },
         "quiz": null
+      },
+      {
+        "id": "2027-01-01",
+        "date": "2027-01-01",
+        "time": "17:29",
+        "durationSec": 362,
+        "status": "done",
+        "stage": "0단계 한글 놀이 입문",
+        "stageStep": 1,
+        "learned": [
+          "bear"
+        ],
+        "spoken": [
+          "bear"
+        ],
+        "feedback": "1·2차 합산 6분 2초! 곰 세 마리 노래와 아빠·아기 곰 목소리 놀이로 신나게 놀고 오늘의 영어 1단어 'bear'(베어)도 따라 말했어요. 2차에서는 핸드폰 배경을 보고 '초록 곰'을 만들어 밥 먹고 노는 상상 놀이까지 즐겁게 이어 갔고, 마지막에 아빠 곰을 또 해 달라고 요청할 만큼 집중력이 좋았습니다!",
+        "nextGoal": "6회차: 피클 간식 가게 놀이(한국어 95% + 'yummy')",
+        "grade": "F-",
+        "gradeNote": "F- 유지 (한국어 95% 놀이 중심 입문 중, 6분 2초 즐겁게 참여 & 영어 1단어 'bear' 따라 말하기 성공).",
+        "bestQuote": "bear!",
+        "reviewKo": "곰 세 마리 목소리 놀이와 초록 곰 상상 놀이로 6분 넘게 신나게 놀고 'bear'를 따라 말했어요!",
+        "quiz": null,
+        "radar": {
+          "comprehension": 1.6,
+          "sentence": 1.1,
+          "vocab": 1.5,
+          "spontaneity": 1.3,
+          "interaction": 1.1
+        }
       }
     ],
     "junho": [
