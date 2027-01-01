@@ -45,6 +45,14 @@
 - 6종(`🐦 하늘새 · 🔥 불꽃새 · 💧 물결새 · ⚡ 번개새 · 🌿 숲속새 · 🌟 별빛새`)을 2열(넓은 화면 3열) 카드로 보여 줍니다. 각 카드에는 전설 왕관새 일러스트 · 이름 · 짧은 설명 · 상태 배지(`키우는 중` / `보유 중` / `미보유`)가 붙습니다.
 - 읽기 전용 조회라 `&lock=1` 어머님 링크에서도 그대로 펼쳐 볼 수 있습니다.
 
+## ⭐ 스페셜 몬스터 13종 (매주 토요일 스페셜 퀴즈)
+
+- 몬스터 도감의 `⭐ 스페셜` 탭에 13종(`sp_01`~`sp_13`, `#S01`~`#S13`)이 있습니다. 서현이가 직접 그린 손그림으로 `special_<영문이름>.jpg`(색 그림, 512×512)와 `special_<영문이름>_sil.png`(미획득 실루엣) 두 파일을 씁니다.
+  - `sp_01` 레쿠쟈 `special_rayquaza` · `sp_02` 가이오가 `special_kyogre` · `sp_03` 그란돈 `special_groudon` · `sp_04` 라이코 `special_raikou` · `sp_05` 뮤 `special_mew` · `sp_06` 스이쿤 `special_suicune` · `sp_07` 썬더 `special_zapdos` · `sp_08` 뮤츠 `special_mewtwo` · `sp_09` 파이어 `special_moltres` · `sp_10` 앤테이 `special_entei` · `sp_11` 프리져 `special_articuno` · `sp_12` 칠색조 `special_hooh` · `sp_13` 루기아 `special_lugia`
+- 미획득 상태는 슬레이트색 실루엣 + `???` + `토요일 스페셜 퀴즈로 획득` 안내로 보이고, 회차 `quiz`에 `monsterId` / `rewardId` / `caughtMonsterId` 중 하나로 `sp_01`~`sp_13`을 넣고 통과하면(`solved`/`passed`/`correct`가 `false`가 아님) 그 회차의 완료와 함께 컬러 그림과 이름이 열립니다. 예: `"quiz": { "question": "…", "answer": "…", "passed": true, "monsterId": "sp_04" }`
+- 스페셜은 일반 20종과 따로 셉니다(`일반 N/20 · 스페셜 N/13`). 일반 20종 도감 랭킹·XP 계산은 그대로입니다.
+- 도감 상단 배지: `⭐ 매주 토요일 스페셜 퀴즈로 1마리씩 획득!`
+
 ## 배포 구조
 
 - GitHub Pages 소스: `gh-pages` 브랜치 `/ (root)` (GitHub Pages 자동 활성화 경로).

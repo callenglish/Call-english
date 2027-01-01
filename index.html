@@ -976,6 +976,29 @@ button.dex-mon:active{transform:scale(.97);}
 .dm-art{position:relative;width:64px;height:64px;flex:none;}
 .dm-art svg{display:block;width:100%;height:100%;}
 .dm-silhouette svg{filter:brightness(0);opacity:.8;}
+.dm-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;}
+.dm-silhouette img{opacity:.85;}
+.dex-sec{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;min-width:0;padding:2px 2px 0;}
+.dex-sec-t{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--text);white-space:nowrap;}
+.dex-sec-s{font-size:10.5px;font-weight:700;color:var(--quiet);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dex-banner{grid-column:1/-1;display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:11px;background:linear-gradient(90deg,#FFF4CC 0%,#FFE9A8 100%);color:#6B4A00;font-size:11.5px;font-weight:800;line-height:1.35;box-shadow:inset 0 0 0 1px #E8BE4A;}
+.dex-mon.is-special{background:linear-gradient(180deg,#FFF8DF 0%,#FFEFC0 100%);box-shadow:inset 0 0 0 1.5px #E8BE4A;}
+.dex-mon.is-special.is-locked{background:var(--fill);box-shadow:inset 0 0 0 1.5px #D9C27A;}
+.dex-mon.is-special .dm-art{width:78px;height:78px;}
+.dex-mon.is-special .dm-stars{color:#8A6200;}
+.dex-mon.is-special .dm-next{white-space:normal;line-height:1.2;}
+.dex-mon.is-special.is-selected{box-shadow:inset 0 0 0 2px var(--key);}
+.dm-special-hint{color:#8A6200;font-weight:800;font-size:8.5px;}
+@media (prefers-color-scheme: dark){
+  .dex-banner{background:linear-gradient(90deg,rgb(232 190 74 / .22) 0%,rgb(232 190 74 / .12) 100%);color:#F6D77E;box-shadow:inset 0 0 0 1px rgb(232 190 74 / .5);}
+  .dex-mon.is-special{background:linear-gradient(180deg,rgb(232 190 74 / .20) 0%,rgb(232 190 74 / .10) 100%);box-shadow:inset 0 0 0 1.5px rgb(232 190 74 / .55);}
+  .dex-mon.is-special.is-locked{background:var(--fill);box-shadow:inset 0 0 0 1.5px rgb(232 190 74 / .35);}
+  .dex-mon.is-special .dm-stars{color:#F2C14E;}
+  .dm-special-hint{color:#F2C14E;}
+  .dex-mon.is-special.is-selected{box-shadow:inset 0 0 0 2px var(--key);}
+}
+.dex-detail .dx-photo{width:170px;height:170px;margin:0 auto 4px;border-radius:14px;background:#FFFFFF;padding:4px;box-sizing:border-box;}
+.dex-detail .dx-photo img{display:block;width:100%;height:100%;object-fit:contain;}
 .dm-name{font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .is-locked .dm-name{color:var(--quiet);letter-spacing:.02em;}
 .dm-stars{font-size:10.5px;line-height:1.1;letter-spacing:-.5px;color:#C58A00;white-space:nowrap;}
@@ -1193,7 +1216,7 @@ button.dex-mon:active{transform:scale(.97);}
             <span class="card-side" id="dexSide"></span>
           </div>
           <div class="dex-tabs" id="dexTabs" role="tablist" aria-label="도감 속성 필터"></div>
-          <div class="dex-grid" id="dexGrid" aria-label="몬스터 도감 20종"></div>
+          <div class="dex-grid" id="dexGrid" aria-label="몬스터 도감 20종과 스페셜 13종"></div>
           <p class="dex-note" id="dexNote"></p>
           <div id="dexDetail"></div>
         </section>
@@ -1856,7 +1879,8 @@ button.dex-mon:active{transform:scale(.97);}
     { id: 'water',    name: '물',   emoji: '💧', color: '#2FA8E0' },
     { id: 'grass',    name: '풀',   emoji: '🌿', color: '#4FB84A' },
     { id: 'electric', name: '전기', emoji: '⚡', color: '#E0A91B' },
-    { id: 'light',    name: '빛',   emoji: '🌟', color: '#B88A0E' }
+    { id: 'light',    name: '빛',   emoji: '🌟', color: '#B88A0E' },
+    { id: 'special',  name: '스페셜', emoji: '⭐', color: '#D9A400' }
   ];
   const MONSTER_ATTR_MAP = {};
   MONSTER_ATTRS.forEach(function(a){ MONSTER_ATTR_MAP[a.id] = a; });
@@ -2152,8 +2176,31 @@ button.dex-mon:active{transform:scale(.97);}
   const MONSTER_MAP = {};
   MONSTERS.forEach(function(m){ MONSTER_MAP[m.id] = m; });
 
+  /* ── ⭐ 스페셜 몬스터 13종 — 서현이가 직접 그린 손그림 · 매주 토요일 스페셜 퀴즈로 1마리씩 획득 ── */
+  const SPECIAL_MONSTERS = [
+    { id: 'sp_01', no: 'S01', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '서현이가 직접 그린 하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.jpg', sil: 'special_rayquaza_sil.png' },
+    { id: 'sp_02', no: 'S02', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '서현이가 직접 그린 바다의 스페셜 전설 몬스터.', img: 'special_kyogre.jpg', sil: 'special_kyogre_sil.png' },
+    { id: 'sp_03', no: 'S03', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '서현이가 직접 그린 대지의 스페셜 전설 몬스터.', img: 'special_groudon.jpg', sil: 'special_groudon_sil.png' },
+    { id: 'sp_04', no: 'S04', attr: 'special', name: '라이코', rarity: '스페셜', desc: '서현이가 직접 그린 번개의 스페셜 전설 몬스터.', img: 'special_raikou.jpg', sil: 'special_raikou_sil.png' },
+    { id: 'sp_05', no: 'S05', attr: 'special', name: '뮤', rarity: '스페셜', desc: '서현이가 직접 그린 신비의 스페셜 전설 몬스터.', img: 'special_mew.jpg', sil: 'special_mew_sil.png' },
+    { id: 'sp_06', no: 'S06', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '서현이가 직접 그린 북풍의 스페셜 전설 몬스터.', img: 'special_suicune.jpg', sil: 'special_suicune_sil.png' },
+    { id: 'sp_07', no: 'S07', attr: 'special', name: '썬더', rarity: '스페셜', desc: '서현이가 직접 그린 번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.jpg', sil: 'special_zapdos_sil.png' },
+    { id: 'sp_08', no: 'S08', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '서현이가 직접 그린 초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.jpg', sil: 'special_mewtwo_sil.png' },
+    { id: 'sp_09', no: 'S09', attr: 'special', name: '파이어', rarity: '스페셜', desc: '서현이가 직접 그린 불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.jpg', sil: 'special_moltres_sil.png' },
+    { id: 'sp_10', no: 'S10', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '서현이가 직접 그린 화염의 스페셜 전설 몬스터.', img: 'special_entei.jpg', sil: 'special_entei_sil.png' },
+    { id: 'sp_11', no: 'S11', attr: 'special', name: '프리져', rarity: '스페셜', desc: '서현이가 직접 그린 얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.jpg', sil: 'special_articuno_sil.png' },
+    { id: 'sp_12', no: 'S12', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '서현이가 직접 그린 무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.jpg', sil: 'special_hooh_sil.png' },
+    { id: 'sp_13', no: 'S13', attr: 'special', name: '루기아', rarity: '스페셜', desc: '서현이가 직접 그린 바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.jpg', sil: 'special_lugia_sil.png' }
+  ];
+  const SPECIAL_MONSTER_MAP = {};
+  SPECIAL_MONSTERS.forEach(function(m){ SPECIAL_MONSTER_MAP[m.id] = m; MONSTER_MAP[m.id] = m; });
+
   function monsterSvg(m){
     return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + (m ? m.svg : '') + '</svg>';
+  }
+  function monsterArt(m){
+    if (m && m.img) return '<img src="' + esc(m.img) + '" alt="' + esc(m.name) + '" style="width:100%;height:100%;object-fit:contain;">';
+    return monsterSvg(m);
   }
   function pad3(n){ return ('00' + n).slice(-3); }
   function starText(k){
@@ -2857,7 +2904,7 @@ button.dex-mon:active{transform:scale(.97);}
     let solved = true;
     let question = '', answer = '';
     if (q){
-      solved = (q.solved === false || q.passed === false) ? false : true;
+      solved = (q.solved === false || q.passed === false || q.correct === false) ? false : true;
       var rawMid = q.monsterId != null ? q.monsterId : (q.caughtMonsterId != null ? q.caughtMonsterId : (q.rewardId != null ? q.rewardId : ''));
       if (String(rawMid).trim()) mid = String(rawMid).trim().replace(/^leaf_/, 'grass_');
       question = q.question != null ? String(q.question) : '';
@@ -2868,7 +2915,7 @@ button.dex-mon:active{transform:scale(.97);}
   function quizOfSession(s){
     const q = s && s.quiz;
     if (!q) return null;
-    if (q.solved === false || q.passed === false) return { solved: false, monsterId: '', question: q.question || '', answer: q.answer || '' };
+    if (q.solved === false || q.passed === false || q.correct === false) return { solved: false, monsterId: '', question: q.question || '', answer: q.answer || '' };
     var rawMid = q.monsterId || q.caughtMonsterId || q.rewardId || '';
     var normMid = rawMid ? String(rawMid).trim().replace(/^leaf_/, 'grass_') : '';
     const mid = normMid && MONSTER_MAP[normMid] ? normMid : '';
@@ -2916,7 +2963,7 @@ button.dex-mon:active{transform:scale(.97);}
         sampleIdx++;
       }
     });
-    const entries = MONSTERS.map(function(m){
+    function entryOf(m){
       const c = counts[m.id];
       if (!c){
         return { monster: m, owned: false, count: 0, stars: 0, toNext: 0, nextStarAt: 0, first: null, last: null, question: '', answer: '', sample: false };
@@ -2929,12 +2976,19 @@ button.dex-mon:active{transform:scale(.97);}
         monster: m, owned: true, count: c.count, stars: stars, toNext: toNext, nextStarAt: nextStarAt,
         first: c.first, last: c.last, question: c.question, answer: c.answer, sample: c.sample
       };
-    });
+    }
+    const entries = MONSTERS.map(entryOf);
+    const specialEntries = SPECIAL_MONSTERS.map(entryOf);
     const ownedEntries = entries.filter(function(e){ return e.owned; });
+    const specialOwned = specialEntries.filter(function(e){ return e.owned; });
     const totalStars = ownedEntries.reduce(function(a, e){ return a + e.stars; }, 0);
     const totalCount = ownedEntries.reduce(function(a, e){ return a + e.count; }, 0);
+    const specialStars = specialOwned.reduce(function(a, e){ return a + e.stars; }, 0);
     return {
-      entries: entries, ownedCount: ownedEntries.length, total: MONSTERS.length,
+      entries: entries, specialEntries: specialEntries,
+      ownedCount: ownedEntries.length, total: MONSTERS.length,
+      specialOwnedCount: specialOwned.length, specialTotal: SPECIAL_MONSTERS.length,
+      specialStars: specialStars,
       totalStars: totalStars, totalCount: totalCount, sampleCount: sampleIdx,
       ownedEntries: ownedEntries
     };
@@ -3869,10 +3923,31 @@ button.dex-mon:active{transform:scale(.97);}
       '</button>';
   }
 
-  /* 📖 몬스터 도감 — 5속성 20종 · 속성 필터 · 미획득은 까만 실루엣 ??? */
+  function specialCardHtml(e, selectedId){
+    const m = e.monster;
+    if (!e.owned){
+      return '<div class="dex-mon is-locked is-special" data-monster-id="' + m.id + '" data-attr="' + m.attr + '" data-stars="0" aria-label="#' + m.no + ' ??? 스페셜 미발견 몬스터 · 토요일 스페셜 퀴즈로 획득">' +
+        '<span class="dm-no">#' + m.no + '</span>' +
+        '<span class="dm-art dm-photo dm-silhouette"><img src="' + esc(m.sil) + '" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;"></span>' +
+        '<span class="dm-name">???</span>' +
+        '<span class="dm-next dm-special-hint">토요일 스페셜 퀴즈로 획득</span>' +
+        '</div>';
+    }
+    const nextTxt = e.stars >= DEX_STAR_MAX ? '최고 ★5' : '다음 ★까지 ' + e.toNext + '마리';
+    const ariaTail = e.stars >= DEX_STAR_MAX ? '최고 성급' : nextTxt;
+    return '<button type="button" class="dex-mon is-owned is-special' + (selectedId === m.id ? ' is-selected' : '') + '" data-monster-id="' + m.id + '" data-monster-open="' + m.id + '" data-attr="' + m.attr + '" data-stars="' + e.stars + '" data-count="' + e.count + '" data-rarity="' + esc(m.rarity) + '" aria-label="#' + m.no + ' ' + esc(m.name) + ', ⭐ 스페셜, ' + e.stars + '성, ' + e.count + '마리 획득, ' + ariaTail + '">' +
+      '<span class="dm-no">#' + m.no + '</span>' +
+      '<span class="dm-art dm-photo">' + monsterArt(m) + '</span>' +
+      '<span class="dm-name">' + esc(m.name) + '</span>' +
+      '<span class="dm-stars" aria-label="' + e.stars + '성">' + starText(e.stars) + '</span>' +
+      '<span class="dm-next">' + nextTxt + '</span>' +
+      '</button>';
+  }
+
+  /* 📖 몬스터 도감 — 5속성 20종 + ⭐ 스페셜 13종 · 속성 필터 · 미획득은 실루엣 ??? */
   function renderDex(learner, sessions){
     const dex = dexFor(learner, sessions);
-    $('dexSide').textContent = dex.ownedCount + ' / ' + dex.total + '종 · ★' + dex.totalStars;
+    $('dexSide').textContent = '일반 ' + dex.ownedCount + '/' + dex.total + ' · 스페셜 ' + dex.specialOwnedCount + '/' + dex.specialTotal;
 
     const tabs = [];
     tabs.push('<button type="button" class="dex-tab' + (dexAttr === 'all' ? ' is-on' : '') + '" role="tab" data-dex-attr="all" aria-selected="' + (dexAttr === 'all' ? 'true' : 'false') + '">전체</button>');
@@ -3882,16 +3957,41 @@ button.dex-mon:active{transform:scale(.97);}
     });
     $('dexTabs').innerHTML = tabs.join('');
 
-    const list = dexAttr === 'all' ? dex.entries : dex.entries.filter(function(e){ return e.monster.attr === dexAttr; });
-    $('dexGrid').innerHTML = list.map(function(e){ return dexCardHtml(e, dexSelected); }).join('');
-    $('dexGrid').setAttribute('aria-label', dexAttr === 'all' ? '몬스터 도감 20종' : '몬스터 도감 ' + MONSTER_ATTR_MAP[dexAttr].name + ' 속성 4종');
+    const card = [];
+    const showSpecial = dexAttr === 'all' || dexAttr === 'special';
+    const showNormal = dexAttr !== 'special';
+    if (showSpecial){
+      card.push('<div class="dex-banner" role="note">⭐ 매주 토요일 스페셜 퀴즈로 1마리씩 획득!</div>');
+      card.push('<div class="dex-sec dex-sec-special" role="presentation"><span class="dex-sec-t">⭐ 스페셜 ' + SPECIAL_MONSTERS.length + '종</span><span class="dex-sec-s">서현이가 직접 그린 손그림 · 획득 ' + dex.specialOwnedCount + '/' + dex.specialTotal + '</span></div>');
+      dex.specialEntries.forEach(function(e){ card.push(specialCardHtml(e, dexSelected)); });
+    }
+    if (showNormal){
+      if (dexAttr === 'all') card.push('<div class="dex-sec" role="presentation"><span class="dex-sec-t">📖 일반 몬스터 ' + dex.total + '종</span><span class="dex-sec-s">획득 ' + dex.ownedCount + '/' + dex.total + ' · ★' + dex.totalStars + '</span></div>');
+      const list = dexAttr === 'all' ? dex.entries : dex.entries.filter(function(e){ return e.monster.attr === dexAttr; });
+      list.forEach(function(e){ card.push(dexCardHtml(e, dexSelected)); });
+    }
+    $('dexGrid').innerHTML = card.join('');
+    $('dexGrid').setAttribute('aria-label', dexAttr === 'all' ? '몬스터 도감 20종과 스페셜 13종' : (dexAttr === 'special' ? '스페셜 몬스터 13종' : '몬스터 도감 ' + MONSTER_ATTR_MAP[dexAttr].name + ' 속성 4종'));
 
-    $('dexNote').textContent = dex.ownedCount
+    $('dexNote').textContent = (dex.ownedCount || dex.specialOwnedCount)
       ? '같은 몬스터를 또 잡으면 도감 경험치 +1 · ★1→★5까지 강화돼요'
       : '통화 마지막 퀴즈를 맞히면 몬스터가 도감에 등록돼요';
 
     const det = [];
-    if (dexSelected){
+    if (dexSelected && SPECIAL_MONSTER_MAP[dexSelected]){
+      const sel = dex.specialEntries.filter(function(e){ return e.monster.id === dexSelected && e.owned; })[0];
+      if (sel){
+        const m = sel.monster;
+        det.push('<div class="dex-detail dex-detail-special" id="dexDetailCard">');
+        det.push('<div class="dx-photo">' + monsterArt(m) + '</div>');
+        det.push('<div class="dx-title">#' + m.no + ' ' + esc(m.name) + ' · ⭐ 스페셜</div>');
+        det.push('<p class="dx-desc">' + esc(m.desc) + '</p>');
+        det.push('<p class="dx-meta">도감 경험치 ' + sel.count + ' · ' + sel.stars + '성 ' + starText(sel.stars) + (sel.stars >= DEX_STAR_MAX ? ' (최고 성급!)' : ' · 다음 성급까지 ' + sel.toNext + '마리') + '</p>');
+        if (sel.question) det.push('<p class="dx-meta">퀴즈 · Q. ' + esc(sel.question) + (sel.answer ? ' → A. ' + esc(sel.answer) : '') + '</p>');
+        if (sel.last && sel.last.no) det.push('<p class="dx-meta">토요일 스페셜 퀴즈 획득 · ' + sel.last.no + '회차 (' + esc(fmtDateShort(sel.last.date)) + ')</p>');
+        det.push('</div>');
+      }
+    } else if (dexSelected){
       const sel = dex.entries.filter(function(e){ return e.monster.id === dexSelected && e.owned; })[0];
       if (sel){
         const m = sel.monster, at = MONSTER_ATTR_MAP[m.attr];
@@ -3906,7 +4006,6 @@ button.dex-mon:active{transform:scale(.97);}
     }
     $('dexDetail').innerHTML = det.join('');
   }
-
   /* 🏆 랭킹 탭 — 3가지 랭킹(⚡ XP · 🐦 보유 새 · 📖 도감)을 따로 보는 순위판 */
   function renderRankBoard(learner){
     const tab = rankTab;
