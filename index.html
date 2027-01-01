@@ -2857,9 +2857,9 @@ button.dex-mon:active{transform:scale(.97);}
     let solved = true;
     let question = '', answer = '';
     if (q){
-      solved = q.solved === false ? false : true;
-      if (q.monsterId != null && String(q.monsterId).trim()) mid = String(q.monsterId).trim();
-      else if (q.caughtMonsterId != null && String(q.caughtMonsterId).trim()) mid = String(q.caughtMonsterId).trim();
+      solved = (q.solved === false || q.passed === false) ? false : true;
+      var rawMid = q.monsterId != null ? q.monsterId : (q.caughtMonsterId != null ? q.caughtMonsterId : (q.rewardId != null ? q.rewardId : ''));
+      if (String(rawMid).trim()) mid = String(rawMid).trim().replace(/^leaf_/, 'grass_');
       question = q.question != null ? String(q.question) : '';
       answer = q.answer != null ? String(q.answer) : '';
     }
@@ -2868,8 +2868,10 @@ button.dex-mon:active{transform:scale(.97);}
   function quizOfSession(s){
     const q = s && s.quiz;
     if (!q) return null;
-    if (q.solved === false) return { solved: false, monsterId: '', question: q.question || '', answer: q.answer || '' };
-    const mid = q.monsterId && MONSTER_MAP[q.monsterId] ? q.monsterId : '';
+    if (q.solved === false || q.passed === false) return { solved: false, monsterId: '', question: q.question || '', answer: q.answer || '' };
+    var rawMid = q.monsterId || q.caughtMonsterId || q.rewardId || '';
+    var normMid = rawMid ? String(rawMid).trim().replace(/^leaf_/, 'grass_') : '';
+    const mid = normMid && MONSTER_MAP[normMid] ? normMid : '';
     return { solved: !!mid, monsterId: mid, question: q.question || '', answer: q.answer || '' };
   }
   function hasQuizRecord(s){ return !!(s && s.quiz); }
