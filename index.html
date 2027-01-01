@@ -1375,7 +1375,7 @@ button.dex-mon:active{transform:scale(.97);}
         note: '단어 단답에서 `I like ~`, `It\'s ~` 완전한 문장으로 올라섰어요!'
       },
       birdEgg: 'sky',
-      dexSample: ['fire_01', 'fire_01', 'grass_01', 'water_02'],
+      dexSample: ['fire_02', 'fire_02', 'grass_03', 'water_01'],
       /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
       xpResetBefore: '2026-12-29',
       roadmap: [
@@ -1445,7 +1445,7 @@ button.dex-mon:active{transform:scale(.97);}
       bestQuote: '곧 첫 마디가 채워져요!',
       waitingNote: '첫 전화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       birdEgg: 'bolt',
-      dexSample: ['electric_01', 'fire_02', 'electric_01'],
+      dexSample: ['electric_04', 'fire_01', 'electric_04'],
       /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
       xpResetBefore: '2026-12-29',
       roadmap: [
@@ -1485,7 +1485,7 @@ button.dex-mon:active{transform:scale(.97);}
       bestQuote: '곧 첫 마디가 채워져요!',
       waitingNote: '이서의 첫 역할놀이 통화가 끝나면 이곳에 회차별 레포트가 쌓여요.',
       birdEgg: 'forest',
-      dexSample: ['grass_01', 'grass_01', 'water_01', 'light_01', 'grass_02'],
+      dexSample: ['grass_02', 'grass_02', 'water_01', 'dragon_02', 'grass_01'],
       /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
       xpResetBefore: '2026-12-29',
       roadmap: [
@@ -1523,7 +1523,7 @@ button.dex-mon:active{transform:scale(.97);}
       bestQuote: 'I like strawberries.',
       nextGoal: '좋아하는 색깔(Pink, Yellow)과 인사(Hello, Bye-bye)를 I like ~와 함께 말해 보기',
       birdEgg: 'wave',
-      dexSample: ['water_01', 'water_01', 'grass_01', 'fire_01'],
+      dexSample: ['water_03', 'water_03', 'grass_01', 'fire_04'],
       /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
       xpResetBefore: '2026-12-29',
       roadmap: [
@@ -1579,7 +1579,7 @@ button.dex-mon:active{transform:scale(.97);}
         note: 'CEFR B1 초입! 일상과 경험을 긴 문장으로 자연스럽게 이어 말해요.'
       },
       birdEgg: 'flame',
-      dexSample: ['light_01', 'electric_02', 'water_02', 'fire_03', 'grass_03'],
+      dexSample: ['dragon_02', 'electric_04', 'water_02', 'fire_01', 'grass_01'],
       /* 이 날짜(포함) 이후 회차부터 새 시즌 XP — 이전 회차는 리포트 히스토리로만 보존 */
       xpResetBefore: '2026-12-29',
       roadmap: [
@@ -1867,7 +1867,7 @@ button.dex-mon:active{transform:scale(.97);}
 
   /* ─────────────────────────────────────────────
      2-a. 통화 마지막 퀴즈 몬스터 도감 — 5속성 × 4종 = 20종 (#001~#020)
-        오리지널 몬스터(공식 포켓몬 이름·이미지 아님) · 다색 인라인 SVG (viewBox 100×100)
+        5속성(불·물·풀·전기·드래곤) × 4종 · 컬러 그림 mon_*.jpg / 실루엣 mon_*_sil.png (512×512)
         같은 몬스터를 또 획득하면 도감 경험치 +1 → ★1~★5 강화
           ★1 = 1마리 · ★2 = 2마리 · ★3 = 4마리 · ★4 = 7마리 · ★5 = 10마리
      ───────────────────────────────────────────── */
@@ -1879,7 +1879,7 @@ button.dex-mon:active{transform:scale(.97);}
     { id: 'water',    name: '물',   emoji: '💧', color: '#2FA8E0' },
     { id: 'grass',    name: '풀',   emoji: '🌿', color: '#4FB84A' },
     { id: 'electric', name: '전기', emoji: '⚡', color: '#E0A91B' },
-    { id: 'light',    name: '빛',   emoji: '🌟', color: '#B88A0E' },
+    { id: 'dragon',   name: '드래곤', emoji: '🐉', color: '#6C4BD8' },
     { id: 'special',  name: '스페셜', emoji: '⭐', color: '#D9A400' }
   ];
   const MONSTER_ATTR_MAP = {};
@@ -1887,310 +1887,76 @@ button.dex-mon:active{transform:scale(.97);}
 
   const MONSTERS = [
     /* ── 🔥 불 (Fire) ── */
-    { id: 'fire_01', no: 1, attr: 'fire', name: '후끈이', rarity: '일반', desc: '꼬리끝에 작은 불씨를 달고 다니는 아기 불꽃 도마뱀. 기분이 좋으면 꼬리가 반짝인다.',
-      svg: '<ellipse cx="50" cy="90" rx="30" ry="6" fill="#3E6B2A" opacity=".14"/>' +
-        '<path d="M74 74 C88 70 94 58 90 46 C84 54 78 56 76 64 Z" fill="#FF8A2E" stroke="#B8410F" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M86 50 C90 44 92 38 90 32 C86 38 83 42 82 48 Z" fill="#FFD23F"/>' +
-        '<ellipse cx="48" cy="62" rx="30" ry="26" fill="#FF8A3D" stroke="#B8410F" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="74" rx="18" ry="12" fill="#FFE2B8"/>' +
-        '<path d="M30 40 L26 28 L38 36 Z" fill="#FFD23F" stroke="#B8410F" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M62 36 L68 26 L72 38 Z" fill="#FFD23F" stroke="#B8410F" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<circle cx="38" cy="56" r="5" fill="#3B1E08"/><circle cx="60" cy="56" r="5" fill="#3B1E08"/>' +
-        '<circle cx="36.4" cy="54.2" r="1.8" fill="#FFFFFF"/><circle cx="58.4" cy="54.2" r="1.8" fill="#FFFFFF"/>' +
-        '<ellipse cx="27" cy="66" rx="5" ry="3" fill="#FF5C7A" opacity=".55"/><ellipse cx="70" cy="66" rx="5" ry="3" fill="#FF5C7A" opacity=".55"/>' +
-        '<path d="M43 66 Q50 72 57 66" fill="none" stroke="#7A2A08" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M20 32 L22 37 L27 39 L22 41 L20 46 L18 41 L13 39 L18 37 Z" fill="#FFD23F"/>' },
-    { id: 'fire_02', no: 2, attr: 'fire', name: '불뿜이', rarity: '일반', desc: '뾰족한 귀와 불꽃 꼬리를 가진 아기 불꽃 여우. 하품만 해도 따뜻한 바람이 나온다.',
-      svg: '<ellipse cx="50" cy="90" rx="28" ry="6" fill="#3E6B2A" opacity=".14"/>' +
-        '<path d="M74 72 C90 66 96 50 88 36 C84 48 76 54 70 62 Z" fill="#FF7A2E" stroke="#B8410F" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M88 42 C90 36 92 30 90 24 C86 30 84 36 84 42 Z" fill="#FFE066"/>' +
-        '<path d="M28 34 L22 12 L42 28 Z" fill="#FF9A4A" stroke="#B8410F" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M72 34 L78 12 L58 28 Z" fill="#FF9A4A" stroke="#B8410F" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M28 34 L25 22 L35 30 Z" fill="#FFE0B8"/><path d="M72 34 L75 22 L65 30 Z" fill="#FFE0B8"/>' +
-        '<ellipse cx="50" cy="58" rx="29" ry="26" fill="#FF8F3F" stroke="#B8410F" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="17" ry="13" fill="#FFF1DC"/>' +
-        '<circle cx="37" cy="54" r="5" fill="#3B1E08"/><circle cx="63" cy="54" r="5" fill="#3B1E08"/>' +
-        '<circle cx="35.4" cy="52.2" r="1.8" fill="#FFFFFF"/><circle cx="61.4" cy="52.2" r="1.8" fill="#FFFFFF"/>' +
-        '<path d="M50 62 L45 66 H55 Z" fill="#4A1E08"/>' +
-        '<path d="M50 66 Q46 71 42 67 M50 66 Q54 71 58 67" fill="none" stroke="#7A2A08" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<ellipse cx="26" cy="62" rx="5" ry="3" fill="#FF5C7A" opacity=".5"/><ellipse cx="74" cy="62" rx="5" ry="3" fill="#FF5C7A" opacity=".5"/>' },
-    { id: 'fire_03', no: 3, attr: 'fire', name: '화룡이', rarity: '희귀', desc: '등가시마다 용암이 흐르는 고슴도치. 부끄러워하면 등가시가 붉게 빛난다.',
-      svg: '<ellipse cx="50" cy="90" rx="30" ry="6" fill="#3E6B2A" opacity=".14"/>' +
-        '<g fill="#C93A12" stroke="#7A1E06" stroke-width="2.5" stroke-linejoin="round">' +
-          '<path d="M22 48 L18 24 L34 40 Z"/><path d="M38 38 L42 12 L52 36 Z"/><path d="M62 38 L70 14 L76 42 Z"/><path d="M76 50 L90 34 L82 58 Z"/>' +
-        '</g>' +
-        '<g fill="#FFB03A"><path d="M24 44 L22 32 L30 40 Z"/><path d="M42 34 L43 22 L48 34 Z"/><path d="M66 34 L69 24 L72 36 Z"/><path d="M80 50 L86 42 L82 54 Z"/></g>' +
-        '<ellipse cx="50" cy="64" rx="30" ry="25" fill="#8A3418" stroke="#5A1F0A" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="72" rx="20" ry="13" fill="#FFB44A"/>' +
-        '<path d="M30 60 Q36 66 30 72 M70 60 Q64 66 70 72" fill="none" stroke="#FFE066" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<circle cx="38" cy="58" r="5" fill="#2A1106"/><circle cx="62" cy="58" r="5" fill="#2A1106"/>' +
-        '<circle cx="36.4" cy="56.2" r="1.8" fill="#FFE066"/><circle cx="60.4" cy="56.2" r="1.8" fill="#FFE066"/>' +
-        '<path d="M42 72 Q50 78 58 72" fill="none" stroke="#5A1F0A" stroke-width="2.6" stroke-linecap="round"/>' },
-    { id: 'fire_04', no: 4, attr: 'fire', name: '태양왕', rarity: '전설', desc: '갈기에서 태양처럼 빛이 뻗어 나오는 불꽃 사자. 모두를 따뜻하게 데워 주는 왕.',
-      svg: '<ellipse cx="50" cy="90" rx="30" ry="6" fill="#3E6B2A" opacity=".14"/>' +
-        '<path d="M50 10 L57 24 L66 14 L64 30 L78 24 L68 38 L84 40 L68 48 L82 58 L66 60 L74 74 L58 68 L50 82 L42 68 L26 74 L34 60 L18 58 L32 48 L16 40 L32 38 L22 24 L36 30 L34 14 L43 24 Z" fill="#FFB21E" stroke="#B86A08" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<circle cx="50" cy="48" r="24" fill="#FFE066" stroke="#B86A08" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="58" rx="12" ry="9" fill="#FFF6D0"/>' +
-        '<circle cx="41" cy="46" r="4.6" fill="#3B2008"/><circle cx="59" cy="46" r="4.6" fill="#3B2008"/>' +
-        '<circle cx="39.5" cy="44.4" r="1.7" fill="#FFFFFF"/><circle cx="57.5" cy="44.4" r="1.7" fill="#FFFFFF"/>' +
-        '<path d="M50 52 L46 56 H54 Z" fill="#8A3A0A"/>' +
-        '<path d="M44 60 Q50 65 56 60" fill="none" stroke="#8A3A0A" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M50 22 L52 28 L58 30 L52 32 L50 38 L48 32 L42 30 L48 28 Z" fill="#FF5C2E"/>' +
-        '<ellipse cx="32" cy="54" rx="4.5" ry="2.8" fill="#FF5C7A" opacity=".5"/><ellipse cx="68" cy="54" rx="4.5" ry="2.8" fill="#FF5C7A" opacity=".5"/>' },
+    { id: 'fire_01', no: 1, attr: 'fire', name: '리자몽', rarity: '일반', desc: '커다란 날개로 하늘을 나는 불꽃 용. 꼬리 끝 불꽃이 세게 타오를수록 기분이 좋다는 뜻이다.',
+      img: 'mon_charizard.jpg', sil: 'mon_charizard_sil.png' },
+    { id: 'fire_02', no: 2, attr: 'fire', name: '윈디', rarity: '일반', desc: '사자처럼 멋진 갈기를 가진 충직한 불꽃 개. 달리면 온몸에서 주황색 불꽃이 타오른다.',
+      img: 'mon_arcanine.jpg', sil: 'mon_arcanine_sil.png' },
+    { id: 'fire_03', no: 3, attr: 'fire', name: '번치코', rarity: '희귀', desc: '손목에서 뿜어 나오는 불꽃으로 강한 발차기를 날리는 격투 닭. 발차기 한 방이 번개처럼 빠르다.',
+      img: 'mon_blaziken.jpg', sil: 'mon_blaziken_sil.png' },
+    { id: 'fire_04', no: 4, attr: 'fire', name: '초염몽', rarity: '전설', desc: '머리에서 불꽃을 내뿜는 날쌘 불꽃 원숭이. 손과 발에 불꽃을 감고 높이 날아차기를 날린다.',
+      img: 'mon_infernape.jpg', sil: 'mon_infernape_sil.png' },
 
     /* ── 💧 물 (Water) ── */
-    { id: 'water_01', no: 5, attr: 'water', name: '방글이', rarity: '일반', desc: '입가에 늘 방울을 머금은 동그란 물고기. 물방울을 뿜으며 웃는다.',
-      svg: '<ellipse cx="50" cy="90" rx="26" ry="6" fill="#2A5B8A" opacity=".14"/>' +
-        '<path d="M76 52 L94 38 L90 52 L96 64 L76 60 Z" fill="#57C4F2" stroke="#1B6A9E" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M40 30 C44 16 56 16 60 30 Z" fill="#7FE0FF" stroke="#1B6A9E" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<ellipse cx="48" cy="52" rx="31" ry="27" fill="#6FD4FF" stroke="#1B6A9E" stroke-width="3"/>' +
-        '<ellipse cx="46" cy="66" rx="19" ry="12" fill="#DDF7FF"/>' +
-        '<circle cx="36" cy="46" r="5.2" fill="#0E3352"/><circle cx="58" cy="46" r="5.2" fill="#0E3352"/>' +
-        '<circle cx="34.2" cy="44.2" r="1.9" fill="#FFFFFF"/><circle cx="56.2" cy="44.2" r="1.9" fill="#FFFFFF"/>' +
-        '<path d="M47 58 Q52 55 57 58 Q52 65 47 58 Z" fill="#FF9BB0" stroke="#C9566E" stroke-width="2"/>' +
-        '<circle cx="52" cy="10" r="4" fill="#BFEFFF" stroke="#57B8E0" stroke-width="1.5"/>' +
-        '<circle cx="62" cy="17" r="2.6" fill="#BFEFFF" stroke="#57B8E0" stroke-width="1.5"/>' +
-        '<path d="M20 54 C12 52 12 64 20 64" fill="#9FE4FF" stroke="#1B6A9E" stroke-width="2.5" stroke-linejoin="round"/>' },
-    { id: 'water_02', no: 6, attr: 'water', name: '촉촉이', rarity: '일반', desc: '만지면 촉촉한 아기 해파리. 긴 촉수를 흔들며 물속에서 폴짝폴짝 논다.',
-      svg: '<ellipse cx="50" cy="92" rx="24" ry="5" fill="#2A5B8A" opacity=".14"/>' +
-        '<path d="M24 54 C24 30 38 16 50 16 C62 16 76 30 76 54 Z" fill="#8FD8FF" stroke="#1E6A9E" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M34 30 C36 22 42 19 48 19 C42 24 38 30 36 38 Z" fill="#FFFFFF" opacity=".7"/>' +
-        '<g fill="none" stroke="#4FB4E8" stroke-width="4" stroke-linecap="round">' +
-          '<path d="M32 56 C28 66 36 72 32 82 C30 86 32 88 34 90"/>' +
-          '<path d="M44 56 C42 66 48 74 44 84"/>' +
-          '<path d="M56 56 C58 66 52 74 56 84"/>' +
-          '<path d="M68 56 C72 66 64 72 68 82 C70 86 68 88 66 90"/>' +
-        '</g>' +
-        '<circle cx="38" cy="42" r="4.6" fill="#0E3352"/><circle cx="62" cy="42" r="4.6" fill="#0E3352"/>' +
-        '<circle cx="36.4" cy="40.4" r="1.7" fill="#FFFFFF"/><circle cx="60.4" cy="40.4" r="1.7" fill="#FFFFFF"/>' +
-        '<path d="M46 48 Q50 52 54 48" fill="none" stroke="#0E3352" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<ellipse cx="30" cy="48" rx="4" ry="2.6" fill="#FF8FB0" opacity=".5"/><ellipse cx="70" cy="48" rx="4" ry="2.6" fill="#FF8FB0" opacity=".5"/>' +
-        '<circle cx="84" cy="30" r="3" fill="#BFEFFF" stroke="#57B8E0" stroke-width="1.4"/>' +
-        '<circle cx="14" cy="40" r="2.4" fill="#BFEFFF" stroke="#57B8E0" stroke-width="1.4"/>' },
-    { id: 'water_03', no: 7, attr: 'water', name: '파도돌', rarity: '희귀', desc: '등껍질에 파도 문양이 흐르는 거북. 헤엄칠 때마다 물결이 따라온다.',
-      svg: '<ellipse cx="50" cy="90" rx="30" ry="6" fill="#2A5B8A" opacity=".14"/>' +
-        '<ellipse cx="30" cy="80" rx="9" ry="6" fill="#7BD8A8" stroke="#1E6A6E" stroke-width="2.5"/>' +
-        '<ellipse cx="68" cy="80" rx="9" ry="6" fill="#7BD8A8" stroke="#1E6A6E" stroke-width="2.5"/>' +
-        '<circle cx="77" cy="56" r="13" fill="#8CE0B8" stroke="#1E6A6E" stroke-width="2.5"/>' +
-        '<circle cx="83" cy="53" r="3.8" fill="#0E3352"/><circle cx="82" cy="51.8" r="1.4" fill="#FFFFFF"/>' +
-        '<path d="M80 61 Q85 64 89 60" fill="none" stroke="#1E6A6E" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<path d="M16 58 C16 34 34 22 50 22 C66 22 76 36 76 58 Z" fill="#3FA9D8" stroke="#1B5F8E" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M22 52 Q30 44 38 52 T54 52 T70 52" fill="none" stroke="#BFF0FF" stroke-width="3.5" stroke-linecap="round"/>' +
-        '<path d="M27 41 Q34 35 41 41 T55 41 T68 41" fill="none" stroke="#8FDCFF" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<ellipse cx="46" cy="62" rx="30" ry="9" fill="#EFF6C8" stroke="#1E6A6E" stroke-width="2.5"/>' +
-        '<path d="M24 62 H68" stroke="#C9D89A" stroke-width="1.5"/>' },
-    { id: 'water_04', no: 8, attr: 'water', name: '심해룡', rarity: '전설', desc: '깊은 바다 아래 잠들어 있던 파랑 용. 수염처럼 뻗은 지느러미로 물을 가른다.',
-      svg: '<ellipse cx="50" cy="92" rx="28" ry="5" fill="#163E66" opacity=".18"/>' +
-        '<path d="M50 16 C58 24 60 34 56 42 C66 38 76 40 82 48 C72 50 64 54 58 60 L42 60 C36 54 28 50 18 48 C24 40 34 38 44 42 C40 34 42 24 50 16 Z" fill="#4C8FE8" stroke="#1B3F8E" stroke-width="3" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="66" rx="26" ry="22" fill="#6FB2FF" stroke="#1B3F8E" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="74" rx="16" ry="11" fill="#DDF0FF"/>' +
-        '<circle cx="38" cy="60" r="5" fill="#0B1E4A"/><circle cx="62" cy="60" r="5" fill="#0B1E4A"/>' +
-        '<circle cx="36.2" cy="58.2" r="1.9" fill="#7FF3FF"/><circle cx="60.2" cy="58.2" r="1.9" fill="#7FF3FF"/>' +
-        '<path d="M44 72 Q50 77 56 72" fill="none" stroke="#0B1E4A" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M26 78 C18 84 14 90 12 96 M74 78 C82 84 86 90 88 96" fill="none" stroke="#4C8FE8" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="84" cy="20" r="4" fill="#BFF0FF" stroke="#4C8FE8" stroke-width="1.4"/>' +
-        '<circle cx="14" cy="28" r="3" fill="#BFF0FF" stroke="#4C8FE8" stroke-width="1.4"/>' +
-        '<circle cx="90" cy="44" r="2.4" fill="#BFF0FF" stroke="#4C8FE8" stroke-width="1.4"/>' +
-        '<path d="M50 26 L52 32 L58 34 L52 36 L50 42 L48 36 L42 34 L48 32 Z" fill="#BFF0FF"/>' },
+    { id: 'water_01', no: 5, attr: 'water', name: '거북왕', rarity: '일반', desc: '등껍질에 커다란 물 대포 두 개를 단 거북 대장. 정확한 물 대포로 먼 곳의 목표도 맞힌다.',
+      img: 'mon_blastoise.jpg', sil: 'mon_blastoise_sil.png' },
+    { id: 'water_02', no: 6, attr: 'water', name: '갸라도스', rarity: '일반', desc: '긴 몸으로 바다를 가르는 물의 용. 무섭게 노려보지만 사실은 친구가 되고 싶은 다정한 성격이다.',
+      img: 'mon_gyarados.jpg', sil: 'mon_gyarados_sil.png' },
+    { id: 'water_03', no: 7, attr: 'water', name: '대짱이', rarity: '희귀', desc: '늪지대를 지키는 물과 땅의 대장. 두꺼운 팔로 큰 바위를 번쩍 들고 파도처럼 헤엄친다.',
+      img: 'mon_swampert.jpg', sil: 'mon_swampert_sil.png' },
+    { id: 'water_04', no: 8, attr: 'water', name: '개굴닌자', rarity: '전설', desc: '물 수리검을 던지는 닌자 개구리. 그림자처럼 빠르게 움직이며 거품 속에 몸을 숨긴다.',
+      img: 'mon_greninja.jpg', sil: 'mon_greninja_sil.png' },
 
     /* ── 🌿 풀 (Grass) ── */
-    { id: 'grass_01', no: 9, attr: 'grass', name: '새싹이', rarity: '일반', desc: '머리에 새싹을 틔운 다람쥐. 새싹이 자라면 기분이 아주 좋아진다.',
-      svg: '<ellipse cx="50" cy="90" rx="26" ry="6" fill="#3E6B2A" opacity=".16"/>' +
-        '<path d="M70 76 C92 74 98 50 86 34 C82 48 72 56 66 64 Z" fill="#C98A4B" stroke="#7A4E1E" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M86 40 C88 50 84 60 76 68" fill="none" stroke="#EDBE85" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M50 34 L50 22" stroke="#3E9B4F" stroke-width="3.5" stroke-linecap="round"/>' +
-        '<path d="M50 26 C40 24 34 18 32 10 C42 12 49 18 52 26 Z" fill="#8FE07A" stroke="#2F8B45" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<path d="M50 24 C58 18 68 16 76 18 C70 27 58 30 50 28 Z" fill="#5FCB5A" stroke="#2F8B45" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<ellipse cx="48" cy="58" rx="28" ry="26" fill="#D69A5E" stroke="#7A4E1E" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="16" ry="12" fill="#FFF0DA"/>' +
-        '<circle cx="37" cy="52" r="4.8" fill="#3B2008"/><circle cx="59" cy="52" r="4.8" fill="#3B2008"/>' +
-        '<circle cx="35.4" cy="50.3" r="1.8" fill="#FFFFFF"/><circle cx="57.4" cy="50.3" r="1.8" fill="#FFFFFF"/>' +
-        '<ellipse cx="49" cy="60" rx="3.4" ry="2.4" fill="#4A2A10"/>' +
-        '<path d="M49 62 Q45 67 41 64 M49 62 Q53 67 57 64" fill="none" stroke="#7A4E1E" stroke-width="2" stroke-linecap="round"/>' +
-        '<ellipse cx="26" cy="60" rx="4.6" ry="2.8" fill="#FF8FA8" opacity=".5"/><ellipse cx="70" cy="60" rx="4.6" ry="2.8" fill="#FF8FA8" opacity=".5"/>' +
-        '<ellipse cx="40" cy="80" rx="7" ry="4.5" fill="#B67B40" stroke="#7A4E1E" stroke-width="2"/>' +
-        '<ellipse cx="58" cy="80" rx="7" ry="4.5" fill="#B67B40" stroke="#7A4E1E" stroke-width="2"/>' },
-    { id: 'grass_02', no: 10, attr: 'grass', name: '잎사슴', rarity: '일반', desc: '잎사귀 뿔을 단 아기 사슴. 봄바람이 불면 뿔이 살랑살랑 흔들린다.',
-      svg: '<ellipse cx="50" cy="90" rx="28" ry="6" fill="#3E6B2A" opacity=".16"/>' +
-        '<path d="M34 34 C26 26 22 16 24 6 C32 12 38 22 40 32 Z" fill="#6FD06A" stroke="#2F8B45" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M66 34 C74 26 78 16 76 6 C68 12 62 22 60 32 Z" fill="#6FD06A" stroke="#2F8B45" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M24 18 C32 22 38 28 40 34 M76 18 C68 22 62 28 60 34" fill="none" stroke="#2F8B45" stroke-width="1.8" stroke-linecap="round"/>' +
-        '<ellipse cx="50" cy="58" rx="27" ry="25" fill="#C9E88F" stroke="#5A8A2E" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="16" ry="12" fill="#F7FFE4"/>' +
-        '<ellipse cx="26" cy="44" rx="8" ry="11" fill="#C9E88F" stroke="#5A8A2E" stroke-width="2.5" transform="rotate(-20 26 44)"/>' +
-        '<ellipse cx="74" cy="44" rx="8" ry="11" fill="#C9E88F" stroke="#5A8A2E" stroke-width="2.5" transform="rotate(20 74 44)"/>' +
-        '<circle cx="38" cy="56" r="4.8" fill="#2E3B12"/><circle cx="62" cy="56" r="4.8" fill="#2E3B12"/>' +
-        '<circle cx="36.4" cy="54.3" r="1.8" fill="#FFFFFF"/><circle cx="60.4" cy="54.3" r="1.8" fill="#FFFFFF"/>' +
-        '<ellipse cx="50" cy="64" rx="3.6" ry="2.6" fill="#4A5A1A"/>' +
-        '<path d="M50 66 Q46 71 42 68 M50 66 Q54 71 58 68" fill="none" stroke="#5A6A22" stroke-width="2" stroke-linecap="round"/>' +
-        '<circle cx="36" cy="40" r="2.6" fill="#FFF6C2"/><circle cx="64" cy="40" r="2.6" fill="#FFF6C2"/>' +
-        '<ellipse cx="30" cy="66" rx="4.4" ry="2.6" fill="#FF9C8A" opacity=".5"/><ellipse cx="70" cy="66" rx="4.4" ry="2.6" fill="#FF9C8A" opacity=".5"/>' },
-    { id: 'grass_03', no: 11, attr: 'grass', name: '덩굴곰', rarity: '희귀', desc: '온몸에 베리 덩굴을 감고 다니는 숲속 곰. 가을이면 등에 열매가 주렁주렁.',
-      svg: '<ellipse cx="50" cy="90" rx="30" ry="6" fill="#3E6B2A" opacity=".16"/>' +
-        '<circle cx="28" cy="32" r="10" fill="#7FA65A" stroke="#3E6B2A" stroke-width="2.5"/>' +
-        '<circle cx="72" cy="32" r="10" fill="#7FA65A" stroke="#3E6B2A" stroke-width="2.5"/>' +
-        '<circle cx="28" cy="32" r="5" fill="#C9E88F"/><circle cx="72" cy="32" r="5" fill="#C9E88F"/>' +
-        '<ellipse cx="50" cy="58" rx="30" ry="28" fill="#8FB860" stroke="#3E6B2A" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="18" ry="14" fill="#EAF7C8"/>' +
-        '<circle cx="38" cy="54" r="5" fill="#2E3B12"/><circle cx="62" cy="54" r="5" fill="#2E3B12"/>' +
-        '<circle cx="36.4" cy="52.2" r="1.8" fill="#FFFFFF"/><circle cx="60.4" cy="52.2" r="1.8" fill="#FFFFFF"/>' +
-        '<ellipse cx="50" cy="63" rx="4.4" ry="3.2" fill="#3E2E14"/>' +
-        '<path d="M50 66 Q46 71 42 68 M50 66 Q54 71 58 68" fill="none" stroke="#3E2E14" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M22 44 C16 56 20 70 30 78" fill="none" stroke="#2F8B45" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<circle cx="18" cy="54" r="3.2" fill="#E8456B"/><circle cx="22" cy="64" r="3.2" fill="#E8456B"/><circle cx="28" cy="74" r="3.2" fill="#E8456B"/>' +
-        '<path d="M78 44 C84 54 82 68 74 76" fill="none" stroke="#2F8B45" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<circle cx="82" cy="54" r="3.2" fill="#8B5CF6"/><circle cx="82" cy="64" r="3.2" fill="#8B5CF6"/>' +
-        '<ellipse cx="27" cy="66" rx="4.2" ry="2.6" fill="#FF9C8A" opacity=".45"/><ellipse cx="73" cy="66" rx="4.2" ry="2.6" fill="#FF9C8A" opacity=".45"/>' },
-    { id: 'grass_04', no: 12, attr: 'grass', name: '숲대왕', rarity: '전설', desc: '머리에 온 숲의 나뭇잎을 이고 있는 나무 용. 숲이 울창할수록 힘이 세진다.',
-      svg: '<ellipse cx="50" cy="92" rx="28" ry="5" fill="#3E6B2A" opacity=".2"/>' +
-        '<g fill="#4FB84A" stroke="#2A6B32" stroke-width="2.5" stroke-linejoin="round">' +
-          '<circle cx="28" cy="28" r="10"/><circle cx="50" cy="18" r="12"/><circle cx="72" cy="28" r="10"/><circle cx="40" cy="34" r="9"/><circle cx="60" cy="34" r="9"/>' +
-        '</g>' +
-        '<path d="M50 34 C60 44 60 56 52 64 C64 62 74 66 80 76 C68 78 58 80 50 86 C42 80 32 78 20 76 C26 66 36 62 48 64 C40 56 40 44 50 34 Z" fill="#7ACB6A" stroke="#2A6B32" stroke-width="3" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="68" rx="24" ry="20" fill="#A7E18C" stroke="#2A6B32" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="76" rx="14" ry="9" fill="#F0FFE0"/>' +
-        '<circle cx="40" cy="62" r="4.6" fill="#1E3A12"/><circle cx="60" cy="62" r="4.6" fill="#1E3A12"/>' +
-        '<circle cx="38.4" cy="60.4" r="1.7" fill="#FFF6A0"/><circle cx="58.4" cy="60.4" r="1.7" fill="#FFF6A0"/>' +
-        '<path d="M44 74 Q50 79 56 74" fill="none" stroke="#1E3A12" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M50 42 L52 48 L58 50 L52 52 L50 58 L48 52 L42 50 L48 48 Z" fill="#FFE066"/>' +
-        '<circle cx="22" cy="84" r="4" fill="#E8456B"/><circle cx="78" cy="84" r="4" fill="#E8456B"/>' },
+    { id: 'grass_01', no: 9, attr: 'grass', name: '이상해꽃', rarity: '일반', desc: '등에 커다란 꽃을 피운 숲의 수호자. 꽃에서 향긋한 향기가 퍼지면 주변이 평화로워진다.',
+      img: 'mon_venusaur.jpg', sil: 'mon_venusaur_sil.png' },
+    { id: 'grass_02', no: 10, attr: 'grass', name: '나무킹', rarity: '일반', desc: '잎사귀처럼 날카로운 팔을 가진 숲의 검객. 나뭇가지 사이를 순식간에 뛰어다니며 잎 칼날을 휘두른다.',
+      img: 'mon_sceptile.jpg', sil: 'mon_sceptile_sil.png' },
+    { id: 'grass_03', no: 11, attr: 'grass', name: '토대부기', rarity: '희귀', desc: '등껍질 위에 작은 나무와 풀이 자라는 대지 거북. 묵직한 발걸음으로 대지를 울린다.',
+      img: 'mon_torterra.jpg', sil: 'mon_torterra_sil.png' },
+    { id: 'grass_04', no: 12, attr: 'grass', name: '고릴타', rarity: '전설', desc: '나무 북을 콩콩 두드려 숲의 리듬을 만드는 북 고릴라. 북소리에 맞춰 풀과 꽃이 신나게 자란다.',
+      img: 'mon_rillaboom.jpg', sil: 'mon_rillaboom_sil.png' },
 
     /* ── ⚡ 전기 (Electric) ── */
-    { id: 'electric_01', no: 13, attr: 'electric', name: '찌릿이', rarity: '일반', desc: '이마에 번개 무늬가 있는 아기 고양이. 놀라면 온몸에서 찌릿찌릿 정전기가 튄다.',
-      svg: '<ellipse cx="50" cy="90" rx="26" ry="6" fill="#8A6A12" opacity=".14"/>' +
-        '<path d="M28 34 L22 10 L42 28 Z" fill="#FFE066" stroke="#A87A0E" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M72 34 L78 10 L58 28 Z" fill="#FFE066" stroke="#A87A0E" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M28 32 L25 19 L36 28 Z" fill="#FFF6C2"/><path d="M72 32 L75 19 L64 28 Z" fill="#FFF6C2"/>' +
-        '<ellipse cx="50" cy="58" rx="28" ry="26" fill="#FFF3B0" stroke="#A87A0E" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="16" ry="12" fill="#FFFFFF"/>' +
-        '<path d="M58 36 L50 48 H58 L52 60 L66 46 H58 L64 36 Z" fill="#FFB21E" stroke="#A87A0E" stroke-width="2" stroke-linejoin="round"/>' +
-        '<circle cx="36" cy="56" r="4.8" fill="#3B2A08"/><circle cx="62" cy="56" r="4.8" fill="#3B2A08"/>' +
-        '<circle cx="34.4" cy="54.3" r="1.8" fill="#FFFFFF"/><circle cx="60.4" cy="54.3" r="1.8" fill="#FFFFFF"/>' +
-        '<path d="M46 63 Q50 67 54 63" fill="none" stroke="#7A5A0A" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<path d="M20 58 L12 54 M20 62 L11 62 M80 58 L88 54 M80 62 L89 62" stroke="#FFB21E" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<path d="M80 78 C90 72 94 62 90 52 C86 60 80 66 76 70 Z" fill="#FFE066" stroke="#A87A0E" stroke-width="2.4" stroke-linejoin="round"/>' },
-    { id: 'electric_02', no: 14, attr: 'electric', name: '번개부엉', rarity: '일반', desc: '눈이 반짝이는 노란 부엉이. 밤하늘을 날며 천둥이 칠 때 신이 난다.',
-      svg: '<ellipse cx="50" cy="90" rx="26" ry="6" fill="#8A6A12" opacity=".14"/>' +
-        '<path d="M28 30 L30 14 L44 26 Z" fill="#C99A1A" stroke="#6B4E08" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M72 30 L70 14 L56 26 Z" fill="#C99A1A" stroke="#6B4E08" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="58" rx="29" ry="28" fill="#FFD84A" stroke="#6B4E08" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="18" ry="14" fill="#FFF6C8"/>' +
-        '<circle cx="36" cy="52" r="9" fill="#FFFFFF" stroke="#6B4E08" stroke-width="2.2"/>' +
-        '<circle cx="64" cy="52" r="9" fill="#FFFFFF" stroke="#6B4E08" stroke-width="2.2"/>' +
-        '<circle cx="36" cy="52" r="4.6" fill="#2B1C04"/><circle cx="64" cy="52" r="4.6" fill="#2B1C04"/>' +
-        '<circle cx="34.4" cy="50.4" r="1.7" fill="#FFFFFF"/><circle cx="62.4" cy="50.4" r="1.7" fill="#FFFFFF"/>' +
-        '<path d="M50 56 L44 64 H56 Z" fill="#FF8A1E" stroke="#A85A0A" stroke-width="2" stroke-linejoin="round"/>' +
-        '<path d="M60 24 L48 36 H58 L50 48" fill="none" stroke="#FF8A1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M26 58 C18 60 14 66 12 72 M74 58 C82 60 86 66 88 72" fill="none" stroke="#C99A1A" stroke-width="4" stroke-linecap="round"/>' +
-        '<ellipse cx="26" cy="66" rx="4.4" ry="2.8" fill="#FF8FA8" opacity=".5"/><ellipse cx="74" cy="66" rx="4.4" ry="2.8" fill="#FF8FA8" opacity=".5"/>' },
-    { id: 'electric_03', no: 15, attr: 'electric', name: '스파크', rarity: '희귀', desc: '번개 목걸이를 두른 강아지. 신 나면 꼬리가 번개처럼 반짝이며 흔들린다.',
-      svg: '<ellipse cx="50" cy="90" rx="26" ry="6" fill="#8A6A12" opacity=".14"/>' +
-        '<ellipse cx="30" cy="36" rx="9" ry="14" fill="#E8B21B" stroke="#6B4E08" stroke-width="2.5" transform="rotate(-20 30 36)"/>' +
-        '<ellipse cx="70" cy="36" rx="9" ry="14" fill="#E8B21B" stroke="#6B4E08" stroke-width="2.5" transform="rotate(20 70 36)"/>' +
-        '<ellipse cx="50" cy="58" rx="29" ry="27" fill="#FFE066" stroke="#6B4E08" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="70" rx="17" ry="12" fill="#FFFBE0"/>' +
-        '<circle cx="37" cy="54" r="4.8" fill="#2B1C04"/><circle cx="63" cy="54" r="4.8" fill="#2B1C04"/>' +
-        '<circle cx="35.4" cy="52.3" r="1.8" fill="#FFFFFF"/><circle cx="61.4" cy="52.3" r="1.8" fill="#FFFFFF"/>' +
-        '<ellipse cx="50" cy="63" rx="4.4" ry="3.2" fill="#2B1C04"/>' +
-        '<path d="M50 66 Q46 71 42 68 M50 66 Q54 71 58 68" fill="none" stroke="#6B4E08" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M34 78 Q50 86 66 78" fill="none" stroke="#FF8A1E" stroke-width="4" stroke-linecap="round"/>' +
-        '<path d="M46 80 L52 84 L48 87 L54 91" fill="none" stroke="#FF8A1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M78 72 L90 64 L84 76 L92 80 L78 82 Z" fill="#FFE066" stroke="#6B4E08" stroke-width="2.2" stroke-linejoin="round"/>' },
-    { id: 'electric_04', no: 16, attr: 'electric', name: '천둥왕', rarity: '전설', desc: '날개를 펼치면 천둥이 울리는 황금 수리. 먹구름 위를 누비며 번개를 부른다.',
-      svg: '<ellipse cx="50" cy="92" rx="28" ry="5" fill="#8A6A12" opacity=".16"/>' +
-        '<path d="M50 14 L54 24 L64 22 L58 32 L68 40 L56 42 L58 54 L50 46 L42 54 L44 42 L32 40 L42 32 L36 22 L46 24 Z" fill="#FFD23F" stroke="#8A6208" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M22 46 C10 44 6 56 12 64 C20 60 24 54 26 48 Z" fill="#FFE066" stroke="#8A6208" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M78 46 C90 44 94 56 88 64 C80 60 76 54 74 48 Z" fill="#FFE066" stroke="#8A6208" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="62" rx="24" ry="24" fill="#FFF0A8" stroke="#8A6208" stroke-width="3"/>' +
-        '<circle cx="40" cy="56" r="4.8" fill="#2B1C04"/><circle cx="60" cy="56" r="4.8" fill="#2B1C04"/>' +
-        '<circle cx="38.4" cy="54.4" r="1.7" fill="#FFFFFF"/><circle cx="58.4" cy="54.4" r="1.7" fill="#FFFFFF"/>' +
-        '<path d="M50 60 L43 68 Q50 74 57 68 Z" fill="#FF8A1E" stroke="#A85A0A" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<path d="M30 42 L34 50 M70 42 L66 50" stroke="#FFB21E" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M78 76 C88 80 94 88 94 94" fill="none" stroke="#FFB21E" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M22 76 C12 80 6 88 6 94" fill="none" stroke="#FFB21E" stroke-width="2.6" stroke-linecap="round"/>' },
+    { id: 'electric_01', no: 13, attr: 'electric', name: '라이츄', rarity: '일반', desc: '긴 꼬리로 전기를 모으는 번개 쥐. 볼에서 튀어나오는 반짝이는 전기로 주변을 환하게 밝힌다.',
+      img: 'mon_raichu.jpg', sil: 'mon_raichu_sil.png' },
+    { id: 'electric_02', no: 14, attr: 'electric', name: '전룡', rarity: '일반', desc: '꼬리 끝에 빛나는 등불을 단 전기 양. 어두운 밤 길을 비추는 등대 역할을 한다.',
+      img: 'mon_ampharos.jpg', sil: 'mon_ampharos_sil.png' },
+    { id: 'electric_03', no: 15, attr: 'electric', name: '렌트라', rarity: '희귀', desc: 'X자로 빛나는 눈을 가진 번개 사자. 앞을 막는 것은 무엇이든 번개로 뚫고 지나간다.',
+      img: 'mon_luxray.jpg', sil: 'mon_luxray_sil.png' },
+    { id: 'electric_04', no: 16, attr: 'electric', name: '에레키블', rarity: '전설', desc: '온몸에 번개가 흐르는 전기 괴수. 양팔을 크게 휘두르면 천둥소리가 울린다.',
+      img: 'mon_electivire.jpg', sil: 'mon_electivire_sil.png' },
 
-    /* ── 🌟 빛 (Light) ── */
-    { id: 'light_01', no: 17, attr: 'light', name: '반디', rarity: '일반', desc: '배에서 은은한 노란 빛이 나는 반딧불이. 어두운 길을 환하게 밝혀 준다.',
-      svg: '<ellipse cx="50" cy="90" rx="24" ry="6" fill="#6A5A12" opacity=".14"/>' +
-        '<circle cx="50" cy="78" r="15" fill="#FFF28A" opacity=".45"/>' +
-        '<ellipse cx="36" cy="44" rx="12" ry="16" fill="#D8F0FF" stroke="#5A8AC0" stroke-width="2.5" transform="rotate(-25 36 44)"/>' +
-        '<ellipse cx="64" cy="44" rx="12" ry="16" fill="#D8F0FF" stroke="#5A8AC0" stroke-width="2.5" transform="rotate(25 64 44)"/>' +
-        '<circle cx="50" cy="46" r="22" fill="#8A6BDB" stroke="#3E2A8A" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="56" rx="13" ry="10" fill="#F6F0FF"/>' +
-        '<ellipse cx="50" cy="80" rx="15" ry="13" fill="#FFE84A" stroke="#A88A0E" stroke-width="2.5"/>' +
-        '<path d="M42 76 Q50 82 58 76 M43 84 Q50 89 57 84" fill="none" stroke="#FFF7C2" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<circle cx="43" cy="42" r="4" fill="#1E1240"/><circle cx="57" cy="42" r="4" fill="#1E1240"/>' +
-        '<circle cx="41.6" cy="40.6" r="1.5" fill="#FFFFFF"/><circle cx="55.6" cy="40.6" r="1.5" fill="#FFFFFF"/>' +
-        '<path d="M44 28 C40 20 36 16 32 12 M56 28 C60 20 64 16 68 12" fill="none" stroke="#3E2A8A" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<circle cx="32" cy="12" r="3" fill="#FFE84A" stroke="#A88A0E" stroke-width="1.5"/><circle cx="68" cy="12" r="3" fill="#FFE84A" stroke="#A88A0E" stroke-width="1.5"/>' +
-        '<path d="M14 30 L16 35 L21 37 L16 39 L14 44 L12 39 L7 37 L12 35 Z" fill="#FFF28A"/>' +
-        '<path d="M86 34 L88 38 L92 40 L88 42 L86 46 L84 42 L80 40 L84 38 Z" fill="#FFF28A"/>' },
-    { id: 'light_02', no: 18, attr: 'light', name: '무지개', rarity: '일반', desc: '구름처럼 폭신한 무지개 양. 무지개 뿔을 만지면 기분이 몽글몽글해진다.',
-      svg: '<ellipse cx="50" cy="90" rx="28" ry="6" fill="#6A5A12" opacity=".14"/>' +
-        '<g fill="#FFFFFF" stroke="#8A9AC0" stroke-width="2.5">' +
-          '<circle cx="30" cy="42" r="12"/><circle cx="46" cy="32" r="13"/><circle cx="64" cy="34" r="12"/><circle cx="74" cy="48" r="11"/><circle cx="24" cy="56" r="11"/><circle cx="36" cy="66" r="11"/><circle cx="64" cy="66" r="11"/>' +
-        '</g>' +
-        '<path d="M30 34 C22 26 22 16 30 12 C32 20 34 26 38 32" fill="#FF8FA8" stroke="#C94A6C" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<path d="M70 34 C78 26 78 16 70 12 C68 20 66 26 62 32" fill="#7FD8FF" stroke="#3E8AC0" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="56" rx="22" ry="20" fill="#FFF6E8" stroke="#8A9AC0" stroke-width="2.5"/>' +
-        '<circle cx="41" cy="54" r="4.4" fill="#3B2A20"/><circle cx="59" cy="54" r="4.4" fill="#3B2A20"/>' +
-        '<circle cx="39.6" cy="52.5" r="1.6" fill="#FFFFFF"/><circle cx="57.6" cy="52.5" r="1.6" fill="#FFFFFF"/>' +
-        '<ellipse cx="50" cy="62" rx="3.4" ry="2.4" fill="#C98A8A"/>' +
-        '<path d="M50 64 Q46 68 42 66 M50 64 Q54 68 58 66" fill="none" stroke="#8A6A6A" stroke-width="2" stroke-linecap="round"/>' +
-        '<ellipse cx="33" cy="62" rx="4.4" ry="2.8" fill="#FF9BB8" opacity=".6"/><ellipse cx="67" cy="62" rx="4.4" ry="2.8" fill="#FF9BB8" opacity=".6"/>' +
-        '<path d="M12 74 Q22 68 32 74 T52 74 T72 74 T92 74" fill="none" stroke="#FFB03A" stroke-width="3" stroke-linecap="round" opacity=".8"/>' },
-    { id: 'light_03', no: 19, attr: 'light', name: '햇살', rarity: '희귀', desc: '머리 위에 햇살 고리를 띤 천사 토끼. 토끼풀처럼 폴짝 뛰면 햇빛이 따라온다.',
-      svg: '<ellipse cx="50" cy="90" rx="26" ry="6" fill="#6A5A12" opacity=".14"/>' +
-        '<ellipse cx="50" cy="14" rx="16" ry="5" fill="none" stroke="#FFD23F" stroke-width="3.5"/>' +
-        '<path d="M38 34 C28 22 28 8 38 8 C46 14 46 26 44 36 Z" fill="#FFFFFF" stroke="#9A8AC0" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M62 34 C72 22 72 8 62 8 C54 14 54 26 56 36 Z" fill="#FFFFFF" stroke="#9A8AC0" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M37 30 C32 22 32 14 37 12 C41 16 41 24 40 31 Z" fill="#FFC2D8"/>' +
-        '<path d="M63 30 C68 22 68 14 63 12 C59 16 59 24 60 31 Z" fill="#FFC2D8"/>' +
-        '<path d="M22 56 C12 50 8 40 10 30 C18 36 24 44 26 52 Z" fill="#FFF6C8" stroke="#C9A83A" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<path d="M78 56 C88 50 92 40 90 30 C82 36 76 44 74 52 Z" fill="#FFF6C8" stroke="#C9A83A" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="58" rx="27" ry="26" fill="#FFFFFF" stroke="#9A8AC0" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="68" rx="15" ry="11" fill="#FFF6E8"/>' +
-        '<circle cx="38" cy="54" r="4.8" fill="#3B2A35"/><circle cx="62" cy="54" r="4.8" fill="#3B2A35"/>' +
-        '<circle cx="36.4" cy="52.3" r="1.8" fill="#FFFFFF"/><circle cx="60.4" cy="52.3" r="1.8" fill="#FFFFFF"/>' +
-        '<ellipse cx="50" cy="62" rx="3" ry="2.2" fill="#FF8FA8"/>' +
-        '<path d="M50 64 Q47 68 44 66 M50 64 Q53 68 56 66" fill="none" stroke="#9A7A8A" stroke-width="2" stroke-linecap="round"/>' +
-        '<ellipse cx="31" cy="62" rx="4.6" ry="2.8" fill="#FFB8C8" opacity=".6"/><ellipse cx="69" cy="62" rx="4.6" ry="2.8" fill="#FFB8C8" opacity=".6"/>' +
-        '<path d="M16 22 L18 27 L23 29 L18 31 L16 36 L14 31 L9 29 L14 27 Z" fill="#FFD23F"/>' +
-        '<path d="M84 20 L86 25 L91 27 L86 29 L84 34 L82 29 L77 27 L82 25 Z" fill="#FFD23F"/>' },
-    { id: 'light_04', no: 20, attr: 'light', name: '별빛룡', rarity: '전설', desc: '이마에 반짝이는 별을 단 보라빛 수호룡. 밤하늘에 별이 쏟아질 때 모습을 드러낸다.',
-      svg: '<ellipse cx="50" cy="92" rx="28" ry="5" fill="#4A3A8A" opacity=".16"/>' +
-        '<path d="M20 44 C10 34 8 20 14 10 C22 20 28 30 30 42 Z" fill="#8F7BFF" stroke="#3E2A8A" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<path d="M80 44 C90 34 92 20 86 10 C78 20 72 30 70 42 Z" fill="#8F7BFF" stroke="#3E2A8A" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<circle cx="50" cy="10" r="7" fill="#FFE066" stroke="#B88A0E" stroke-width="2.5"/>' +
-        '<path d="M50 16 L53 24 L62 24 L55 30 L57 38 L50 33 L43 38 L45 30 L38 24 L47 24 Z" fill="#FFE066" stroke="#B88A0E" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<ellipse cx="50" cy="62" rx="27" ry="25" fill="#B49CFF" stroke="#3E2A8A" stroke-width="3"/>' +
-        '<ellipse cx="50" cy="72" rx="16" ry="11" fill="#F0EAFF"/>' +
-        '<circle cx="39" cy="58" r="4.8" fill="#1B114A"/><circle cx="61" cy="58" r="4.8" fill="#1B114A"/>' +
-        '<circle cx="37.4" cy="56.3" r="1.8" fill="#FFE066"/><circle cx="59.4" cy="56.3" r="1.8" fill="#FFE066"/>' +
-        '<path d="M44 70 Q50 75 56 70" fill="none" stroke="#1B114A" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M28 80 C22 86 18 92 16 96 M72 80 C78 86 82 92 84 96" fill="none" stroke="#8F7BFF" stroke-width="4" stroke-linecap="round"/>' +
-        '<path d="M22 58 L24 62 L28 64 L24 66 L22 70 L20 66 L16 64 L20 62 Z" fill="#FFE066"/>' +
-        '<path d="M78 54 L80 58 L84 60 L80 62 L78 66 L76 62 L72 60 L76 58 Z" fill="#FFE066"/>' +
-        '<circle cx="12" cy="24" r="2.4" fill="#FFE066"/><circle cx="88" cy="26" r="2.4" fill="#FFE066"/>' }
+    /* ── 🐉 드래곤 (Dragon) ── */
+    { id: 'dragon_01', no: 17, attr: 'dragon', name: '망나뇽', rarity: '일반', desc: '구름 위를 유유히 나는 다정한 용. 바다에서 길 잃은 배를 만나면 집까지 데려다 준다.',
+      img: 'mon_dragonite.jpg', sil: 'mon_dragonite_sil.png' },
+    { id: 'dragon_02', no: 18, attr: 'dragon', name: '보만다', rarity: '일반', desc: '초승달처럼 큰 날개로 하늘을 가르는 용. 하늘 높이 날아오르면 모두가 고개를 들어 올려다본다.',
+      img: 'mon_salamence.jpg', sil: 'mon_salamence_sil.png' },
+    { id: 'dragon_03', no: 19, attr: 'dragon', name: '한카리아스', rarity: '희귀', desc: '땅속을 헤엄치듯 파고드는 상어 용. 등에 돋은 날개로 하늘도 빠르게 날아오른다.',
+      img: 'mon_garchomp.jpg', sil: 'mon_garchomp_sil.png' },
+    { id: 'dragon_04', no: 20, attr: 'dragon', name: '삼삼드래', rarity: '전설', desc: '세 개의 머리를 가진 용. 세 머리가 번갈아 울부짖으면 주변이 순식간에 어두워진다.',
+      img: 'mon_hydreigon.jpg', sil: 'mon_hydreigon_sil.png' }
   ];
   const MONSTER_MAP = {};
   MONSTERS.forEach(function(m){ MONSTER_MAP[m.id] = m; });
 
   /* ── ⭐ 스페셜 몬스터 13종 — 매주 토요일 스페셜 퀴즈로 1마리씩 획득 ── */
   const SPECIAL_MONSTERS = [
-    { id: 'sp_01', no: 'S01', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.jpg', sil: 'special_rayquaza_sil.png' },
-    { id: 'sp_02', no: 'S02', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '바다의 스페셜 전설 몬스터.', img: 'special_kyogre.jpg', sil: 'special_kyogre_sil.png' },
-    { id: 'sp_03', no: 'S03', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '대지의 스페셜 전설 몬스터.', img: 'special_groudon.jpg', sil: 'special_groudon_sil.png' },
-    { id: 'sp_04', no: 'S04', attr: 'special', name: '라이코', rarity: '스페셜', desc: '번개의 스페셜 전설 몬스터.', img: 'special_raikou.jpg', sil: 'special_raikou_sil.png' },
+    /* ── 1세대 (관동) ── */
+    { id: 'sp_11', no: 'S01', attr: 'special', name: '프리져', rarity: '스페셜', desc: '얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.jpg', sil: 'special_articuno_sil.png' },
+    { id: 'sp_07', no: 'S02', attr: 'special', name: '썬더', rarity: '스페셜', desc: '번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.jpg', sil: 'special_zapdos_sil.png' },
+    { id: 'sp_09', no: 'S03', attr: 'special', name: '파이어', rarity: '스페셜', desc: '불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.jpg', sil: 'special_moltres_sil.png' },
+    { id: 'sp_08', no: 'S04', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.jpg', sil: 'special_mewtwo_sil.png' },
     { id: 'sp_05', no: 'S05', attr: 'special', name: '뮤', rarity: '스페셜', desc: '신비의 스페셜 전설 몬스터.', img: 'special_mew.jpg', sil: 'special_mew_sil.png' },
-    { id: 'sp_06', no: 'S06', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '북풍의 스페셜 전설 몬스터.', img: 'special_suicune.jpg', sil: 'special_suicune_sil.png' },
-    { id: 'sp_07', no: 'S07', attr: 'special', name: '썬더', rarity: '스페셜', desc: '번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.jpg', sil: 'special_zapdos_sil.png' },
-    { id: 'sp_08', no: 'S08', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.jpg', sil: 'special_mewtwo_sil.png' },
-    { id: 'sp_09', no: 'S09', attr: 'special', name: '파이어', rarity: '스페셜', desc: '불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.jpg', sil: 'special_moltres_sil.png' },
-    { id: 'sp_10', no: 'S10', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '화염의 스페셜 전설 몬스터.', img: 'special_entei.jpg', sil: 'special_entei_sil.png' },
-    { id: 'sp_11', no: 'S11', attr: 'special', name: '프리져', rarity: '스페셜', desc: '얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.jpg', sil: 'special_articuno_sil.png' },
-    { id: 'sp_12', no: 'S12', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.jpg', sil: 'special_hooh_sil.png' },
-    { id: 'sp_13', no: 'S13', attr: 'special', name: '루기아', rarity: '스페셜', desc: '바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.jpg', sil: 'special_lugia_sil.png' }
+    /* ── 2세대 (성도) ── */
+    { id: 'sp_04', no: 'S06', attr: 'special', name: '라이코', rarity: '스페셜', desc: '번개의 스페셜 전설 몬스터.', img: 'special_raikou.jpg', sil: 'special_raikou_sil.png' },
+    { id: 'sp_10', no: 'S07', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '화염의 스페셜 전설 몬스터.', img: 'special_entei.jpg', sil: 'special_entei_sil.png' },
+    { id: 'sp_06', no: 'S08', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '북풍의 스페셜 전설 몬스터.', img: 'special_suicune.jpg', sil: 'special_suicune_sil.png' },
+    { id: 'sp_13', no: 'S09', attr: 'special', name: '루기아', rarity: '스페셜', desc: '바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.jpg', sil: 'special_lugia_sil.png' },
+    { id: 'sp_12', no: 'S10', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.jpg', sil: 'special_hooh_sil.png' },
+    /* ── 3세대 (호연) ── */
+    { id: 'sp_02', no: 'S11', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '바다의 스페셜 전설 몬스터.', img: 'special_kyogre.jpg', sil: 'special_kyogre_sil.png' },
+    { id: 'sp_03', no: 'S12', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '대지의 스페셜 전설 몬스터.', img: 'special_groudon.jpg', sil: 'special_groudon_sil.png' },
+    { id: 'sp_01', no: 'S13', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.jpg', sil: 'special_rayquaza_sil.png' }
   ];
   const SPECIAL_MONSTER_MAP = {};
   SPECIAL_MONSTERS.forEach(function(m){ SPECIAL_MONSTER_MAP[m.id] = m; MONSTER_MAP[m.id] = m; });
@@ -2894,6 +2660,11 @@ button.dex-mon:active{transform:scale(.97);}
     return true;
   }
 
+  /* 몬스터 ID 정규화: 예전 leaf_01~04 → grass_01~04, light_01~04 → dragon_01~04 */
+  function normMonsterId(raw){
+    return String(raw == null ? '' : raw).trim().replace(/^leaf_/, 'grass_').replace(/^light_/, 'dragon_');
+  }
+
   /* 회차의 퀴즈 기록을 한 형태로: quiz: { solved, monsterId, question, answer } 또는 caughtMonsterId */
   function normalizeQuiz(obj){
     if (!obj || typeof obj !== 'object') return null;
@@ -2906,7 +2677,7 @@ button.dex-mon:active{transform:scale(.97);}
     if (q){
       solved = (q.solved === false || q.passed === false || q.correct === false) ? false : true;
       var rawMid = q.monsterId != null ? q.monsterId : (q.caughtMonsterId != null ? q.caughtMonsterId : (q.rewardId != null ? q.rewardId : ''));
-      if (String(rawMid).trim()) mid = String(rawMid).trim().replace(/^leaf_/, 'grass_');
+      if (String(rawMid).trim()) mid = normMonsterId(rawMid);
       question = q.question != null ? String(q.question) : '';
       answer = q.answer != null ? String(q.answer) : '';
     }
@@ -2917,7 +2688,7 @@ button.dex-mon:active{transform:scale(.97);}
     if (!q) return null;
     if (q.solved === false || q.passed === false || q.correct === false) return { solved: false, monsterId: '', question: q.question || '', answer: q.answer || '' };
     var rawMid = q.monsterId || q.caughtMonsterId || q.rewardId || '';
-    var normMid = rawMid ? String(rawMid).trim().replace(/^leaf_/, 'grass_') : '';
+    var normMid = rawMid ? normMonsterId(rawMid) : '';
     const mid = normMid && MONSTER_MAP[normMid] ? normMid : '';
     return { solved: !!mid, monsterId: mid, question: q.question || '', answer: q.answer || '' };
   }
@@ -2941,6 +2712,7 @@ button.dex-mon:active{transform:scale(.97);}
     let sampleIdx = 0;
     const counts = {};
     function add(id, s, q, isSample){
+      id = normMonsterId(id);
       if (!MONSTER_MAP[id]) return;
       if (!counts[id]) counts[id] = { count: 0, first: s, last: s, question: '', answer: '', sample: isSample };
       const c = counts[id];
@@ -3907,7 +3679,7 @@ button.dex-mon:active{transform:scale(.97);}
     if (!e.owned){
       return '<div class="dex-mon is-locked" data-monster-id="' + m.id + '" data-attr="' + m.attr + '" data-stars="0" aria-label="#' + pad3(m.no) + ' ' + esc(at.name) + ' 속성 미발견 몬스터">' +
         '<span class="dm-no">#' + pad3(m.no) + '</span>' +
-        '<span class="dm-art dm-silhouette">' + monsterSvg(m) + '</span>' +
+        '<span class="dm-art dm-photo dm-silhouette"><img src="' + esc(m.sil) + '" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;"></span>' +
         '<span class="dm-name">???</span>' +
         '<span class="dm-next">미발견</span>' +
         '</div>';
@@ -3916,7 +3688,7 @@ button.dex-mon:active{transform:scale(.97);}
     const ariaTail = e.stars >= DEX_STAR_MAX ? '최고 성급' : nextTxt;
     return '<button type="button" class="dex-mon is-owned' + (selectedId === m.id ? ' is-selected' : '') + '" data-monster-id="' + m.id + '" data-monster-open="' + m.id + '" data-attr="' + m.attr + '" data-stars="' + e.stars + '" data-count="' + e.count + '" data-rarity="' + esc(m.rarity) + '" aria-label="#' + pad3(m.no) + ' ' + esc(m.name) + ', ' + e.stars + '성, ' + e.count + '마리 획득, ' + ariaTail + '">' +
       '<span class="dm-no">#' + pad3(m.no) + '</span>' +
-      '<span class="dm-art">' + monsterSvg(m) + '</span>' +
+      '<span class="dm-art dm-photo">' + monsterArt(m) + '</span>' +
       '<span class="dm-name">' + esc(m.name) + '</span>' +
       '<span class="dm-stars" aria-label="' + e.stars + '성">' + stars + '</span>' +
       '<span class="dm-next">' + nextTxt + '</span>' +
@@ -3996,6 +3768,7 @@ button.dex-mon:active{transform:scale(.97);}
       if (sel){
         const m = sel.monster, at = MONSTER_ATTR_MAP[m.attr];
         det.push('<div class="dex-detail" id="dexDetailCard">');
+        det.push('<div class="dx-photo">' + monsterArt(m) + '</div>');
         det.push('<div class="dx-title">#' + pad3(m.no) + ' ' + esc(m.name) + ' · ' + at.emoji + ' ' + esc(at.name) + ' · ' + esc(m.rarity) + '</div>');
         det.push('<p class="dx-desc">' + esc(m.desc) + '</p>');
         det.push('<p class="dx-meta">도감 경험치 ' + sel.count + ' · ' + sel.stars + '성 ' + starText(sel.stars) + (sel.stars >= DEX_STAR_MAX ? ' (최고 성급!)' : ' · 다음 성급까지 ' + sel.toNext + '마리') + '</p>');

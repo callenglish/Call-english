@@ -45,11 +45,24 @@
 - 6종(`🐦 하늘새 · 🔥 불꽃새 · 💧 물결새 · ⚡ 번개새 · 🌿 숲속새 · 🌟 별빛새`)을 2열(넓은 화면 3열) 카드로 보여 줍니다. 각 카드에는 전설 왕관새 일러스트 · 이름 · 짧은 설명 · 상태 배지(`키우는 중` / `보유 중` / `미보유`)가 붙습니다.
 - 읽기 전용 조회라 `&lock=1` 어머님 링크에서도 그대로 펼쳐 볼 수 있습니다.
 
+## 📖 일반 몬스터 20종 (5속성 × 4종)
+
+- 속성: `🔥 불` · `💧 물` · `🌿 풀` · `⚡ 전기` · `🐉 드래곤` (예전 `빛` 속성이 `드래곤`으로 바뀌었습니다. 예전 `light_01`~`light_04` ID는 `dragon_01`~`dragon_04`로 자동 변환되고, `leaf_01`~`leaf_04`는 `grass_01`~`grass_04`로 변환됩니다.)
+- 각 몬스터는 `mon_<영문이름>.jpg`(색 그림, 512×512)와 `mon_<영문이름>_sil.png`(미획득 슬레이트 실루엣, 512×512) 두 파일을 씁니다. 미획득은 실루엣 + `???` + `미발견`, 획득하면 컬러 그림 + 이름 + ★ 등급이 표시됩니다.
+  - 불: `fire_01` 리자몽 `mon_charizard` · `fire_02` 윈디 `mon_arcanine` · `fire_03` 번치코 `mon_blaziken` · `fire_04` 초염몽 `mon_infernape`
+  - 물: `water_01` 거북왕 `mon_blastoise` · `water_02` 갸라도스 `mon_gyarados` · `water_03` 대짱이 `mon_swampert` · `water_04` 개굴닌자 `mon_greninja`
+  - 풀: `grass_01` 이상해꽃 `mon_venusaur` · `grass_02` 나무킹 `mon_sceptile` · `grass_03` 토대부기 `mon_torterra` · `grass_04` 고릴타 `mon_rillaboom`
+  - 전기: `electric_01` 라이츄 `mon_raichu` · `electric_02` 전룡 `mon_ampharos` · `electric_03` 렌트라 `mon_luxray` · `electric_04` 에레키블 `mon_electivire`
+  - 드래곤: `dragon_01` 망나뇽 `mon_dragonite` · `dragon_02` 보만다 `mon_salamence` · `dragon_03` 한카리아스 `mon_garchomp` · `dragon_04` 삼삼드래 `mon_hydreigon`
+- 회차 `quiz`의 `monsterId` / `rewardId` / `caughtMonsterId`에 위 ID를 넣고 통과하면(`solved`/`passed`/`correct`가 `false`가 아님) 그 회차가 도감에 등록됩니다.
+
 ## ⭐ 스페셜 몬스터 13종 (매주 토요일 스페셜 퀴즈)
 
-- 몬스터 도감의 `⭐ 스페셜` 탭에 13종(`sp_01`~`sp_13`, `#S01`~`#S13`)이 있습니다. 서현이가 직접 그린 손그림으로 `special_<영문이름>.jpg`(색 그림, 512×512)와 `special_<영문이름>_sil.png`(미획득 실루엣) 두 파일을 씁니다.
-  - `sp_01` 레쿠쟈 `special_rayquaza` · `sp_02` 가이오가 `special_kyogre` · `sp_03` 그란돈 `special_groudon` · `sp_04` 라이코 `special_raikou` · `sp_05` 뮤 `special_mew` · `sp_06` 스이쿤 `special_suicune` · `sp_07` 썬더 `special_zapdos` · `sp_08` 뮤츠 `special_mewtwo` · `sp_09` 파이어 `special_moltres` · `sp_10` 앤테이 `special_entei` · `sp_11` 프리져 `special_articuno` · `sp_12` 칠색조 `special_hooh` · `sp_13` 루기아 `special_lugia`
-- 미획득 상태는 슬레이트색 실루엣 + `???` + `토요일 스페셜 퀴즈로 획득` 안내로 보이고, 회차 `quiz`에 `monsterId` / `rewardId` / `caughtMonsterId` 중 하나로 `sp_01`~`sp_13`을 넣고 통과하면(`solved`/`passed`/`correct`가 `false`가 아님) 그 회차의 완료와 함께 컬러 그림과 이름이 열립니다. 예: `"quiz": { "question": "…", "answer": "…", "passed": true, "monsterId": "sp_04" }`
+- 몬스터 도감의 `⭐ 스페셜` 탭에 13종이 **세대별 전국도감 순(1세대 → 2세대 → 3세대)**으로 표시됩니다. 내부 ID(`sp_01`~`sp_13`)는 기존과 같고 표시 번호(`#S01`~`#S13`)만 세대 순으로 다시 매겼습니다. `special_<영문이름>.jpg`(색 그림, 512×512)와 `special_<영문이름>_sil.png`(미획득 실루엣) 두 파일을 씁니다.
+  - 1세대: `#S01` 프리져 `sp_11` `special_articuno` · `#S02` 썬더 `sp_07` `special_zapdos` · `#S03` 파이어 `sp_09` `special_moltres` · `#S04` 뮤츠 `sp_08` `special_mewtwo` · `#S05` 뮤 `sp_05` `special_mew`
+  - 2세대: `#S06` 라이코 `sp_04` `special_raikou` · `#S07` 앤테이 `sp_10` `special_entei` · `#S08` 스이쿤 `sp_06` `special_suicune` · `#S09` 루기아 `sp_13` `special_lugia` · `#S10` 칠색조 `sp_12` `special_hooh`
+  - 3세대: `#S11` 가이오가 `sp_02` `special_kyogre` · `#S12` 그란돈 `sp_03` `special_groudon` · `#S13` 레쿠쟈 `sp_01` `special_rayquaza`
+- 미획득 상태는 슬레이트색 실루엣 + `???` + `토요일 스페셜 퀴즈로 획득` 안내로 보이고, 회차 `quiz`에 `monsterId` / `rewardId` / `caughtMonsterId` 중 하나로 `sp_01`~`sp_13`을 넣고 통과하면(`solved`/`passed`/`correct`가 `false`가 아님) 그 회차의 완료와 함께 컬러 그림과 이름이 열립니다. 예: `"quiz": { "question": "…", "answer": "…", "passed": true, "monsterId": "sp_11" }` (프리져)
 - 스페셜은 일반 20종과 따로 셉니다(`일반 N/20 · 스페셜 N/13`). 일반 20종 도감 랭킹·XP 계산은 그대로입니다.
 - 도감 상단 배지: `⭐ 매주 토요일 스페셜 퀴즈로 1마리씩 획득!`
 

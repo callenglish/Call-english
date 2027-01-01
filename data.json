@@ -159,7 +159,7 @@
           "question": "Why do you like pizza? (왜 피자 좋아해?)",
           "answer": "It's yummy",
           "passed": true,
-          "rewardId": "leaf_01"
+          "rewardId": "grass_02"
         },
         "radar": {
           "comprehension": 4.2,
@@ -208,7 +208,7 @@
           "question": "I make bread. Who am I? (Baker / Doctor)",
           "answer": "Baker",
           "passed": true,
-          "rewardId": "leaf_02"
+          "rewardId": "grass_04"
         },
         "radar": {
           "comprehension": 4.3,
@@ -253,7 +253,7 @@
           "question": "It's a fruit. Red and yummy. What is it? (Apple / Banana)",
           "answer": "Apple",
           "passed": true,
-          "rewardId": "electric_01"
+          "rewardId": "electric_04"
         },
         "radar": {
           "comprehension": 4.1,
@@ -325,7 +325,7 @@
           "question": "I am big and green. I have sharp teeth. Who am I? (Dinosaur / Rabbit)",
           "answer": "A dinosaur",
           "passed": true,
-          "rewardId": "grass_03"
+          "rewardId": "grass_01"
         },
         "radar": {
           "comprehension": 4.2,
@@ -431,7 +431,7 @@
           "question": "꼬부기는 무슨 색이었지? (Blue or Yellow?)",
           "answer": "Blue",
           "passed": true,
-          "rewardId": "water_01"
+          "rewardId": "water_03"
         },
         "radar": {
           "comprehension": 2.3,
@@ -479,7 +479,7 @@
           "question": "바나나는 무슨 색일까?",
           "answer": "Yellow",
           "passed": true,
-          "rewardId": "fire_01"
+          "rewardId": "fire_04"
         },
         "radar": {
           "comprehension": 2.5,
@@ -744,7 +744,7 @@
         },
         "quiz": {
           "solved": true,
-          "monsterId": "electric_01",
+          "monsterId": "electric_04",
           "question": "🐾 동물 소리 맞히기 퀴즈 — 어흥! 호랑이·고양이·개·돼지 중 어떤 동물일까?",
           "answer": "타이거! (호랑이·고양이·개·돼지 4종 맞힘)"
         }
@@ -792,7 +792,7 @@
         },
         "quiz": {
           "solved": true,
-          "monsterId": "water_01",
+          "monsterId": "water_04",
           "question": "🐾 동물 소리 맞히기 퀴즈 — Woof woof! 이건 무슨 동물일까?",
           "answer": "Dog!"
         }
