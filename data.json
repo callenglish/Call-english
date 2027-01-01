@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:07:46+09:00",
+  "updatedAt": "2027-01-01T13:37:16+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -216,6 +216,51 @@
           "vocab": 3.7,
           "spontaneity": 3.8,
           "interaction": 2.8
+        }
+      },
+      {
+        "id": "2027-01-01",
+        "date": "2027-01-01",
+        "time": "13:33",
+        "durationSec": 260,
+        "status": "done",
+        "stage": "2단계 되묻기와 짧은 이유",
+        "stageStep": 2,
+        "learned": [
+          "I'm happy.",
+          "Here you are.",
+          "Thank you. Fighting."
+        ],
+        "spoken": [
+          "I'm happy.",
+          "Yeah.",
+          "포켓몬 고.",
+          "Yes.",
+          "피카츄.",
+          "No.",
+          "Here you are.",
+          "Thank you.",
+          "Apple.",
+          "Thank you. Fighting."
+        ],
+        "feedback": "설날(1/1) 아빠 폰 스피커폰으로 4분 20초 수업! 금요일 테마(주말·감정·포켓몬·친구 한마디)로 진행했어요. 중간에 서현이가 '잘 안 들려, 어려워'라고 해서 난이도를 낮추자 'I'm happy.', '피카츄.'로 바로 답하고, 가게 놀이에서 'Here you are.', 'Thank you.'를 스스로 말했어요! 도감 퀴즈(Apple)도 맞혔고 'Thank you. Fighting.'이라는 친구 한마디도 남겼습니다. 다만 1주차 최소 6분에는 100초 모자라 다음엔 6분을 채울게요.",
+        "nextGoal": "다음 평일(1/4 월) 8회차: 월요일 테마(유치원·친구·하루 일과) + 난이도는 오늘처럼 짧은 질문으로, 최소 6분 채우기",
+        "grade": "D-",
+        "gradeNote": "D- 유지 (난이도를 낮추자 'Here you are.', 'Thank you.' 문장을 스스로 말하고 도감 퀴즈도 정답! 'Because it's ~' 자발 구사 시 D 승급).",
+        "bestQuote": "Here you are.",
+        "reviewKo": "새해 첫날, 가게 놀이에서 'Here you are.', 'Thank you.'를 스스로 말하고 도감 퀴즈도 맞혔어요!",
+        "quiz": {
+          "question": "It's a fruit. Red and yummy. What is it? (Apple / Banana)",
+          "answer": "Apple",
+          "passed": true,
+          "rewardId": "electric_01"
+        },
+        "radar": {
+          "comprehension": 4.1,
+          "sentence": 3.5,
+          "vocab": 3.6,
+          "spontaneity": 3.9,
+          "interaction": 2.9
         }
       }
     ],
