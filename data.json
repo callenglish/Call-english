@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:49:07+09:00",
+  "updatedAt": "2027-01-01T13:54:58+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -261,6 +261,10 @@
           "vocab": 3.6,
           "spontaneity": 3.9,
           "interaction": 2.9
+        },
+        "shoutout": {
+          "en": "Thank you. Fighting!",
+          "ko": "고마워, 파이팅!"
         }
       }
     ],
