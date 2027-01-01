@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:37:16+09:00",
+  "updatedAt": "2027-01-01T13:41:31+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -777,6 +777,41 @@
           "vocab": 2.8,
           "spontaneity": 2.7,
           "interaction": 2.1
+        },
+        "quiz": null
+      },
+      {
+        "id": "2027-01-01",
+        "date": "2027-01-01",
+        "time": "13:39",
+        "durationSec": 154,
+        "status": "done",
+        "stage": "1단계 단답에서 한 문장으로",
+        "stageStep": 1,
+        "learned": [
+          "I want a cookie.",
+          "I like juice.",
+          "Milk or juice?"
+        ],
+        "spoken": [
+          "Happy.",
+          "I love you.",
+          "Cookie.",
+          "I want a cookie.",
+          "Yes. (Juice 확인)"
+        ],
+        "feedback": "신정(1/1) 10회차 마트 & 간식 가게 놀이(2분 34초)! 시작하자마자 'I love you.'라고 먼저 말해 주고, 금지 소재(cat, dog, airplane 등) 없이 'Cookie.'와 'I want a cookie.' 문장을 스스로 말해 냈어요! 'strawberry or grape?' 직전에 종료돼 조금 짧았지만, 다음 회차에 'I want a ~'와 'I like ~' 2문장 이상 채우면 바로 F+ 승급 도전이에요.",
+        "nextGoal": "다음 10회차 이어서(또는 11회차 탈것): 'I want a ~' / 'I like ~' 2문장 이상 말하고 F+ 승급 도전!",
+        "grade": "F",
+        "gradeNote": "F 유지 ('I love you.', 'I want a cookie.' 성공! 다음 회차에 2문장 이상 말하면 바로 F+ 승급)",
+        "bestQuote": "I want a cookie.",
+        "reviewKo": "간식 가게 놀이에서 'I love you.'와 'I want a cookie.'를 스스로 말했어요!",
+        "radar": {
+          "comprehension": 3.2,
+          "sentence": 2.6,
+          "vocab": 2.8,
+          "spontaneity": 2.8,
+          "interaction": 2.2
         },
         "quiz": null
       }
