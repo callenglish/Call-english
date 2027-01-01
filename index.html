@@ -997,7 +997,7 @@ button.dex-mon:active{transform:scale(.97);}
   .dm-special-hint{color:#F2C14E;}
   .dex-mon.is-special.is-selected{box-shadow:inset 0 0 0 2px var(--key);}
 }
-.dex-detail .dx-photo{width:170px;height:170px;margin:0 auto 4px;border-radius:14px;background:#FFFFFF;padding:4px;box-sizing:border-box;}
+.dex-detail .dx-photo{width:170px;height:170px;margin:0 auto 4px;border-radius:14px;background:transparent;padding:4px;box-sizing:border-box;}
 .dex-detail .dx-photo img{display:block;width:100%;height:100%;object-fit:contain;}
 .dm-name{font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 .is-locked .dm-name{color:var(--quiet);letter-spacing:.02em;}
@@ -1114,7 +1114,7 @@ button.dex-mon:active{transform:scale(.97);}
 .play-panel .seg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;}
 @media (min-width:480px){ .play-panel .seg-tabs{grid-template-columns:repeat(4,minmax(0,1fr));} }
 .play-panel .view-pane .col{gap:12px;}
-/* ── 💬 친구 한마디 보드 ── */
+/* ── 🏆 친구들 최신 획득 도감 (옛 친구 한마디 말풍선 스타일 공용) ── */
 .shout-list{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none;}
 .shout-bubble{position:relative;background:var(--fill);border-radius:16px 16px 16px 5px;padding:11px 14px 9px;min-width:0;}
 .shout-bubble:nth-child(3n+1){background:rgb(30 86 200 / .08);}
@@ -1131,6 +1131,33 @@ button.dex-mon:active{transform:scale(.97);}
 .sb-who{display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .sb-date{flex:none;}
 .shout-empty{margin:0;padding:16px 8px;text-align:center;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.55;}
+
+/* ── 🏆 친구들 최신 획득 도감 ── */
+.fr-list{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none;}
+.fr-item{min-width:0;display:flex;flex-direction:column;gap:6px;}
+.fr-card{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:9px 11px;border-radius:16px;background:var(--fill);color:var(--text);font:inherit;text-align:left;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .12s ease-out;}
+button.fr-card{cursor:pointer;}
+button.fr-card:active{transform:scale(.98);}
+.fr-card.is-special{background:linear-gradient(180deg,#FFF8DF 0%,#FFEFC0 100%);box-shadow:inset 0 0 0 1.5px #E8BE4A;}
+.fr-art{flex:none;width:70px;height:70px;border-radius:12px;display:block;background:transparent;}
+.fr-art img{display:block;width:100%;height:100%;object-fit:contain;}
+.fr-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.fr-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;}
+.fr-who{font-size:12px;font-weight:800;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.fr-me{display:inline-block;vertical-align:1px;margin-left:2px;font-size:9.5px;font-weight:800;color:var(--key);background:var(--card);border-radius:999px;padding:1px 6px 2px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap;}
+.fr-date{flex:none;font-size:11px;font-weight:800;color:var(--quiet);white-space:nowrap;}
+.fr-mon{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;}
+.fr-no{font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace;font-size:10.5px;font-weight:800;color:var(--quiet);letter-spacing:-.02em;white-space:nowrap;}
+.fr-name{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--text);white-space:nowrap;line-height:1.25;}
+.fr-attr{flex:none;font-size:10px;font-weight:800;line-height:1.35;padding:1px 7px 2px;border-radius:999px;white-space:nowrap;color:var(--text);}
+.fr-when{font-size:10.5px;font-weight:600;color:var(--quiet);line-height:1.3;margin-top:1px;}
+.fr-shout{position:relative;background:rgb(30 86 200 / .08);border-radius:14px 14px 14px 4px;padding:9px 12px 7px;min-width:0;}
+.fr-shout .sb-en{font-size:16px;}
+@media (prefers-color-scheme: dark){
+  .fr-card.is-special{background:linear-gradient(180deg,rgb(232 190 74 / .20) 0%,rgb(232 190 74 / .10) 100%);box-shadow:inset 0 0 0 1.5px rgb(232 190 74 / .55);}
+  .fr-shout{background:rgb(91 155 255 / .14);}
+}
+.fr-empty{margin:0;padding:16px 8px;text-align:center;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.55;}
 </style>
 </head>
 <body>
@@ -1182,7 +1209,7 @@ button.dex-mon:active{transform:scale(.97);}
 
   <button class="play-gate" id="playGate" type="button" aria-expanded="false" aria-controls="playPanel">
     <span class="pg-ico" aria-hidden="true">🎮</span>
-    <span class="pg-txt"><span class="pg-main">아이들 놀이·도감 열기</span><span class="pg-sub">새 키우기 · 몬스터 도감 · 랭킹</span></span>
+    <span class="pg-txt"><span class="pg-main">아이들 놀이·도감 열기</span><span class="pg-sub">새 키우기 · 몬스터 도감 · 랭킹 · 친구 도감</span></span>
     <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
   </button>
 
@@ -1191,7 +1218,7 @@ button.dex-mon:active{transform:scale(.97);}
       <button type="button" class="seg-tab" role="tab" data-play-tab="bird" aria-selected="true">🐦 새 키우기</button>
       <button type="button" class="seg-tab" role="tab" data-play-tab="dex" aria-selected="false">📖 몬스터 도감</button>
       <button type="button" class="seg-tab" role="tab" data-play-tab="rank" aria-selected="false">🏆 랭킹</button>
-      <button type="button" class="seg-tab" role="tab" data-play-tab="shout" aria-selected="false">💬 친구 한마디</button>
+      <button type="button" class="seg-tab" role="tab" data-play-tab="shout" aria-selected="false">🏆 친구들 최신 획득 도감</button>
     </nav>
 
     <section class="view-pane" id="birdPane">
@@ -1235,7 +1262,7 @@ button.dex-mon:active{transform:scale(.97);}
     <section class="view-pane" id="shoutPane">
       <section class="card shout-card" aria-labelledby="shoutTitle">
         <div class="card-head">
-          <h2 class="ct" id="shoutTitle">💬 친구 한마디</h2>
+          <h2 class="ct" id="shoutTitle">🏆 친구들 최신 획득 도감</h2>
           <span class="card-side" id="shoutSide"></span>
         </div>
         <div id="shoutBoard"></div>
@@ -1867,7 +1894,7 @@ button.dex-mon:active{transform:scale(.97);}
 
   /* ─────────────────────────────────────────────
      2-a. 통화 마지막 퀴즈 몬스터 도감 — 5속성 × 4종 = 20종 (#001~#020)
-        5속성(불·물·풀·전기·드래곤) × 4종 · 컬러 그림 mon_*.jpg / 실루엣 mon_*_sil.png (512×512)
+        5속성(불·물·풀·전기·드래곤) × 4종 · 컬러 그림 mon_*.png / 실루엣 mon_*_sil.png (512×512)
         같은 몬스터를 또 획득하면 도감 경험치 +1 → ★1~★5 강화
           ★1 = 1마리 · ★2 = 2마리 · ★3 = 4마리 · ★4 = 7마리 · ★5 = 10마리
      ───────────────────────────────────────────── */
@@ -1888,53 +1915,53 @@ button.dex-mon:active{transform:scale(.97);}
   const MONSTERS = [
     /* ── 🔥 불 (Fire) ── */
     { id: 'fire_01', no: 1, attr: 'fire', name: '리자몽', rarity: '일반', desc: '커다란 날개로 하늘을 나는 불꽃 용. 꼬리 끝 불꽃이 세게 타오를수록 기분이 좋다는 뜻이다.',
-      img: 'mon_charizard.jpg', sil: 'mon_charizard_sil.png' },
+      img: 'mon_charizard.png', sil: 'mon_charizard_sil.png' },
     { id: 'fire_02', no: 2, attr: 'fire', name: '윈디', rarity: '일반', desc: '사자처럼 멋진 갈기를 가진 충직한 불꽃 개. 달리면 온몸에서 주황색 불꽃이 타오른다.',
-      img: 'mon_arcanine.jpg', sil: 'mon_arcanine_sil.png' },
+      img: 'mon_arcanine.png', sil: 'mon_arcanine_sil.png' },
     { id: 'fire_03', no: 3, attr: 'fire', name: '번치코', rarity: '희귀', desc: '손목에서 뿜어 나오는 불꽃으로 강한 발차기를 날리는 격투 닭. 발차기 한 방이 번개처럼 빠르다.',
-      img: 'mon_blaziken.jpg', sil: 'mon_blaziken_sil.png' },
+      img: 'mon_blaziken.png', sil: 'mon_blaziken_sil.png' },
     { id: 'fire_04', no: 4, attr: 'fire', name: '초염몽', rarity: '전설', desc: '머리에서 불꽃을 내뿜는 날쌘 불꽃 원숭이. 손과 발에 불꽃을 감고 높이 날아차기를 날린다.',
-      img: 'mon_infernape.jpg', sil: 'mon_infernape_sil.png' },
+      img: 'mon_infernape.png', sil: 'mon_infernape_sil.png' },
 
     /* ── 💧 물 (Water) ── */
     { id: 'water_01', no: 5, attr: 'water', name: '거북왕', rarity: '일반', desc: '등껍질에 커다란 물 대포 두 개를 단 거북 대장. 정확한 물 대포로 먼 곳의 목표도 맞힌다.',
-      img: 'mon_blastoise.jpg', sil: 'mon_blastoise_sil.png' },
+      img: 'mon_blastoise.png', sil: 'mon_blastoise_sil.png' },
     { id: 'water_02', no: 6, attr: 'water', name: '갸라도스', rarity: '일반', desc: '긴 몸으로 바다를 가르는 물의 용. 무섭게 노려보지만 사실은 친구가 되고 싶은 다정한 성격이다.',
-      img: 'mon_gyarados.jpg', sil: 'mon_gyarados_sil.png' },
+      img: 'mon_gyarados.png', sil: 'mon_gyarados_sil.png' },
     { id: 'water_03', no: 7, attr: 'water', name: '대짱이', rarity: '희귀', desc: '늪지대를 지키는 물과 땅의 대장. 두꺼운 팔로 큰 바위를 번쩍 들고 파도처럼 헤엄친다.',
-      img: 'mon_swampert.jpg', sil: 'mon_swampert_sil.png' },
+      img: 'mon_swampert.png', sil: 'mon_swampert_sil.png' },
     { id: 'water_04', no: 8, attr: 'water', name: '개굴닌자', rarity: '전설', desc: '물 수리검을 던지는 닌자 개구리. 그림자처럼 빠르게 움직이며 거품 속에 몸을 숨긴다.',
-      img: 'mon_greninja.jpg', sil: 'mon_greninja_sil.png' },
+      img: 'mon_greninja.png', sil: 'mon_greninja_sil.png' },
 
     /* ── 🌿 풀 (Grass) ── */
     { id: 'grass_01', no: 9, attr: 'grass', name: '이상해꽃', rarity: '일반', desc: '등에 커다란 꽃을 피운 숲의 수호자. 꽃에서 향긋한 향기가 퍼지면 주변이 평화로워진다.',
-      img: 'mon_venusaur.jpg', sil: 'mon_venusaur_sil.png' },
+      img: 'mon_venusaur.png', sil: 'mon_venusaur_sil.png' },
     { id: 'grass_02', no: 10, attr: 'grass', name: '나무킹', rarity: '일반', desc: '잎사귀처럼 날카로운 팔을 가진 숲의 검객. 나뭇가지 사이를 순식간에 뛰어다니며 잎 칼날을 휘두른다.',
-      img: 'mon_sceptile.jpg', sil: 'mon_sceptile_sil.png' },
+      img: 'mon_sceptile.png', sil: 'mon_sceptile_sil.png' },
     { id: 'grass_03', no: 11, attr: 'grass', name: '토대부기', rarity: '희귀', desc: '등껍질 위에 작은 나무와 풀이 자라는 대지 거북. 묵직한 발걸음으로 대지를 울린다.',
-      img: 'mon_torterra.jpg', sil: 'mon_torterra_sil.png' },
+      img: 'mon_torterra.png', sil: 'mon_torterra_sil.png' },
     { id: 'grass_04', no: 12, attr: 'grass', name: '고릴타', rarity: '전설', desc: '나무 북을 콩콩 두드려 숲의 리듬을 만드는 북 고릴라. 북소리에 맞춰 풀과 꽃이 신나게 자란다.',
-      img: 'mon_rillaboom.jpg', sil: 'mon_rillaboom_sil.png' },
+      img: 'mon_rillaboom.png', sil: 'mon_rillaboom_sil.png' },
 
     /* ── ⚡ 전기 (Electric) ── */
     { id: 'electric_01', no: 13, attr: 'electric', name: '라이츄', rarity: '일반', desc: '긴 꼬리로 전기를 모으는 번개 쥐. 볼에서 튀어나오는 반짝이는 전기로 주변을 환하게 밝힌다.',
-      img: 'mon_raichu.jpg', sil: 'mon_raichu_sil.png' },
+      img: 'mon_raichu.png', sil: 'mon_raichu_sil.png' },
     { id: 'electric_02', no: 14, attr: 'electric', name: '전룡', rarity: '일반', desc: '꼬리 끝에 빛나는 등불을 단 전기 양. 어두운 밤 길을 비추는 등대 역할을 한다.',
-      img: 'mon_ampharos.jpg', sil: 'mon_ampharos_sil.png' },
+      img: 'mon_ampharos.png', sil: 'mon_ampharos_sil.png' },
     { id: 'electric_03', no: 15, attr: 'electric', name: '렌트라', rarity: '희귀', desc: 'X자로 빛나는 눈을 가진 번개 사자. 앞을 막는 것은 무엇이든 번개로 뚫고 지나간다.',
-      img: 'mon_luxray.jpg', sil: 'mon_luxray_sil.png' },
+      img: 'mon_luxray.png', sil: 'mon_luxray_sil.png' },
     { id: 'electric_04', no: 16, attr: 'electric', name: '에레키블', rarity: '전설', desc: '온몸에 번개가 흐르는 전기 괴수. 양팔을 크게 휘두르면 천둥소리가 울린다.',
-      img: 'mon_electivire.jpg', sil: 'mon_electivire_sil.png' },
+      img: 'mon_electivire.png', sil: 'mon_electivire_sil.png' },
 
     /* ── 🐉 드래곤 (Dragon) ── */
     { id: 'dragon_01', no: 17, attr: 'dragon', name: '망나뇽', rarity: '일반', desc: '구름 위를 유유히 나는 다정한 용. 바다에서 길 잃은 배를 만나면 집까지 데려다 준다.',
-      img: 'mon_dragonite.jpg', sil: 'mon_dragonite_sil.png' },
+      img: 'mon_dragonite.png', sil: 'mon_dragonite_sil.png' },
     { id: 'dragon_02', no: 18, attr: 'dragon', name: '보만다', rarity: '일반', desc: '초승달처럼 큰 날개로 하늘을 가르는 용. 하늘 높이 날아오르면 모두가 고개를 들어 올려다본다.',
-      img: 'mon_salamence.jpg', sil: 'mon_salamence_sil.png' },
+      img: 'mon_salamence.png', sil: 'mon_salamence_sil.png' },
     { id: 'dragon_03', no: 19, attr: 'dragon', name: '한카리아스', rarity: '희귀', desc: '땅속을 헤엄치듯 파고드는 상어 용. 등에 돋은 날개로 하늘도 빠르게 날아오른다.',
-      img: 'mon_garchomp.jpg', sil: 'mon_garchomp_sil.png' },
+      img: 'mon_garchomp.png', sil: 'mon_garchomp_sil.png' },
     { id: 'dragon_04', no: 20, attr: 'dragon', name: '삼삼드래', rarity: '전설', desc: '세 개의 머리를 가진 용. 세 머리가 번갈아 울부짖으면 주변이 순식간에 어두워진다.',
-      img: 'mon_hydreigon.jpg', sil: 'mon_hydreigon_sil.png' }
+      img: 'mon_hydreigon.png', sil: 'mon_hydreigon_sil.png' }
   ];
   const MONSTER_MAP = {};
   MONSTERS.forEach(function(m){ MONSTER_MAP[m.id] = m; });
@@ -1942,21 +1969,21 @@ button.dex-mon:active{transform:scale(.97);}
   /* ── ⭐ 스페셜 몬스터 13종 — 매주 토요일 스페셜 퀴즈로 1마리씩 획득 ── */
   const SPECIAL_MONSTERS = [
     /* ── 1세대 (관동) ── */
-    { id: 'sp_11', no: 'S01', attr: 'special', name: '프리져', rarity: '스페셜', desc: '얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.jpg', sil: 'special_articuno_sil.png' },
-    { id: 'sp_07', no: 'S02', attr: 'special', name: '썬더', rarity: '스페셜', desc: '번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.jpg', sil: 'special_zapdos_sil.png' },
-    { id: 'sp_09', no: 'S03', attr: 'special', name: '파이어', rarity: '스페셜', desc: '불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.jpg', sil: 'special_moltres_sil.png' },
-    { id: 'sp_08', no: 'S04', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.jpg', sil: 'special_mewtwo_sil.png' },
-    { id: 'sp_05', no: 'S05', attr: 'special', name: '뮤', rarity: '스페셜', desc: '신비의 스페셜 전설 몬스터.', img: 'special_mew.jpg', sil: 'special_mew_sil.png' },
+    { id: 'sp_11', no: 'S01', attr: 'special', name: '프리져', rarity: '스페셜', desc: '얼음 새의 스페셜 전설 몬스터.', img: 'special_articuno.png', sil: 'special_articuno_sil.png' },
+    { id: 'sp_07', no: 'S02', attr: 'special', name: '썬더', rarity: '스페셜', desc: '번개 새의 스페셜 전설 몬스터.', img: 'special_zapdos.png', sil: 'special_zapdos_sil.png' },
+    { id: 'sp_09', no: 'S03', attr: 'special', name: '파이어', rarity: '스페셜', desc: '불꽃 새의 스페셜 전설 몬스터.', img: 'special_moltres.png', sil: 'special_moltres_sil.png' },
+    { id: 'sp_08', no: 'S04', attr: 'special', name: '뮤츠', rarity: '스페셜', desc: '초능력의 스페셜 전설 몬스터.', img: 'special_mewtwo.png', sil: 'special_mewtwo_sil.png' },
+    { id: 'sp_05', no: 'S05', attr: 'special', name: '뮤', rarity: '스페셜', desc: '신비의 스페셜 전설 몬스터.', img: 'special_mew.png', sil: 'special_mew_sil.png' },
     /* ── 2세대 (성도) ── */
-    { id: 'sp_04', no: 'S06', attr: 'special', name: '라이코', rarity: '스페셜', desc: '번개의 스페셜 전설 몬스터.', img: 'special_raikou.jpg', sil: 'special_raikou_sil.png' },
-    { id: 'sp_10', no: 'S07', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '화염의 스페셜 전설 몬스터.', img: 'special_entei.jpg', sil: 'special_entei_sil.png' },
-    { id: 'sp_06', no: 'S08', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '북풍의 스페셜 전설 몬스터.', img: 'special_suicune.jpg', sil: 'special_suicune_sil.png' },
-    { id: 'sp_13', no: 'S09', attr: 'special', name: '루기아', rarity: '스페셜', desc: '바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.jpg', sil: 'special_lugia_sil.png' },
-    { id: 'sp_12', no: 'S10', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.jpg', sil: 'special_hooh_sil.png' },
+    { id: 'sp_04', no: 'S06', attr: 'special', name: '라이코', rarity: '스페셜', desc: '번개의 스페셜 전설 몬스터.', img: 'special_raikou.png', sil: 'special_raikou_sil.png' },
+    { id: 'sp_10', no: 'S07', attr: 'special', name: '앤테이', rarity: '스페셜', desc: '화염의 스페셜 전설 몬스터.', img: 'special_entei.png', sil: 'special_entei_sil.png' },
+    { id: 'sp_06', no: 'S08', attr: 'special', name: '스이쿤', rarity: '스페셜', desc: '북풍의 스페셜 전설 몬스터.', img: 'special_suicune.png', sil: 'special_suicune_sil.png' },
+    { id: 'sp_13', no: 'S09', attr: 'special', name: '루기아', rarity: '스페셜', desc: '바다의 수호신 스페셜 전설 몬스터.', img: 'special_lugia.png', sil: 'special_lugia_sil.png' },
+    { id: 'sp_12', no: 'S10', attr: 'special', name: '칠색조', rarity: '스페셜', desc: '무지갯빛의 스페셜 전설 몬스터.', img: 'special_hooh.png', sil: 'special_hooh_sil.png' },
     /* ── 3세대 (호연) ── */
-    { id: 'sp_02', no: 'S11', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '바다의 스페셜 전설 몬스터.', img: 'special_kyogre.jpg', sil: 'special_kyogre_sil.png' },
-    { id: 'sp_03', no: 'S12', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '대지의 스페셜 전설 몬스터.', img: 'special_groudon.jpg', sil: 'special_groudon_sil.png' },
-    { id: 'sp_01', no: 'S13', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.jpg', sil: 'special_rayquaza_sil.png' }
+    { id: 'sp_02', no: 'S11', attr: 'special', name: '가이오가', rarity: '스페셜', desc: '바다의 스페셜 전설 몬스터.', img: 'special_kyogre.png', sil: 'special_kyogre_sil.png' },
+    { id: 'sp_03', no: 'S12', attr: 'special', name: '그란돈', rarity: '스페셜', desc: '대지의 스페셜 전설 몬스터.', img: 'special_groudon.png', sil: 'special_groudon_sil.png' },
+    { id: 'sp_01', no: 'S13', attr: 'special', name: '레쿠쟈', rarity: '스페셜', desc: '하늘의 스페셜 전설 몬스터.', img: 'special_rayquaza.png', sil: 'special_rayquaza_sil.png' }
   ];
   const SPECIAL_MONSTER_MAP = {};
   SPECIAL_MONSTERS.forEach(function(m){ SPECIAL_MONSTER_MAP[m.id] = m; MONSTER_MAP[m.id] = m; });
@@ -3793,41 +3820,114 @@ button.dex-mon:active{transform:scale(.97);}
     $('rankBoard').innerHTML = h.join('');
   }
 
-  /* 💬 친구 한마디 — 모든 수강생이 통화 마지막에 남긴 영어 한마디(shoutout {en, ko})를 말풍선 보드로 모아 본다 */
-  function shoutoutsFor(){
+  /* 🏆 친구들 최신 획득 도감 — 모든 학습자(5명)가 도감에서 가장 최근에 얻은 몬스터 1종씩을
+     최신 날짜 순(같은 날이면 최근 회차 순)으로 모아 보여 준다.
+     그 학습자에게 친구 한마디(shoutout {en, ko})가 있으면 카드 아래 말풍선으로 함께 남긴다. */
+  function recentDexForAll(){
     const out = [];
-    LEARNER_ORDER.forEach(function(key){
+    LEARNER_ORDER.forEach(function(key, idx){
       const L = LEARNERS[key];
-      getSessions(L).forEach(function(s){
+      if (!L) return;
+      const sessions = getSessions(L);
+      const dex = dexFor(L, sessions);
+      const owned = dex.entries.concat(dex.specialEntries).filter(function(e){ return e.owned && e.last; });
+      if (!owned.length) return;
+      let pick = null;
+      owned.forEach(function(e){
+        if (!pick){ pick = e; return; }
+        const dt = sessionWhen(e.last) - sessionWhen(pick.last);
+        if (dt > 0 || (dt === 0 && String(e.last.id) > String(pick.last.id))) pick = e;
+      });
+      let shout = null;
+      sessions.forEach(function(s){
         if (s.status === 'missed' || !s.shoutout) return;
-        out.push({ key: key, name: L.name, emoji: learnerEmoji(L), en: s.shoutout.en, ko: s.shoutout.ko, date: s.date, time: s.time });
+        shout = { en: s.shoutout.en, ko: s.shoutout.ko, date: s.date };
+      });
+      out.push({
+        key: key, idx: idx, name: L.name, emoji: learnerEmoji(L),
+        monster: pick.monster, stars: pick.stars, at: pick.last, shout: shout
       });
     });
     out.sort(function(a, b){
-      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-      if (a.time !== b.time) return a.time < b.time ? 1 : -1;
-      return 0;
+      const dt = sessionWhen(b.at) - sessionWhen(a.at);
+      if (dt !== 0) return dt;
+      const na = a.at.no || 0, nb = b.at.no || 0;
+      if (na !== nb) return nb - na;
+      const ai = String(a.at.id || ''), bi = String(b.at.id || '');
+      if (ai !== bi) return ai < bi ? 1 : -1;
+      return a.idx - b.idx;
     });
     return out;
   }
+  function attrRgba(hex, a){
+    const h = String(hex || '').replace('#', '');
+    let n = parseInt(h.length === 3 ? h.replace(/(.)/g, '$1$1') : h, 16);
+    if (!isFinite(n)) return 'rgba(136,136,136,' + a + ')';
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
   function renderShouts(){
-    const items = shoutoutsFor();
-    $('shoutSide').textContent = items.length ? items.length + '개' : '';
+    const items = recentDexForAll();
+    $('shoutSide').textContent = items.length ? items.length + '명' : '';
     const h = [];
     if (!items.length){
-      h.push('<p class="shout-empty">통화 마지막에 친구들에게 한마디 남기면 영어 말풍선이 여기에 모여요!</p>');
+      h.push('<p class="fr-empty">통화 마지막 퀴즈를 맞히면 몬스터가 도감에 쌓여요.<br>친구들이 가장 최근에 얻은 몬스터가 여기에 모여요!</p>');
     } else {
-      h.push('<ul class="shout-list" aria-label="친구들에게 남긴 한마디">');
+      h.push('<ul class="fr-list" aria-label="친구들 최신 획득 도감">');
       items.forEach(function(it){
-        h.push('<li class="shout-bubble" data-shout-key="' + esc(it.key) + '" data-shout-date="' + esc(it.date) + '">');
-        h.push('<p class="sb-en">“' + esc(it.en) + '”</p>');
-        if (it.ko) h.push('<p class="sb-ko">' + esc(it.ko) + '</p>');
-        h.push('<div class="sb-meta"><span class="sb-who">' + it.emoji + ' ' + esc(it.name) + '</span><span class="sb-date">' + esc(fmtDateShort(it.date)) + '</span></div>');
+        const m = it.monster, at = MONSTER_ATTR_MAP[m.attr] || MONSTER_ATTR_MAP.fire;
+        const isSp = m.attr === 'special';
+        const noTxt = isSp ? ('#' + m.no) : ('#' + pad3(m.no));
+        const isLock = (typeof lockMode !== 'undefined' && !!lockMode);
+        const canOpen = !isLock || it.key === state.learner;
+        const attrStyle = 'background:' + attrRgba(at.color, 0.16) + ';box-shadow:inset 0 0 0 1px ' + attrRgba(at.color, 0.55) + ';';
+        const label = it.emoji + ' ' + it.name + '의 최신 획득 몬스터 ' + noTxt + ' ' + m.name + (isSp ? ' 스페셜' : ' ' + at.name) + ', ' + fmtDateShort(it.at.date) + (canOpen ? ' · 눌러서 도감에서 보기' : '');
+        h.push('<li class="fr-item" data-friend-key="' + esc(it.key) + '" data-friend-monster-id="' + esc(m.id) + '">');
+        h.push(canOpen
+          ? '<button type="button" class="fr-card' + (isSp ? ' is-special' : '') + '" data-friend-monster="' + esc(m.id) + '" data-friend-learner="' + esc(it.key) + '" aria-label="' + esc(label) + '">'
+          : '<div class="fr-card' + (isSp ? ' is-special' : '') + '">');
+        h.push('<span class="fr-art dm-photo">' + monsterArt(m) + '</span>');
+        h.push('<span class="fr-body">');
+        h.push('<span class="fr-top"><span class="fr-who">' + it.emoji + ' ' + esc(it.name) + (it.key === state.learner ? ' <span class="fr-me">내 도감</span>' : '') + '</span><span class="fr-date">' + esc(fmtDateShort(it.at.date)) + '</span></span>');
+        h.push('<span class="fr-mon"><span class="fr-no">' + esc(noTxt) + '</span><span class="fr-name">' + esc(m.name) + '</span><span class="fr-attr" style="' + attrStyle + '">' + at.emoji + ' ' + esc(at.name) + '</span></span>');
+        h.push('<span class="fr-when">' + (it.at.no ? (it.at.no + '회차 · ') : '') + esc(it.at.date) + ' 획득' + (it.stars ? ' · ' + starText(it.stars) : '') + '</span>');
+        h.push('</span>');
+        h.push(canOpen ? '</button>' : '</div>');
+        if (it.shout){
+          h.push('<div class="fr-shout" data-shout-key="' + esc(it.key) + '" data-shout-date="' + esc(it.shout.date) + '">');
+          h.push('<p class="sb-en">“' + esc(it.shout.en) + '”</p>');
+          if (it.shout.ko) h.push('<p class="sb-ko">' + esc(it.shout.ko) + '</p>');
+          h.push('<div class="sb-meta"><span class="sb-who">' + it.emoji + ' ' + esc(it.name) + ' 친구 한마디</span><span class="sb-date">' + esc(fmtDateShort(it.shout.date)) + '</span></div>');
+          h.push('</div>');
+        }
         h.push('</li>');
       });
       h.push('</ul>');
     }
     $('shoutBoard').innerHTML = h.join('');
+  }
+  /* 친구 카드 탭 → 그 학습자로 바꾸고 도감 탭에서 그 몬스터 상세 카드를 연다 (단독 공유 ?lock=1 에서는 내 카드만) */
+  function openFriendMonster(key, id){
+    if (!MONSTER_MAP[id] || !LEARNERS[key]) return;
+    if (typeof lockMode !== 'undefined' && lockMode && key !== state.learner) return;
+    if (key !== state.learner){
+      state.learner = key;
+      uiSet('phoneEnglish.ui.learner', key);
+    }
+    viewMode = 'detail';
+    uiSet(VIEW_KEY, 'detail');
+    dexAttr = 'all';
+    uiSet(DEX_ATTR_KEY, dexAttr);
+    dexSelected = id;
+    playOpen = true;
+    uiSet(PLAY_OPEN_KEY, '1');
+    playTab = 'dex';
+    uiSet(PLAY_TAB_KEY, playTab);
+    dropdownOpen = false;
+    renderAll();
+    const card = document.getElementById('dexDetailCard');
+    if (card && card.scrollIntoView){
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e){}
+    }
   }
 
   /* ─────────────────────────────────────────────
@@ -4527,6 +4627,11 @@ button.dex-mon:active{transform:scale(.97);}
     if (dexTabBtn){
       const at = dexTabBtn.getAttribute('data-dex-attr');
       if (at && at !== dexAttr) setDexAttr(at);
+      return;
+    }
+    const frBtn = t.closest('[data-friend-monster]');
+    if (frBtn){
+      openFriendMonster(frBtn.getAttribute('data-friend-learner'), frBtn.getAttribute('data-friend-monster'));
       return;
     }
     const monBtn = t.closest('[data-monster-open]');

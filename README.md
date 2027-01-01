@@ -48,7 +48,7 @@
 ## 📖 일반 몬스터 20종 (5속성 × 4종)
 
 - 속성: `🔥 불` · `💧 물` · `🌿 풀` · `⚡ 전기` · `🐉 드래곤` (예전 `빛` 속성이 `드래곤`으로 바뀌었습니다. 예전 `light_01`~`light_04` ID는 `dragon_01`~`dragon_04`로 자동 변환되고, `leaf_01`~`leaf_04`는 `grass_01`~`grass_04`로 변환됩니다.)
-- 각 몬스터는 `mon_<영문이름>.jpg`(색 그림, 512×512)와 `mon_<영문이름>_sil.png`(미획득 슬레이트 실루엣, 512×512) 두 파일을 씁니다. 미획득은 실루엣 + `???` + `미발견`, 획득하면 컬러 그림 + 이름 + ★ 등급이 표시됩니다.
+- 각 몬스터는 `mon_<영문이름>.png`(색 그림, 512×512)와 `mon_<영문이름>_sil.png`(미획득 슬레이트 실루엣, 512×512) 두 파일을 씁니다. 미획득은 실루엣 + `???` + `미발견`, 획득하면 컬러 그림 + 이름 + ★ 등급이 표시됩니다.
   - 불: `fire_01` 리자몽 `mon_charizard` · `fire_02` 윈디 `mon_arcanine` · `fire_03` 번치코 `mon_blaziken` · `fire_04` 초염몽 `mon_infernape`
   - 물: `water_01` 거북왕 `mon_blastoise` · `water_02` 갸라도스 `mon_gyarados` · `water_03` 대짱이 `mon_swampert` · `water_04` 개굴닌자 `mon_greninja`
   - 풀: `grass_01` 이상해꽃 `mon_venusaur` · `grass_02` 나무킹 `mon_sceptile` · `grass_03` 토대부기 `mon_torterra` · `grass_04` 고릴타 `mon_rillaboom`
@@ -58,7 +58,7 @@
 
 ## ⭐ 스페셜 몬스터 13종 (매주 토요일 스페셜 퀴즈)
 
-- 몬스터 도감의 `⭐ 스페셜` 탭에 13종이 **세대별 전국도감 순(1세대 → 2세대 → 3세대)**으로 표시됩니다. 내부 ID(`sp_01`~`sp_13`)는 기존과 같고 표시 번호(`#S01`~`#S13`)만 세대 순으로 다시 매겼습니다. `special_<영문이름>.jpg`(색 그림, 512×512)와 `special_<영문이름>_sil.png`(미획득 실루엣) 두 파일을 씁니다.
+- 몬스터 도감의 `⭐ 스페셜` 탭에 13종이 **세대별 전국도감 순(1세대 → 2세대 → 3세대)**으로 표시됩니다. 내부 ID(`sp_01`~`sp_13`)는 기존과 같고 표시 번호(`#S01`~`#S13`)만 세대 순으로 다시 매겼습니다. `special_<영문이름>.png`(색 그림, 512×512)와 `special_<영문이름>_sil.png`(미획득 실루엣) 두 파일을 씁니다.
   - 1세대: `#S01` 프리져 `sp_11` `special_articuno` · `#S02` 썬더 `sp_07` `special_zapdos` · `#S03` 파이어 `sp_09` `special_moltres` · `#S04` 뮤츠 `sp_08` `special_mewtwo` · `#S05` 뮤 `sp_05` `special_mew`
   - 2세대: `#S06` 라이코 `sp_04` `special_raikou` · `#S07` 앤테이 `sp_10` `special_entei` · `#S08` 스이쿤 `sp_06` `special_suicune` · `#S09` 루기아 `sp_13` `special_lugia` · `#S10` 칠색조 `sp_12` `special_hooh`
   - 3세대: `#S11` 가이오가 `sp_02` `special_kyogre` · `#S12` 그란돈 `sp_03` `special_groudon` · `#S13` 레쿠쟈 `sp_01` `special_rayquaza`
