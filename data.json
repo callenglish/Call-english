@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T17:35:39+09:00",
+  "updatedAt": "2027-01-01T18:09:16+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -265,6 +265,74 @@
         "shoutout": {
           "en": "Thank you. Fighting!",
           "ko": "고마워, 파이팅!"
+        }
+      },
+      {
+        "id": "2027-01-01-pm",
+        "date": "2027-01-01",
+        "time": "18:00",
+        "durationSec": 489,
+        "status": "done",
+        "stage": "2단계 되묻기와 짧은 이유",
+        "stageStep": 2,
+        "learned": [
+          "I played a board game.",
+          "Because fun.",
+          "I want a cookie, please.",
+          "I ate an egg.",
+          "Winter is cold."
+        ],
+        "spoken": [
+          "Happy New Year.",
+          "Happy.",
+          "Thank you.",
+          "플레이.",
+          "I play with.",
+          "보드게임.",
+          "포켓몬 고.",
+          "I like 포켓몬 고.",
+          "Park.",
+          "Fun.",
+          "Big.",
+          "No.",
+          "Yes.",
+          "Yes, it can.",
+          "Kangaroo.",
+          "Cookie.",
+          "Hot.",
+          "Two.",
+          "Thank you.",
+          "Mango.",
+          "Strawberry.",
+          "A dinosaur.",
+          "Yummy.",
+          "An egg.",
+          "I played a board game.",
+          "Because fun.",
+          "I want a cookie, please.",
+          "I ate an egg.",
+          "No. It's cans.",
+          "Winter is cold.",
+          "Bye-bye."
+        ],
+        "feedback": "역대 최장 8분 9초 완주! 6개 코너와 보너스 턴(저녁 식사·스피드 퀴즈)까지 모두 마쳤어요. 'I like 포켓몬 고.', 'Yes, it can.', 'Kangaroo.', 'An egg.', 'A dinosaur.' 등 자발 발화가 폭발했고, 빵집 역할놀이('I want a cookie, please.', 'Two.', 'Thank you.')와 'Winter is cold.'까지 정말 잘했습니다! (오프닝에 'AI 선생님'이 살짝 들어가 다음엔 '서현이 전화영어예요!'만 남기도록 더 다듬겠습니다.)",
+        "nextGoal": "다음 평일(1/4 월) 10회차: 월요일 테마(유치원·친구·하루 일과) + 'Because it's ~'·'And you?' 자발 구사 도전 & 최소 6분 유지",
+        "grade": "D-",
+        "gradeNote": "D- 유지 (역대 최장 8분 9초·자발 발화 20건 이상 대폭 성장! 'Because it's ~'와 'And you?' 완전 구사 2회 연속 시 D 승급).",
+        "bestQuote": "I want a cookie, please.",
+        "reviewKo": "역대 최장 8분 9초 완주! 빵집 역할놀이와 공룡·겨울 퀴즈까지 멋지게 해냈어요!",
+        "quiz": {
+          "question": "I am big and green. I have sharp teeth. Who am I? (Dinosaur / Rabbit)",
+          "answer": "A dinosaur",
+          "passed": true,
+          "rewardId": "grass_03"
+        },
+        "radar": {
+          "comprehension": 4.2,
+          "sentence": 3.7,
+          "vocab": 3.9,
+          "spontaneity": 4.1,
+          "interaction": 3.1
         }
       }
     ],
