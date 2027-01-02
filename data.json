@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T19:06:00+09:00",
+  "updatedAt": "2027-01-02T12:58:00+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -334,6 +334,57 @@
           "spontaneity": 4.1,
           "interaction": 3.1
         }
+      },
+      {
+        "date": "2027-01-02",
+        "time": "12:55",
+        "durationSec": 265,
+        "status": "done",
+        "stage": "1단계 · 문장 틀 & 역할놀이",
+        "stageStep": 1,
+        "learned": [
+          "How's the weather? / Cold",
+          "In the box / On the chair",
+          "I want a ball, please.",
+          "Because it's fun / And you?",
+          "Thunder (⚡ #S02 썬더)"
+        ],
+        "spoken": [
+          "Hello.",
+          "Exciting.",
+          "Cold.",
+          "Play.",
+          "Because. Fun.",
+          "And you?",
+          "Box.",
+          "Chair.",
+          "White.",
+          "Ball.",
+          "I want. Ball, please.",
+          "Small.",
+          "What do you want?",
+          "Thunder.",
+          "Bread."
+        ],
+        "feedback": "역대 최초 토요일 스페셜 전설 포켓몬 퀴즈(#S02 썬더) 정답! 날씨·위치(in/on)·장난감 가게 역할놀이(손님·사장님 교대)·점심 질문까지 다양한 주제를 자연스럽게 완주했어요. Ball→Bar, Bread→Red, Coat→Cold 오인식도 Yes/No 확인으로 매끄럽게 넘어갔습니다. 4분 25초로 1주차 최소 6분 기준 1분 35초 미달, 오프닝에 'AI 선생님'이 살짝 섞인 점은 다음 회차에 보완할게요.",
+        "nextGoal": "월요일(1/4) 유치원·하루 일과 테마 + 'Because it's ~'·'And you?' 힌트 없이 자발 구사 도전 & 최소 6분 유지",
+        "grade": "D-",
+        "gradeNote": "Because. Fun. · I want. Ball, please. · And you? 등 좋은 흐름! 2회 연속 자발 구사 시 D 승급 도전",
+        "quiz": {
+          "q": "It uses thunder and flies in the sky! Who is it? (썬더 / 파이리)",
+          "a": "썬더 (Thunder)",
+          "passed": true,
+          "rewardId": "sp_07"
+        },
+        "shoutout": null,
+        "radar": {
+          "listen": 4.3,
+          "sentence": 3.7,
+          "vocab": 4.0,
+          "initiative": 4.1,
+          "grammar": 3.2
+        },
+        "id": "2027-01-02"
       }
     ],
     "uibin": [
