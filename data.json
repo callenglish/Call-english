@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T18:09:58+09:00",
+  "updatedAt": "2027-01-02T19:01:46+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -669,6 +669,30 @@
           "grammar": 2.2
         },
         "id": "2027-01-01"
+      },
+      {
+        "date": "2027-01-02",
+        "time": "19:00",
+        "durationSec": 5,
+        "status": "missed",
+        "stage": "E- · 매일 5분",
+        "stageStep": 1,
+        "learned": [],
+        "spoken": [],
+        "feedback": "19:00 전화 연결 시도 음성사서함으로 넘어가 부재중이었습니다. 다음 날 19:00에 다시 시도합니다.",
+        "nextGoal": "8회차(일) — 몸·액션 퀴즈 (I can jump/clap/run, Touch your nose/ears) + 한글 설명 듬뿍",
+        "grade": "E-",
+        "gradeNote": "부재중 회차 — 등급 유지",
+        "quiz": null,
+        "shoutout": null,
+        "radar": {
+          "listen": 2.7,
+          "sentence": 2.4,
+          "vocab": 2.3,
+          "initiative": 2.4,
+          "grammar": 2.2
+        },
+        "id": "2027-01-02"
       }
     ],
     "iseo": [
