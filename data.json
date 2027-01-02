@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T18:05:49+09:00",
+  "updatedAt": "2027-01-02T18:09:58+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -1223,6 +1223,35 @@
           "spontaneity": 1.3,
           "interaction": 1.1
         }
+      },
+      {
+        "date": "2027-01-02",
+        "time": "18:06",
+        "durationSec": 184,
+        "status": "done",
+        "stage": "입문 · 한글 위주 놀이",
+        "stageStep": 1,
+        "learned": [
+          "Hello!",
+          "yummy (맛있다!) 노출"
+        ],
+        "spoken": [
+          "Hello."
+        ],
+        "feedback": "6회차 피클 간식 가게 놀이(1·2차 합산 3분 4초)! 'Hello.'로 반갑게 열고 딸기·우유·곰 세 마리 노래 이야기로 즐겁게 놀았어요. 후반부 STT 오인식 때문에 엉뚱한 단어를 꺼내 실수한 점은 다음 회차에서 주의할게요.",
+        "nextGoal": "7회차 — 부릉부릉 탈것 소리 맞히기 (비행기 제외!) + 영어 1단어 'train'",
+        "grade": "F-",
+        "gradeNote": "한글 95% 놀이 중심, 'Hello.' 자발 인사 성공 · yummy 귀 익히기",
+        "quiz": null,
+        "shoutout": null,
+        "radar": {
+          "listen": 1.6,
+          "sentence": 1.1,
+          "vocab": 1.5,
+          "initiative": 1.4,
+          "grammar": 1.1
+        },
+        "id": "2027-01-02"
       }
     ],
     "junho": [
