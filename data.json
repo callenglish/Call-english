@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T17:23:59+09:00",
+  "updatedAt": "2027-01-02T18:02:26+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -1036,6 +1036,39 @@
           "interaction": 2.2
         },
         "quiz": null
+      },
+      {
+        "date": "2027-01-02",
+        "time": "17:59",
+        "durationSec": 157,
+        "status": "done",
+        "stage": "0단계 · 문장 말하기 & F+ 도약",
+        "stageStep": 1,
+        "learned": [
+          "Fire truck / It's a fire truck.",
+          "It's a train.",
+          "Boat / Bus"
+        ],
+        "spoken": [
+          "Fire truck.",
+          "It's a fire truck.",
+          "It's a train.",
+          "Bus."
+        ],
+        "feedback": "11회차 멋있는 탈것 놀이! 'It's a fire truck.'와 'It's a train.' 두 문장을 또렷하게 말해서 커리큘럼 F+ 승급 조건을 달성했어요! (Pickup, It's a vehicle, I don't go to school 등은 STT 오인식 가능성이 있어 평가에서 제외). 2분 37초 만에 끊겨 토요일 스페셜 퀴즈(#S02 썬더)는 아직 못 풀었습니다.",
+        "nextGoal": "⭐ 스페셜 도감 퀴즈(#S02 썬더) 도전 + 12회차 뽀로로 악기 & 춤('I can dance.', 'It's a drum.')",
+        "grade": "F+",
+        "gradeNote": "It's a fire truck. · It's a train. 2문장 이상 발화 성공으로 F → F+ 승급!",
+        "quiz": null,
+        "shoutout": null,
+        "radar": {
+          "listen": 3.4,
+          "sentence": 2.9,
+          "vocab": 3.0,
+          "initiative": 3.0,
+          "grammar": 2.4
+        },
+        "id": "2027-01-02"
       }
     ],
     "doa": [
