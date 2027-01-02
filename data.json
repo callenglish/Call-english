@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T12:58:00+09:00",
+  "updatedAt": "2027-01-02T17:23:59+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -385,6 +385,65 @@
           "grammar": 3.2
         },
         "id": "2027-01-02"
+      },
+      {
+        "id": "2027-01-02-pm",
+        "date": "2027-01-02",
+        "time": "17:16",
+        "durationSec": 437,
+        "status": "done",
+        "stage": "1단계 · 문장 틀 & 역할놀이",
+        "stageStep": 1,
+        "learned": [
+          "I want mangoes, please! / 3 mangoes, please.",
+          "Here you are. / 5 dollars.",
+          "Play Pokémon Go at the park.",
+          "Elephant (bigger) · Cheetah (faster)",
+          "거북왕 (💧 물 속성)"
+        ],
+        "spoken": [
+          "Hi.",
+          "I'm happy.",
+          "Something else yummy.",
+          "No.",
+          "Yes.",
+          "And you?",
+          "Elephant.",
+          "Mango.",
+          "I want. Mango, please.",
+          "3 mango, please.",
+          "Thank you.",
+          "What do you want?",
+          "Here you are.",
+          "5 dollars.",
+          "거북왕",
+          "Park.",
+          "Play Pokémon.",
+          "Family.",
+          "Fighting.",
+          "Bye-bye. See you next time."
+        ],
+        "feedback": "7분 17초(437초) 1주차 최소 6분 기준 완벽 초과 완주! 오프닝도 '서현이 전화영어예요!' 한 마디로 깔끔하게 시작했어요. 과일가게 역할놀이(손님·사장님 교대, '3 mango, please.', '5 dollars.'), 동물 능력 퀴즈 5연타 정답, 물 속성 거북왕 도감 획득, 친구 한마디 'Fighting!'까지 모두 알차게 채웠습니다. Picture→cheetah, Dead→Dad(→Family), 거부감→거북왕 오인식도 자연스럽게 통과했어요.",
+        "nextGoal": "월요일(1/4) 18:00 유치원·친구·하루 일과 테마 + 'Because it's ~' 자발 구사 도전 & 최소 6분 유지",
+        "grade": "D-",
+        "gradeNote": "문장 연결('3 mango, please.', 'I want mango, please.', 'Play Pokémon.') 훌륭! 월요일에 'Because it's ~' 자발 발화 확인되면 D 승급 검토",
+        "quiz": {
+          "q": "This water Pokémon has two big cannons on its back! Who is it? (거북왕 / 이상해꽃)",
+          "a": "거북왕",
+          "passed": true,
+          "rewardId": "water_01"
+        },
+        "shoutout": {
+          "en": "Fighting!",
+          "ko": "파이팅!"
+        },
+        "radar": {
+          "listen": 4.4,
+          "sentence": 3.8,
+          "vocab": 4.1,
+          "initiative": 4.2,
+          "grammar": 3.3
+        }
       }
     ],
     "uibin": [
