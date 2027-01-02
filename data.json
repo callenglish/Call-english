@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T19:01:47+09:00",
+  "updatedAt": "2027-01-02T19:03:12+09:00",
   "extraSessions": {
     "seohyeon": [
       {
@@ -1095,6 +1095,51 @@
           "grammar": 2.4
         },
         "id": "2027-01-02"
+      },
+      {
+        "id": "2027-01-02-pm",
+        "date": "2027-01-02",
+        "time": "18:58",
+        "durationSec": 282,
+        "status": "done",
+        "stage": "F+ · 문장 따라 말하기",
+        "stageStep": 2,
+        "learned": [
+          "drum (북)",
+          "piano (피아노)",
+          "guitar (기타)",
+          "I like piano.",
+          "I can dance.",
+          "⭐ 썬더 (스페셜)"
+        ],
+        "spoken": [
+          "Yes.",
+          "Drum.",
+          "Piano.",
+          "I like piano.",
+          "I can dance.",
+          "Guitar.",
+          "Bye-bye."
+        ],
+        "feedback": "아까의 아쉬움을 싹 날린 최고의 12회차(4분 42초)! Drum, Piano, Guitar 악기 소리 퀴즈를 다 맞히고 'I like piano.'와 'I can dance.' 두 문장까지 또렷하게 말했어요. '좀 더 말해, 그래야 잡을 수 있어!' 하고 스페셜 전설 퀴즈에도 열정적으로 도전해 첫 스페셜 포켓몬 #S02 썬더를 획득했습니다!",
+        "nextGoal": "13회차 — 바다 친구들 (octopus, shark, whale, dolphin) + 문장 It's an octopus! / It can swim!",
+        "grade": "F+",
+        "gradeNote": "문장 2개 성공(I like piano. / I can dance.) · 자신감 100% 회복 · F+ 유지",
+        "quiz": {
+          "monsterId": "sp_07",
+          "rewardId": "sp_07",
+          "passed": true,
+          "question": "번개를 쓰고 하늘을 나는 포켓몬! 누구일까요? (썬더 or 파이리)",
+          "answer": "썬더"
+        },
+        "shoutout": null,
+        "radar": {
+          "listen": 3.6,
+          "sentence": 3.1,
+          "vocab": 3.2,
+          "initiative": 3.3,
+          "grammar": 2.6
+        }
       }
     ],
     "doa": [
